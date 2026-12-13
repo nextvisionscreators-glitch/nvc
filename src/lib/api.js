@@ -124,6 +124,15 @@ async function raw(pathname, options = {}) {
       fields: err?.fields || null,
     });
   }
+  // Static hosts can rewrite unknown /api paths to index.html with HTTP 200.
+  // Treat that as an unavailable API instead of accepting an empty login
+  // response and redirecting the user back into a sign-in loop.
+  if (!type.includes('application/json') || payload === null) {
+    throw new ApiError('The site API is unavailable. Contact the site administrator to check the API deployment.', {
+      status: 0,
+      code: 'INVALID_RESPONSE',
+    });
+  }
   // Callers that need pagination ask for the whole envelope; everyone else
   // gets the unwrapped payload, which is what almost every call site wants.
   if (options?.envelope) return { data: payload?.data ?? payload, meta: payload?.meta ?? null };

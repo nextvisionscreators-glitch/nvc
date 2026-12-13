@@ -464,10 +464,9 @@ export default function AdminDashboard() {
     });
   };
 
-  // Save changes back to CmsContext & LocalStorage & Backend Content API
-  const handleSaveChanges = () => {
-    updateData(siteData);
-    notify('success', 'Changes saved successfully to server and local storage!');
+  // Report success only after the content API confirms the save.
+  const handleSaveChanges = async () => {
+    await updateData(siteData);
   };
 
   // Export current config as downloaded JS/JSON file

@@ -66,9 +66,14 @@ export const CmsProvider = ({ children }) => {
       })
       .catch((err) => {
         if (!active) return;
-        // Public pages still render from cache/seed; we just say so.
+        // A static deployment has no content API. Its bundled content is the
+        // source of truth, so an older browser cache must not hide a new build.
+        if (err?.code === 'INVALID_RESPONSE' || err?.status === 404) {
+          try { localStorage.removeItem(CACHE_KEY); } catch { /* optional cache */ }
+          setData(withDefaults(null));
+          setSource('seed');
+        }
         setError(err);
-        setSource((s) => (s === 'seed' ? 'seed' : 'cache'));
       })
       .finally(() => { if (active) setIsLoading(false); });
     return () => { active = false; };

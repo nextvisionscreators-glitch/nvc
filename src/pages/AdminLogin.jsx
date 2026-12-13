@@ -65,7 +65,9 @@ export default function AdminLogin() {
       await auth.login(cleanEmail, password);
       navigate(from, { replace: true });
     } catch (err) {
-      if (err instanceof ApiError && err.isOffline) {
+      if (err instanceof ApiError && err.code === 'INVALID_RESPONSE') {
+        setError('The site API is not configured on this deployment. Staff sign-in needs the API to be deployed.');
+      } else if (err instanceof ApiError && err.isOffline) {
         setError('Cannot reach the server. Sign-in is unavailable until it is back.');
       } else if (err instanceof ApiError && err.code === 'RATE_LIMITED') {
         setError('Too many sign-in attempts. Please wait 15 minutes and try again.');
