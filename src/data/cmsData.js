@@ -325,7 +325,7 @@ export const initialCmsData = {
     {
       "author": "Syed Ali Raza",
       "role": "CEO, SADAAT STUDENT CONSULTANCY",
-      "image": "/images/syed-ali-raza.jpg",
+      "image": "",
       "text": "\"Working with NVC transformed our brand's digital presence. Their creative vision and technical expertise helped us connect with our audience in ways we never thought possible.\""
     },
     {
