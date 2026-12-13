@@ -434,10 +434,10 @@ export const initialCmsData = {
     }
   ],
   "socials": {
-    "youtube": "#",
-    "instagram": "#",
-    "facebook": "https://www.facebook.com/profile.php?id=61572719922725",
-    "tiktok": "#"
+    "youtube": "https://www.youtube.com/@NextVsionCreators",
+    "instagram": "https://www.instagram.com/nextvisioncreators/",
+    "facebook": "https://www.facebook.com/profile.php?id=61590433546035",
+    "tiktok": "https://www.tiktok.com/@nextvisioncreators"
   },
   "posts": [
     {
