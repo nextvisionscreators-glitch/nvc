@@ -1,3 +1,5 @@
+import { merchandiseCatalogAdditions } from './merchCatalogAdditions.js';
+
 export const initialCmsData = {
   "general": {
     "title": "Next Vision Creators (NVC) - Next-Level Media for Next-Gen Creators",
@@ -941,7 +943,7 @@ export const initialCmsData = {
       },
       {
         "q": "How does multi-currency pricing work?",
-        "a": "We support independent pricing in GBP (£), USD ($), and PKR (Rs). Prices are tailored to region and delivery destination rather than automated exchange rates. If a specific currency is not configured, our team will provide a tailored quote."
+        "a": "EUR (€) is the base price. USD ($) and PKR (Rs) are converted from EUR using the latest available reference rates. All displayed prices are estimates; final quotes depend on branding, quantity, and delivery."
       },
       {
         "q": "Can we customize colors, sizes, and branding methods?",
@@ -965,20 +967,14 @@ export const initialCmsData = {
       "badge": "Popular for Events & Onboarding",
       "description": "Clean, reliable everyday essentials designed for student onboarding, event swag, or new team members.",
       "prices": {
-        "GBP": 20,
-        "USD": 20,
-        "PKR": 5800
+        "EUR": 20
       },
       "priceNotes": "Per person / recipient (excl. optional luxury gift box)",
       "packagingPrice": {
-        "GBP": 3,
-        "USD": 4,
-        "PKR": 900
+        "EUR": 3
       },
       "brandingPrice": {
-        "GBP": 0,
-        "USD": 0,
-        "PKR": 0
+        "EUR": 0
       },
       "minRecipients": 15,
       "isAvailable": true,
@@ -1006,20 +1002,14 @@ export const initialCmsData = {
       "badge": "Most Popular Choice",
       "description": "Our balanced corporate tier featuring upgraded materials, durable tote carrier, and premium drinkware.",
       "prices": {
-        "GBP": 25,
-        "USD": 25,
-        "PKR": 7200
+        "EUR": 25
       },
       "priceNotes": "Per person / recipient (includes premium tote carry-pack)",
       "packagingPrice": {
-        "GBP": 4,
-        "USD": 5,
-        "PKR": 1200
+        "EUR": 4
       },
       "brandingPrice": {
-        "GBP": 0,
-        "USD": 0,
-        "PKR": 0
+        "EUR": 0
       },
       "minRecipients": 20,
       "isAvailable": true,
@@ -1047,20 +1037,14 @@ export const initialCmsData = {
       "badge": "Executive Grade",
       "description": "Top-tier curated merchandise for high-impact client gifts, leadership kits, and VIP conference delegations.",
       "prices": {
-        "GBP": 30,
-        "USD": 30,
-        "PKR": 8800
+        "EUR": 30
       },
       "priceNotes": "Per person / recipient (luxury magnetic closure box optional)",
       "packagingPrice": {
-        "GBP": 6,
-        "USD": 8,
-        "PKR": 1800
+        "EUR": 6
       },
       "brandingPrice": {
-        "GBP": 0,
-        "USD": 0,
-        "PKR": 0
+        "EUR": 0
       },
       "minRecipients": 10,
       "isAvailable": true,
@@ -1153,12 +1137,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 6.5,
-        "USD": 7.5,
-        "PKR": 1800
+        "EUR": 6.5
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1209,12 +1191,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1625910513413-7fc43a3d54ef?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 10.5,
-        "USD": 12,
-        "PKR": 2900
+        "EUR": 10.5
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1262,12 +1242,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 16,
-        "USD": 19,
-        "PKR": 4600
+        "EUR": 16
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1316,12 +1294,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 4.5,
-        "USD": 5,
-        "PKR": 1150
+        "EUR": 4.5
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1364,12 +1340,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 4,
-        "USD": 4.5,
-        "PKR": 1100
+        "EUR": 4
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1411,12 +1385,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 7.5,
-        "USD": 9,
-        "PKR": 2200
+        "EUR": 7.5
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1459,12 +1431,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 5,
-        "USD": 6,
-        "PKR": 1400
+        "EUR": 5
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1505,12 +1475,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 4.5,
-        "USD": 5,
-        "PKR": 1250
+        "EUR": 4.5
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1554,12 +1522,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 8,
-        "USD": 9.5,
-        "PKR": 2400
+        "EUR": 8
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1601,12 +1567,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 1.2,
-        "USD": 1.5,
-        "PKR": 350
+        "EUR": 1.2
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1648,12 +1612,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1585336261026-621e25d4826b?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 5,
-        "USD": 6.5,
-        "PKR": 1600
+        "EUR": 5
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1693,12 +1655,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 3.2,
-        "USD": 3.8,
-        "PKR": 950
+        "EUR": 3.2
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1740,12 +1700,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 8.5,
-        "USD": 10,
-        "PKR": 2500
+        "EUR": 8.5
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1788,12 +1746,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 22,
-        "USD": 26,
-        "PKR": 6500
+        "EUR": 22
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1834,12 +1790,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 1.1,
-        "USD": 1.3,
-        "PKR": 300
+        "EUR": 1.1
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1877,12 +1831,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1616440347437-b1c73416efc2?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 5.5,
-        "USD": 6.8,
-        "PKR": 1700
+        "EUR": 5.5
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1925,12 +1877,10 @@ export const initialCmsData = {
         "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80"
       ],
       "prices": {
-        "GBP": 28,
-        "USD": 32,
-        "PKR": 8500
+        "EUR": 28
       },
       "currencies": [
-        "GBP",
+        "EUR",
         "USD",
         "PKR"
       ],
@@ -1956,6 +1906,7 @@ export const initialCmsData = {
       "status": "published",
       "productionTime": "7-12 business days",
       "specs": "Custom Die-Cut EVA Foam Insert, 1200 GSM Rigid Box Board, Full CMYK"
-    }
+    },
+    ...merchandiseCatalogAdditions
   ]
 };

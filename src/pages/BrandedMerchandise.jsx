@@ -1,5 +1,5 @@
 import PublicImage from '../components/PublicImage';
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { useCms } from '../data/CmsContext';
 import { useSeo } from '../lib/useSeo';
 import { api } from '../lib/api';
@@ -8,7 +8,7 @@ import MerchandiseArtwork from '../components/MerchandiseArtwork';
 import '../styles/merchandise.css';
 
 const CURRENCIES = [
-  { code: 'GBP', symbol: '£', label: 'GBP (£)' },
+  { code: 'EUR', symbol: '€', label: 'EUR (€)' },
   { code: 'USD', symbol: '$', label: 'USD ($)' },
   { code: 'PKR', symbol: 'Rs ', label: 'PKR (Rs)' },
 ];
@@ -49,7 +49,36 @@ export default function BrandedMerchandise() {
   );
 
   // Currency selection
-  const [currency, setCurrency] = useState('GBP');
+  const [currency, setCurrency] = useState('EUR');
+  // Dated reference values keep estimates usable if the rate service is offline.
+  const [exchangeRates, setExchangeRates] = useState({ USD: 1.08, PKR: 299.67, date: '2026-12-13' });
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('https://api.frankfurter.dev/v2/rates?base=eur&quotes=usd,pkr', { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('Exchange rate unavailable');
+        return response.json();
+      })
+      .then((result) => {
+        const usd = result.find?.((entry) => entry.quote === 'USD');
+        const pkr = result.find?.((entry) => entry.quote === 'PKR');
+        if (usd?.rate > 0 && pkr?.rate > 0 && /^\d{4}-\d{2}-\d{2}$/.test(usd.date)) {
+          setExchangeRates({ USD: usd.rate, PKR: pkr.rate, date: usd.date });
+        }
+      })
+      .catch(() => { /* The dated reference above remains available offline. */ });
+    return () => controller.abort();
+  }, []);
+
+  const priceFor = useCallback((prices, selectedCurrency = currency) => {
+    if (!prices || typeof prices !== 'object') return null;
+    const base = prices.EUR ?? prices.GBP;
+    if (base == null || !Number.isFinite(Number(base))) return null;
+    if (selectedCurrency === 'EUR') return Number(base);
+    const rate = exchangeRates[selectedCurrency];
+    return rate ? Math.round(Number(base) * rate * (selectedCurrency === 'PKR' ? 1 : 100)) / (selectedCurrency === 'PKR' ? 1 : 100) : null;
+  }, [currency, exchangeRates]);
 
   // Package builder state
   const [selectedTier, setSelectedTier] = useState('Standard');
@@ -139,7 +168,8 @@ export default function BrandedMerchandise() {
             productName: prod.name,
             category: prod.category,
             image: prod.image,
-            unitPrice: prod.prices?.[currency] ?? 0,
+            prices: prod.prices,
+            unitPrice: priceFor(prod.prices),
             quantity: 1,
             selectedColor: prod.colors?.[0] || 'Default',
             selectedSize: prod.sizes?.[0] || '',
@@ -150,7 +180,15 @@ export default function BrandedMerchandise() {
         .filter(Boolean);
       setBuilderItems(items);
     }
-  }, [selectedTier, packages, products, currency]);
+  }, [selectedTier, packages, products, priceFor]);
+
+  useEffect(() => {
+    if (selectedTier !== 'Custom') return;
+    setBuilderItems((items) => items.map((item) => ({
+      ...item,
+      unitPrice: priceFor(item.prices),
+    })));
+  }, [selectedTier, priceFor]);
 
   // Handle tier click
   const handleSelectTier = (tierName) => {
@@ -197,7 +235,8 @@ export default function BrandedMerchandise() {
           productName: product.name,
           category: product.category,
           image: product.image,
-          unitPrice: product.prices?.[currency] ?? 0,
+          prices: product.prices,
+          unitPrice: priceFor(product.prices),
           quantity: 1,
           selectedColor: product.colors?.[0] || 'Default',
           selectedSize: product.sizes?.[0] || '',
@@ -219,12 +258,12 @@ export default function BrandedMerchandise() {
     let packagingFee = 0;
     let isEstimate = true;
 
-    if (selectedTier !== 'Custom' && currentPkgData?.prices?.[currency] !== undefined) {
+    if (selectedTier !== 'Custom' && priceFor(currentPkgData?.prices) !== null) {
       // Fixed tier per-person pricing model
-      const basePerPerson = currentPkgData.prices[currency];
+      const basePerPerson = priceFor(currentPkgData.prices);
       subtotal = basePerPerson * count;
-      if (includePackaging && currentPkgData.packagingPrice?.[currency]) {
-        packagingFee = currentPkgData.packagingPrice[currency] * count;
+      if (includePackaging && priceFor(currentPkgData.packagingPrice)) {
+        packagingFee = priceFor(currentPkgData.packagingPrice) * count;
       }
     } else {
       // Custom sum of items model
@@ -232,20 +271,22 @@ export default function BrandedMerchandise() {
       subtotal = perRecipientSum * count;
       if (includePackaging) {
         // Standard packaging estimate
-        const pkgUnit = currency === 'GBP' ? 4 : currency === 'USD' ? 5 : 1200;
+        const pkgUnit = priceFor({ EUR: 4 });
         packagingFee = pkgUnit * count;
       }
     }
 
-    const total = subtotal + packagingFee;
+    const hasUnpricedItems = selectedTier === 'Custom' && builderItems.some((item) => item.unitPrice == null);
+    const total = hasUnpricedItems ? null : subtotal + packagingFee;
     return {
       subtotal,
       packagingFee,
       total,
-      hasValidPrice: subtotal > 0,
+      hasValidPrice: subtotal > 0 && !hasUnpricedItems,
+      hasUnpricedItems,
       isEstimate,
     };
-  }, [selectedTier, currentPkgData, currency, recipients, includePackaging, builderItems]);
+  }, [selectedTier, currentPkgData, priceFor, recipients, includePackaging, builderItems]);
 
   // Filtered Products for Catalog Explorer
   const filteredProducts = useMemo(() => {
@@ -355,10 +396,10 @@ export default function BrandedMerchandise() {
         quantity: it.quantity,
         selectedColor: it.selectedColor,
         selectedSize: it.selectedSize,
-        unitPrice: it.unitPrice,
+        ...(it.unitPrice == null ? {} : { unitPrice: it.unitPrice }),
       })),
-      estimatedSubtotal: calculatedTotals.subtotal,
-      estimatedTotal: calculatedTotals.total,
+      estimatedSubtotal: calculatedTotals.hasUnpricedItems ? 0 : calculatedTotals.subtotal,
+      estimatedTotal: calculatedTotals.total ?? 0,
       website: quoteForm.website, // honeypot
     };
 
@@ -469,6 +510,7 @@ export default function BrandedMerchandise() {
             ))}
           </div>
         </div>
+        <p className="merch-disclaimer">Euro is the base price. USD and PKR estimates use EUR reference rates (1 EUR = {exchangeRates.USD.toFixed(4)} USD / {exchangeRates.PKR.toFixed(2)} PKR, {exchangeRates.date}). Final quotes may vary.</p>
 
         <section className="merch-package-panel" aria-labelledby="merch-package-heading">
           <div className="merch-section-heading">
@@ -477,7 +519,7 @@ export default function BrandedMerchandise() {
 
           <div className="merch-package-list">
             {packages.map((pkg) => {
-              const price = pkg.prices?.[currency];
+              const price = priceFor(pkg.prices);
               const hasPrice = price != null;
               const highlights = pkg.highlights?.length
                 ? pkg.highlights
@@ -563,7 +605,7 @@ export default function BrandedMerchandise() {
                         </div>
                         <strong>{p.tier}</strong>
                         <span className="merch-tier-price">
-                          {formatMoney(p.prices?.[currency], currency)} <small>/ person</small>
+                          {formatMoney(priceFor(p.prices), currency)} <small>/ person</small>
                         </span>
                       </button>
                     );
@@ -697,7 +739,7 @@ export default function BrandedMerchandise() {
                           <strong className="merch-packaging-title">Luxury Gift Box &amp; Satin Ribbon</strong>
                           <span className="merch-packaging-sep">&bull;</span>
                           <span className="merch-packaging-price">
-                            +{formatMoney(currency === 'GBP' ? 4 : currency === 'USD' ? 5 : 1200, currency)}/person
+                            +{formatMoney(priceFor({ EUR: 4 }), currency)}/person
                           </span>
                         </div>
                         <p className="merch-packaging-desc">
@@ -809,7 +851,7 @@ export default function BrandedMerchandise() {
                             <i className="fas fa-trash-can" aria-hidden="true" />
                           </button>
                           <div className="merch-item-price">
-                            {formatMoney((item.unitPrice || 0) * (item.quantity || 1), currency)}
+                            {item.unitPrice == null ? 'Request Quote' : formatMoney(item.unitPrice * (item.quantity || 1), currency)}
                           </div>
                         </div>
                       </div>
@@ -840,7 +882,7 @@ export default function BrandedMerchandise() {
 
               <div className="merch-summary-row">
                 <span>Merchandise Subtotal:</span>
-                <strong>{formatMoney(calculatedTotals.subtotal, currency)}</strong>
+                <strong>{calculatedTotals.hasUnpricedItems ? 'Request Quote' : formatMoney(calculatedTotals.subtotal, currency)}</strong>
               </div>
 
               {includePackaging && (
@@ -916,7 +958,7 @@ export default function BrandedMerchandise() {
           {/* Product Cards Grid */}
           <div className="merch-products-grid">
             {filteredProducts.map((prod) => {
-              const price = prod.prices?.[currency];
+              const price = priceFor(prod.prices);
               const hasPrice = price !== undefined && price !== null;
 
               return (
@@ -936,7 +978,7 @@ export default function BrandedMerchandise() {
                     <div className="merch-prod-footer">
                       <div>
                         <div className="merch-prod-price">{hasPrice ? formatMoney(price, currency) : 'Quote Only'}</div>
-                        <div className="merch-prod-moq">Min MOQ: {prod.minQuantity || 20} units</div>
+                        <div className="merch-prod-moq">{prod.minQuantity ? `Min MOQ: ${prod.minQuantity} units` : 'Minimum order: Ask for quote'}</div>
                       </div>
                     </div>
 
@@ -1349,13 +1391,13 @@ export default function BrandedMerchandise() {
 
             <div className="row g-2 mt-2 mb-3" style={{ fontSize: '0.85rem', color: 'var(--text-soft)' }}>
               <div className="col-6">
-                <strong>Base Price:</strong> {formatMoney(activeProductModal.prices?.[currency], currency)}
+                <strong>Base Price:</strong> {formatMoney(priceFor(activeProductModal.prices), currency)}
               </div>
               <div className="col-6">
-                <strong>Min MOQ:</strong> {activeProductModal.minQuantity || 20} units
+                <strong>Min MOQ:</strong> {activeProductModal.minQuantity ? `${activeProductModal.minQuantity} units` : 'Ask for quote'}
               </div>
               <div className="col-6">
-                <strong>Lead Time:</strong> {activeProductModal.productionTime || '5-7 business days'}
+                <strong>Lead Time:</strong> {activeProductModal.productionTime || 'Confirm with team'}
               </div>
               <div className="col-6">
                 <strong>Branding:</strong> {(activeProductModal.brandingMethods || []).join(', ')}

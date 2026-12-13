@@ -109,7 +109,7 @@ const REQUIRED = {
   students:             { name: '' },
   merchandiseInquiries: {
     status: 'new', reference: () => `MQ-${Date.now().toString().slice(-6)}`,
-    fullName: '', email: '', company: '', country: '', city: '', currency: 'GBP', recipients: 1,
+    fullName: '', email: '', company: '', country: '', city: '', currency: 'EUR', recipients: 1,
   },
 };
 

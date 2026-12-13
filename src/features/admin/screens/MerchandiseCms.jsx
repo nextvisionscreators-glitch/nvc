@@ -340,46 +340,28 @@ export default function MerchandiseCms() {
 
                   {/* Independent Currencies Pricing */}
                   <div className="mb-3 p-2 rounded" style={{ background: 'var(--surface-soft)' }}>
-                    <span className="small text-muted d-block fw-bold mb-1">Independent Regional Pricing</span>
+                    <span className="small text-muted d-block fw-bold mb-1">EUR base price; USD and PKR convert automatically on the public page</span>
                     <div className="row g-2">
                       <div className="col-4">
-                        <label className="small text-muted">GBP (£)</label>
+                        <label className="small text-muted">EUR (€)</label>
                         <input
                           type="number"
                           className="form-control form-control-sm"
-                          value={pkg.prices?.GBP ?? ''}
+                          value={pkg.prices?.EUR ?? pkg.prices?.GBP ?? ''}
                           onChange={(e) => {
                             const copy = [...packages];
-                            copy[idx].prices = { ...copy[idx].prices, GBP: Number(e.target.value) || 0 };
+                            copy[idx].prices = { ...copy[idx].prices, EUR: Number(e.target.value) || 0 };
                             setPackages(copy);
                           }}
                         />
                       </div>
                       <div className="col-4">
                         <label className="small text-muted">USD ($)</label>
-                        <input
-                          type="number"
-                          className="form-control form-control-sm"
-                          value={pkg.prices?.USD ?? ''}
-                          onChange={(e) => {
-                            const copy = [...packages];
-                            copy[idx].prices = { ...copy[idx].prices, USD: Number(e.target.value) || 0 };
-                            setPackages(copy);
-                          }}
-                        />
+                        <input className="form-control form-control-sm" value="Auto from EUR" readOnly />
                       </div>
                       <div className="col-4">
                         <label className="small text-muted">PKR (Rs)</label>
-                        <input
-                          type="number"
-                          className="form-control form-control-sm"
-                          value={pkg.prices?.PKR ?? ''}
-                          onChange={(e) => {
-                            const copy = [...packages];
-                            copy[idx].prices = { ...copy[idx].prices, PKR: Number(e.target.value) || 0 };
-                            setPackages(copy);
-                          }}
-                        />
+                        <input className="form-control form-control-sm" value="Auto from EUR" readOnly />
                       </div>
                     </div>
                   </div>
@@ -389,43 +371,25 @@ export default function MerchandiseCms() {
                     <span className="small text-muted d-block fw-bold mb-1">Gift Packaging Charge</span>
                     <div className="row g-2">
                       <div className="col-4">
-                        <label className="small text-muted">GBP (£)</label>
+                        <label className="small text-muted">EUR (€)</label>
                         <input
                           type="number"
                           className="form-control form-control-sm"
-                          value={pkg.packagingPrice?.GBP ?? ''}
+                          value={pkg.packagingPrice?.EUR ?? pkg.packagingPrice?.GBP ?? ''}
                           onChange={(e) => {
                             const copy = [...packages];
-                            copy[idx].packagingPrice = { ...copy[idx].packagingPrice, GBP: Number(e.target.value) || 0 };
+                            copy[idx].packagingPrice = { ...copy[idx].packagingPrice, EUR: Number(e.target.value) || 0 };
                             setPackages(copy);
                           }}
                         />
                       </div>
                       <div className="col-4">
                         <label className="small text-muted">USD ($)</label>
-                        <input
-                          type="number"
-                          className="form-control form-control-sm"
-                          value={pkg.packagingPrice?.USD ?? ''}
-                          onChange={(e) => {
-                            const copy = [...packages];
-                            copy[idx].packagingPrice = { ...copy[idx].packagingPrice, USD: Number(e.target.value) || 0 };
-                            setPackages(copy);
-                          }}
-                        />
+                        <input className="form-control form-control-sm" value="Auto from EUR" readOnly />
                       </div>
                       <div className="col-4">
                         <label className="small text-muted">PKR (Rs)</label>
-                        <input
-                          type="number"
-                          className="form-control form-control-sm"
-                          value={pkg.packagingPrice?.PKR ?? ''}
-                          onChange={(e) => {
-                            const copy = [...packages];
-                            copy[idx].packagingPrice = { ...copy[idx].packagingPrice, PKR: Number(e.target.value) || 0 };
-                            setPackages(copy);
-                          }}
-                        />
+                        <input className="form-control form-control-sm" value="Auto from EUR" readOnly />
                       </div>
                     </div>
                   </div>
@@ -620,7 +584,7 @@ export default function MerchandiseCms() {
                     shortDescription: 'Product summary',
                     description: 'Detailed product description',
                     image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80',
-                    prices: { GBP: 10, USD: 12, PKR: 2800 },
+                    prices: { EUR: 10 },
                     colors: ['Black', 'Navy', 'White'],
                     sizes: ['S', 'M', 'L', 'XL'],
                     brandingMethods: ['Screen Printing', 'Embroidery'],
@@ -647,7 +611,7 @@ export default function MerchandiseCms() {
                   <th style={{ width: '60px' }}>Media</th>
                   <th>Product</th>
                   <th>Category</th>
-                  <th>Pricing (GBP/USD/PKR)</th>
+                  <th>Pricing (EUR base; USD / PKR auto)</th>
                   <th>MOQ</th>
                   <th>Status</th>
                   <th style={{ width: '130px' }}>Actions</th>
@@ -672,7 +636,7 @@ export default function MerchandiseCms() {
                     </td>
                     <td>
                       <span className="small">
-                        £{prod.prices?.GBP ?? '—'} / ${prod.prices?.USD ?? '—'} / Rs {prod.prices?.PKR ?? '—'}
+                        €{prod.prices?.EUR ?? prod.prices?.GBP ?? 'Quote'} / USD and PKR auto
                       </span>
                     </td>
                     <td>{prod.minQuantity || 20}</td>
@@ -824,16 +788,16 @@ export default function MerchandiseCms() {
 
               {/* Regional Pricing */}
               <div className="col-4">
-                <label className="form-label text-muted small">Price GBP (£)</label>
+                <label className="form-label text-muted small">Price EUR (€)</label>
                 <input
                   type="number"
                   step="0.01"
                   className="form-control form-control-sm"
-                  value={editingProduct.prices?.GBP ?? ''}
+                  value={editingProduct.prices?.EUR ?? editingProduct.prices?.GBP ?? ''}
                   onChange={(e) =>
                     setEditingProduct({
                       ...editingProduct,
-                      prices: { ...editingProduct.prices, GBP: Number(e.target.value) || 0 },
+                      prices: { ...editingProduct.prices, EUR: Number(e.target.value) || 0 },
                     })
                   }
                 />
@@ -841,34 +805,12 @@ export default function MerchandiseCms() {
 
               <div className="col-4">
                 <label className="form-label text-muted small">Price USD ($)</label>
-                <input
-                  type="number"
-                  step="0.01"
-                  className="form-control form-control-sm"
-                  value={editingProduct.prices?.USD ?? ''}
-                  onChange={(e) =>
-                    setEditingProduct({
-                      ...editingProduct,
-                      prices: { ...editingProduct.prices, USD: Number(e.target.value) || 0 },
-                    })
-                  }
-                />
+                <input className="form-control form-control-sm" value="Auto from EUR" readOnly />
               </div>
 
               <div className="col-4">
                 <label className="form-label text-muted small">Price PKR (Rs)</label>
-                <input
-                  type="number"
-                  step="1"
-                  className="form-control form-control-sm"
-                  value={editingProduct.prices?.PKR ?? ''}
-                  onChange={(e) =>
-                    setEditingProduct({
-                      ...editingProduct,
-                      prices: { ...editingProduct.prices, PKR: Number(e.target.value) || 0 },
-                    })
-                  }
-                />
+                <input className="form-control form-control-sm" value="Auto from EUR" readOnly />
               </div>
 
               <div className="col-md-6">

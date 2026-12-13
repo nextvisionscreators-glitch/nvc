@@ -63,7 +63,7 @@ const columns = [
     width: '130px',
     render: (r) => (
       <span className="ax-num">
-        {r.currency || 'GBP'} {Number(r.estimatedTotal || 0).toLocaleString()}
+        {r.currency || 'EUR'} {Number(r.estimatedTotal || 0).toLocaleString()}
       </span>
     ),
   },
@@ -110,9 +110,9 @@ export default function MerchandiseInquiries() {
       key: 'currency',
       label: 'Currency',
       type: 'select',
-      default: 'GBP',
+      default: 'EUR',
       options: [
-        { value: 'GBP', label: 'GBP (£)' },
+        { value: 'EUR', label: 'EUR (€)' },
         { value: 'USD', label: 'USD ($)' },
         { value: 'PKR', label: 'PKR (Rs)' },
       ],
@@ -194,12 +194,12 @@ export default function MerchandiseInquiries() {
             { label: 'Package Tier', value: <span className="ax-badge ax-badge--info">{r.packageTier}</span> },
             { label: 'Recipients Count', value: `${r.recipients} people` },
             { label: 'Currency', value: r.currency },
-            { label: 'Estimated Total', value: `${r.currency || 'GBP'} ${Number(r.estimatedTotal || 0).toLocaleString()}` },
+            { label: 'Estimated Total', value: `${r.currency || 'EUR'} ${Number(r.estimatedTotal || 0).toLocaleString()}` },
             {
               label: 'Private Supplier Cost',
               value: (
                 <span style={{ color: 'var(--brand-gold, #E3B15C)', fontWeight: 600 }}>
-                  {r.currency || 'GBP'} {Number(r.supplierCost || 0).toLocaleString()} (Confidential)
+                  {r.currency || 'EUR'} {Number(r.supplierCost || 0).toLocaleString()} (Confidential)
                 </span>
               ),
             },
@@ -268,7 +268,7 @@ export default function MerchandiseInquiries() {
                 id="pipeline-note-input"
                 rows="3"
                 className="form-control merch-textarea"
-                placeholder="e.g. Deposit received, supplier quote confirmed at £620..."
+                placeholder="e.g. Deposit received, supplier quote confirmed at €620..."
                 value={statusNote}
                 onChange={(e) => setStatusNote(e.target.value)}
               />

@@ -97,6 +97,19 @@ function prerenderSeoPlugin() {
         const ogTags = `  <link rel="canonical" href="${canonicalUrl}" />\n  <meta property="og:title" content="${route.title}" />\n  <meta property="og:description" content="${route.description}" />\n  <meta property="og:url" content="${canonicalUrl}" />\n`;
         routeHtml = routeHtml.replace(/<\/head>/i, `${ogTags}</head>`);
 
+        // Keep the semantic snapshot available to non-JavaScript crawlers while
+        // showing visitors a centered, branded loading state during hydration.
+        const loadingShell = `<script>document.documentElement.classList.add('nvc-js-loading')</script>
+          <style>
+            html.nvc-js-loading .prerendered-route-snapshot { display: none !important; }
+            html.nvc-js-loading #root:has(> .prerendered-route-snapshot)::before {
+              content: ''; display: block; min-height: 100vh;
+              background: #f7f9fc url('/images/logo.webp') center center / 88px auto no-repeat;
+            }
+            html[data-theme="dark"].nvc-js-loading #root:has(> .prerendered-route-snapshot)::before { background-color: #09142b; }
+          </style>`;
+        routeHtml = routeHtml.replace(/<\/head>/i, `${loadingShell}</head>`);
+
         // Inject semantic snapshot inside #root for crawlers without JavaScript execution
         const semanticPrerender = `
           <div class="prerendered-route-snapshot" data-prerendered="${route.path}">
