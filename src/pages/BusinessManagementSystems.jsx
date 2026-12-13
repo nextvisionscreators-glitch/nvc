@@ -260,7 +260,7 @@ export default function BusinessManagementSystems() {
       provider: {
         '@type': 'Organization',
         name: 'Next Vision Creators',
-        url: 'https://nextvisioncreators.com',
+        url: 'https://nextvisioncreator.com',
       },
       areaServed: 'Worldwide',
       description:
@@ -353,7 +353,7 @@ export default function BusinessManagementSystems() {
                 </div>
                 <div className="bms-window-url">
                   <i className="fas fa-lock text-success" aria-hidden="true" />
-                  <span>https://bms.nextvisioncreators.com/live-demo</span>
+                  <span>https://bms.nextvisioncreator.com/live-demo</span>
                 </div>
                 <div className="bms-window-status">
                   <span className="bms-live-pulse" aria-hidden="true" />

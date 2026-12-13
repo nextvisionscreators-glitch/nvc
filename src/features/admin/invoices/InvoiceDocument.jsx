@@ -17,7 +17,7 @@ const COMPANY = {
   address: 'Main GT Road, near Taxi Stand, Kamoke, District Gujranwala, Pakistan',
   phone: '0331-6996815',
   email: 'nextvisionscreators@gmail.com',
-  website: 'nextvisioncreators.com',
+  website: 'nextvisioncreator.com',
   logo: '/images/logo.webp',
 };
 

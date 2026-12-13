@@ -59,7 +59,7 @@ export default function Contact() {
       `💼 *Service:* ${formData.service || 'General Inquiry'}`,
       `📝 *Message:* ${formData.message.trim()}`,
       ``,
-      `Sent via nextvisioncreators.com`
+      `Sent via nextvisioncreator.com`
     ];
     const encodedMessage = encodeURIComponent(messageLines.join('\n'));
     const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedMessage}`;

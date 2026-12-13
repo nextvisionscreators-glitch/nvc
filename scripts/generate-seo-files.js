@@ -6,7 +6,7 @@
  * the sitemap on the next build rather than requiring someone to remember.
  *
  *   node scripts/generate-seo-files.js
- *   SITE_URL=https://nextvisioncreators.com node scripts/generate-seo-files.js
+ *   SITE_URL=https://nextvisioncreator.com node scripts/generate-seo-files.js
  */
 
 import fs from 'node:fs';
@@ -17,7 +17,7 @@ import { DatabaseSync } from 'node:sqlite';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(root, 'public');
 const DB_FILE = process.env.DB_FILE || path.join(root, 'server', 'nvc.db');
-const SITE = (process.env.SITE_URL || 'https://nextvisioncreators.com').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://nextvisioncreator.com').replace(/\/$/, '');
 
 /** Static routes, with how important each is and how often it really changes. */
 const STATIC_ROUTES = [

@@ -75,7 +75,7 @@ export default function PrivacyPolicy() {
                 <p>
                   Welcome to <strong>Next Vision Creators</strong> ("NVC", "we", "us", or "our"). 
                   We respect your privacy and are committed to protecting personal data collected through our 
-                  website (<a href="https://nextvisioncreators.com">nextvisioncreators.com</a>), portals, 
+                  website (<a href="https://nextvisioncreator.com">nextvisioncreator.com</a>), portals,
                   booking workflows, educational courses, and creative media services.
                 </p>
                 <div className="legal-callout">

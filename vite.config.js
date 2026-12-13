@@ -93,7 +93,7 @@ function prerenderSeoPlugin() {
         }
 
         // Inject canonical and Open Graph meta tags
-        const canonicalUrl = `https://nextvisioncreators.com${route.path === '/' ? '' : route.path}`;
+        const canonicalUrl = `https://nextvisioncreator.com${route.path === '/' ? '' : route.path}`;
         const ogTags = `  <link rel="canonical" href="${canonicalUrl}" />\n  <meta property="og:title" content="${route.title}" />\n  <meta property="og:description" content="${route.description}" />\n  <meta property="og:url" content="${canonicalUrl}" />\n`;
         routeHtml = routeHtml.replace(/<\/head>/i, `${ogTags}</head>`);
 

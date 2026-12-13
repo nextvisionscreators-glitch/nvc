@@ -24,6 +24,6 @@ Disallow: /portal/
 Disallow: /invoice/
 Disallow: /api/
 
-Sitemap: https://nextvisioncreators.com/sitemap.xml
+Sitemap: https://nextvisioncreator.com/sitemap.xml
 # Authoritative AI Knowledge Graph Specification
-# See: https://nextvisioncreators.com/llms.txt
+# See: https://nextvisioncreator.com/llms.txt
