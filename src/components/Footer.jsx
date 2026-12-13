@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCms } from '../data/CmsContext';
 
 export default function Footer({ onNavigate }) {
-  const { data } = useCms();
+  const { data, source } = useCms();
   const { general = {}, socials = {} } = data || {};
 
   const navigate = useNavigate();
@@ -173,7 +173,7 @@ export default function Footer({ onNavigate }) {
 
           {/* Col 3: Services & Portals */}
           <div className="col-lg-3 col-md-6 footer-links">
-            <h5 className="footer-col-heading">Solutions &amp; Portals</h5>
+            <h5 className="footer-col-heading">Solutions</h5>
             <ul className="list-unstyled">
               <li><a href="#services" onClick={(e) => handleLinkClick(e, 'services')}>Video Post-Production (4K/8K)</a></li>
               <li><a href="#services" onClick={(e) => handleLinkClick(e, 'services')}>YouTube Automation &amp; Shorts</a></li>
@@ -191,7 +191,7 @@ export default function Footer({ onNavigate }) {
                   <span className="badge-new-pill">NEW</span>
                 </Link>
               </li>
-              <li className="mt-3 pt-3 border-top border-secondary border-opacity-25">
+              {source === 'server' && <><li className="mt-3 pt-3 border-top border-secondary border-opacity-25">
                 <a href="/portal/client" className="footer-portal-link client">
                   <i className="fas fa-user-shield me-2" aria-hidden="true" />
                   <span>Client Tracking Portal</span>
@@ -202,7 +202,7 @@ export default function Footer({ onNavigate }) {
                   <i className="fas fa-graduation-cap me-2" aria-hidden="true" />
                   <span>Student Training Portal</span>
                 </a>
-              </li>
+              </li></>}
             </ul>
           </div>
 

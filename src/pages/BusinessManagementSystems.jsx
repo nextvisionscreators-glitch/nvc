@@ -26,7 +26,7 @@ const MODULES = [
     title: '3. Projects & Task Management',
     badge: 'Productivity',
     desc: 'Project assignments, task tracking, Kanban milestones, team collaboration boards, and deadline progress monitoring.',
-    bullets: ['Interactive Kanban & Gantt', 'Team workload allocation', 'Milestone milestone alerts'],
+    bullets: ['Interactive Kanban & Gantt', 'Team workload allocation', 'Milestone alerts'],
   },
   {
     icon: 'fas fa-file-invoice-dollar',
@@ -440,9 +440,9 @@ export default function BusinessManagementSystems() {
                       <div className="bms-preview-panel">
                         <div className="bms-panel-title">
                           <span>Monthly Revenue Distribution (USD)</span>
-                          <span className="badge bg-primary-subtle text-primary" style={{ fontSize: '0.72rem' }}>Live Ledger Feed</span>
+                          <span className="badge bg-primary-subtle text-primary" style={{ fontSize: '0.72rem' }}>Illustrative Preview</span>
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '14px', height: '160px', paddingTop: '20px' }}>
+                        <div className="bms-revenue-chart">
                           {[
                             { m: 'May', h: '45%', v: '$85K' },
                             { m: 'Jun', h: '62%', v: '$118K' },
@@ -451,17 +451,15 @@ export default function BusinessManagementSystems() {
                             { m: 'Sep', h: '88%', v: '$162K' },
                             { m: 'Oct', h: '100%', v: '$184K' },
                           ].map((bar, bIdx) => (
-                            <div key={bIdx} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%' }}>
-                              <span style={{ fontSize: '0.7rem', color: 'var(--muted)', marginBottom: 'auto' }}>{bar.v}</span>
-                              <div style={{
-                                width: '100%',
-                                height: bar.h,
-                                background: 'linear-gradient(180deg, #22d3ee 0%, #2b6bf3 100%)',
-                                borderRadius: '6px 6px 0 0',
-                                opacity: bIdx === 5 ? 1 : 0.75,
-                                transition: 'height 0.3s ease',
-                              }} />
-                              <span style={{ fontSize: '0.74rem', color: 'var(--muted)', marginTop: '8px' }}>{bar.m}</span>
+                            <div key={bIdx} className="bms-revenue-column">
+                              <span className="bms-revenue-value">{bar.v}</span>
+                              <div className="bms-revenue-bar-track">
+                                <div className="bms-revenue-bar" style={{
+                                  height: bar.h,
+                                  opacity: bIdx === 5 ? 1 : 0.75,
+                                }} />
+                              </div>
+                              <span className="bms-revenue-month">{bar.m}</span>
                             </div>
                           ))}
                         </div>

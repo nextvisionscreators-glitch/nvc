@@ -1059,6 +1059,64 @@
   justify-content: space-between;
 }
 
+.bms-revenue-chart {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px;
+  height: 160px;
+  padding-top: 20px;
+}
+
+.bms-revenue-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+}
+
+.bms-revenue-value,
+.bms-revenue-month {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.bms-revenue-value {
+  font-size: 0.7rem;
+  margin-bottom: 6px;
+}
+
+.bms-revenue-bar-track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.bms-revenue-bar {
+  width: 100%;
+  background: linear-gradient(180deg, #22d3ee 0%, #2b6bf3 100%);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.3s ease;
+}
+
+.bms-revenue-month {
+  font-size: 0.74rem;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .bms-window-url { display: none; }
+  .bms-saas-viewport { padding: 12px; }
+  .bms-preview-panel { padding: 12px; }
+  .bms-panel-title { flex-wrap: wrap; gap: 8px; }
+  .bms-revenue-chart { gap: 4px; }
+  .bms-revenue-value { font-size: 0.62rem; letter-spacing: -0.02em; }
+  .bms-revenue-month { font-size: 0.66rem; }
+}
+
 [data-theme="light"] .bms-panel-title {
   color: #0c1b3a;
 }
