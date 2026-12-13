@@ -22,12 +22,12 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataPath = path.resolve(root, process.env.DATA_FILE || 'server/data.json');
 const uploadDir = path.resolve(root, process.env.UPLOAD_DIR || 'server/uploads');
-const backupDir = path.join(root, 'server', 'backups');
 fs.mkdirSync(uploadDir, { recursive: true });
 
 const { jwtSecret, refreshSecret } = loadSecrets();
 const isProd = process.env.NODE_ENV === 'production';
 const dbFile = path.resolve(root, process.env.DB_FILE || 'server/nvc.db');
+const backupDir = path.resolve(root, process.env.BACKUP_DIR || 'server/backups');
 /**
  * SQLite is the source of truth. server/data.json is the pre-migration
  * backup — it is read once, only to seed a brand-new database, and is never
