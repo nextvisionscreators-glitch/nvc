@@ -117,127 +117,81 @@ export const initialCmsData = {
   ],
   "pricing": [
     {
-      "name": "Starter",
-      "description": "Perfect for small businesses and startups",
-      "price": "$199",
-      "original": "$299",
+      "name": "NextGen Ignite",
+      "description": "Essential Social Presence & Brand Foundation for startups and growing businesses.",
+      "price": "$359",
+      "original": "",
+      "period": "/month",
       "featured": false,
       "features": [
-        {
-          "name": "Social Media Management (2 platforms)",
-          "included": true
-        },
-        {
-          "name": "Basic Video Editing (5 videos)",
-          "included": true
-        },
-        {
-          "name": "Graphic Design (10 posts)",
-          "included": true
-        },
-        {
-          "name": "Monthly Performance Report",
-          "included": true
-        },
-        {
-          "name": "Email Support",
-          "included": false
-        },
-        {
-          "name": "YouTube Automation",
-          "included": false
-        },
-        {
-          "name": "SEO Optimization",
-          "included": false
-        },
-        {
-          "name": "Dedicated Account Manager",
-          "included": false
-        }
-      ]
+        { "name": "Social Media Management for up to 3 platforms", "included": true },
+        { "name": "10 Custom Graphic Design Posts per month", "included": true },
+        { "name": "4 Short-Form Videos per month", "included": true },
+        { "name": "Complete Brand Identity & Profile Branding", "included": true },
+        { "name": "Basic Search Engine Optimization (SEO)", "included": true },
+        { "name": "2 Managed Meta Ad Campaigns per month", "included": true },
+        { "name": "Monthly Performance & Analytics Reporting", "included": true }
+      ],
+      "complimentary": [
+        "Custom Video Thumbnails",
+        "Video SEO: titles, descriptions & tags",
+        "Monthly Strategy Call",
+        "Monthly Cover Banner Updates"
+      ],
+      "notes": ["BMS available with a 15-day free trial. A one-time setup cost applies if you choose to deploy it."]
     },
     {
-      "name": "Professional",
-      "description": "Best for growing businesses",
-      "price": "$349",
-      "original": "$499",
+      "name": "NextGen Growth Pro",
+      "description": "Full-scale content engine, video production & multi-channel growth for scaling brands.",
+      "price": "$799",
+      "original": "",
+      "period": "/month",
       "featured": true,
       "features": [
-        {
-          "name": "Social Media Management (4 platforms)",
-          "included": true
-        },
-        {
-          "name": "Advanced Video Editing (10 videos)",
-          "included": true
-        },
-        {
-          "name": "Graphic Design (25 posts)",
-          "included": true
-        },
-        {
-          "name": "YouTube Channel Optimization",
-          "included": true
-        },
-        {
-          "name": "SEO & Content Strategy",
-          "included": true
-        },
-        {
-          "name": "Weekly Performance Reports",
-          "included": true
-        },
-        {
-          "name": "Priority Support",
-          "included": true
-        },
-        {
-          "name": "Dedicated Account Manager",
-          "included": false
-        }
-      ]
+        { "name": "Social Media Management for up to 4 platforms, including YouTube", "included": true },
+        { "name": "16 Custom Graphic Design Posts per month", "included": true },
+        { "name": "6 Short-Form Videos per month", "included": true },
+        { "name": "2 Long-Form Videos", "included": true },
+        { "name": "Detailed Profile Analysis & Custom Growth Strategy Plan", "included": true },
+        { "name": "4 Managed & Optimized Ad Campaigns per month", "included": true },
+        { "name": "Dedicated Account Team & Priority Customer Support", "included": true },
+        { "name": "Regular Performance & Growth Reporting", "included": true }
+      ],
+      "complimentary": [
+        "Complete YouTube Channel Optimization",
+        "YouTube & Social Cover Banner Design with Monthly Updates",
+        "Custom High-CTR Video Thumbnails",
+        "Full Video SEO: titles, descriptions & tags",
+        "Monthly Strategy Call"
+      ],
+      "notes": ["BMS available with a 15-day free trial. A one-time setup cost applies if you choose to deploy it."]
     },
     {
-      "name": "Enterprise",
-      "description": "Full-service solution for established brands",
-      "price": "$499",
-      "original": "$699",
+      "name": "NextGen Ultimate (BMS)",
+      "description": "All-in-one enterprise operations & business automation suite.",
+      "price": "$1,699",
+      "original": "",
+      "period": "",
       "featured": false,
       "features": [
-        {
-          "name": "Social Media Management (All platforms)",
-          "included": true
-        },
-        {
-          "name": "Video Editing (15 videos)",
-          "included": true
-        },
-        {
-          "name": "Graphic Design (30 posts)",
-          "included": true
-        },
-        {
-          "name": "Complete YouTube Automation",
-          "included": true
-        },
-        {
-          "name": "Advanced SEO & Marketing",
-          "included": true
-        },
-        {
-          "name": "E-Commerce Management",
-          "included": true
-        },
-        {
-          "name": "Dedicated Account Manager",
-          "included": true
-        },
-        {
-          "name": "24/7 Priority Support",
-          "included": true
-        }
-      ]
+        { "name": "Real-Time Dashboard Analytics", "included": true },
+        { "name": "Client & CRM Management", "included": true },
+        { "name": "Project & Task Management", "included": true },
+        { "name": "Finance & Invoice Management", "included": true },
+        { "name": "Inventory & Stock Management for applicable businesses", "included": true },
+        { "name": "HR & Team Management", "included": true },
+        { "name": "Administration & Access Control", "included": true },
+        { "name": "Multi-Device Support for 5 to 10 devices", "included": true },
+        { "name": "Built-In Staff Email & Daily Reporting", "included": true },
+        { "name": "Automated Data Backups", "included": true }
+      ],
+      "complimentary": [
+        "Custom Implementation & Operational Strategy Plan",
+        "Desktop Version Free Trial upon request",
+        "Full Software Feature Walkthrough & Onboarding Overview"
+      ],
+      "link": "/services/business-management-systems",
+      "ctaLabel": "Discuss Your BMS"
     }
   ],
   "counters": [

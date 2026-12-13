@@ -17,8 +17,8 @@ export default function Pricing({ onNavigate }) {
   return (
     <section id="pricing" className="pricing">
       <div className="container">
-        <h2 className="section-title">Pricing Plans</h2>
-        <p className="section-subtitle">Simple, transparent pricing to power your creative vision</p>
+        <h2 className="section-title">NextGen Service Packages &amp; Pricing</h2>
+        <p className="section-subtitle">Scalable digital marketing, content production, and enterprise operations systems engineered to accelerate business performance.</p>
 
         <div className="pricing-section-wrapper">
           <div id="pricing-list">
@@ -45,19 +45,20 @@ export default function Pricing({ onNavigate }) {
                     <h3 className="pricing-name">{plan.name}</h3>
                     <p className="pricing-description">{plan.description}</p>
                     <div className="pricing-rate">
-                      <div className="pricing-price">{plan.price}<span>/month</span></div>
+                      <div className="pricing-price">{plan.price}{(plan.period ?? '/month') && <span>{plan.period ?? '/month'}</span>}</div>
                       {plan.original && (
-                        <div className="pricing-original" aria-label={'Original price: ' + plan.original + ' per month'}>
-                          <span aria-hidden="true">{plan.original}/month</span>
+                        <div className="pricing-original" aria-label={'Original price: ' + plan.original + (plan.period ?? '/month')}>
+                          <span aria-hidden="true">{plan.original}{plan.period ?? '/month'}</span>
                         </div>
                       )}
                     </div>
                   </div>
 
                   <details className="pricing-disclosure">
-                    <summary>Plan details</summary>
+                    <summary>See everything included</summary>
+                    <h4 className="pricing-detail-heading">Core Deliverables</h4>
                     <ul className="pricing-features">
-                      {plan.features.map((feat, fIdx) => (
+                      {(plan.features || []).map((feat, fIdx) => (
                         <li className={feat.included ? '' : 'not-included'} key={fIdx}>
                           <i
                             className={feat.included ? 'fas fa-check-circle' : 'fas fa-times-circle'}
@@ -67,14 +68,25 @@ export default function Pricing({ onNavigate }) {
                         </li>
                       ))}
                     </ul>
+                    {plan.complimentary?.some((item) => item.trim()) && (
+                      <>
+                        <h4 className="pricing-detail-heading">Complimentary Value-Adds</h4>
+                        <ul className="pricing-features">
+                          {plan.complimentary.filter((item) => item.trim()).map((item, index) => (
+                            <li key={index}><i className="fas fa-gift" aria-hidden="true" />{item}</li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    {plan.notes?.filter((note) => note.trim()).map((note, index) => <p className="pricing-plan-note" key={index}>{note}</p>)}
                   </details>
 
                   <a
-                    href="#contact"
-                    onClick={handleAction}
+                    href={plan.link || '#contact'}
+                    onClick={plan.link ? undefined : handleAction}
                     className={`btn-pricing ${plan.featured ? 'btn-pricing-primary' : 'btn-pricing-outline'}`}
                   >
-                    {plan.name === 'Enterprise' ? 'Contact Sales' : 'Get Started'}
+                    {plan.ctaLabel || 'Get Started'}
                   </a>
                 </div>
               </>

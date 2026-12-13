@@ -1766,6 +1766,18 @@ section:where(:not([class*="ax-"])) {
 .pricing-features li i { color: var(--nvc-success); font-size: 1rem; }
 .pricing-features li.not-included { opacity: 0.45; }
 .pricing-features li.not-included i { color: var(--nvc-muted) !important; }
+.pricing-detail-heading {
+  color: var(--nvc-text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 1.1rem 0 0.45rem;
+}
+.pricing-plan-note {
+  color: var(--nvc-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0 0 1.5rem;
+}
 .btn-pricing {
   width: 100%;
   padding: 13px;

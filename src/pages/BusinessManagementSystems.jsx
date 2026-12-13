@@ -3,6 +3,7 @@ import React, { useState, useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useCms } from '../data/CmsContext';
 import { useSeo } from '../lib/useSeo';
+import { api } from '../lib/api';
 import Footer from '../components/Footer';
 import '../styles/bms.css';
 
@@ -161,7 +162,7 @@ const BMS_FAQS = [
 ];
 
 export default function BusinessManagementSystems() {
-  const { data } = useCms();
+  const { data, source } = useCms();
   const formRef = useRef(null);
 
   useSeo({
@@ -197,6 +198,7 @@ export default function BusinessManagementSystems() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState('');
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const [activePreviewTab, setActivePreviewTab] = useState('analytics');
 
@@ -218,8 +220,10 @@ export default function BusinessManagementSystems() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (formData.website) return;
     setIsSubmitting(true);
     setErrorMessage('');
+    setWhatsappUrl('');
 
     try {
       const payload = {
@@ -231,20 +235,38 @@ export default function BusinessManagementSystems() {
         website: formData.website,
       };
 
-      const res = await fetch('/api/v1/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
+      const message = [
+        '*BMS Consultation Request*',
+        `Name: ${payload.name}`,
+        `Email: ${payload.email}`,
+        `Phone: ${payload.phone}`,
+        payload.message,
+      ].join('\n');
+      const preparedWhatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 
-      const resData = await res.json();
-      if (!res.ok) {
-        throw new Error(resData?.error?.message || 'Failed to submit inquiry. Please try again.');
+      if (source !== 'server') {
+        setWhatsappUrl(preparedWhatsappUrl);
+        window.open(preparedWhatsappUrl, '_blank', 'noopener,noreferrer');
+        return;
       }
 
+      await api.post('/api/v1/leads', payload);
       setSubmitSuccess(true);
-    } catch (err) {
-      setErrorMessage(err.message || 'Something went wrong. Please connect via WhatsApp or email directly.');
+    } catch {
+      setErrorMessage('We could not save your request. Please send it through WhatsApp instead.');
+      const message = [
+        '*BMS Consultation Request*',
+        `Name: ${formData.name}`,
+        `Email: ${formData.email}`,
+        `Phone: ${formData.phone}`,
+        `Company: ${formData.company || 'N/A'}`,
+        `Industry: ${formData.industry}`,
+        `Staff Count: ${formData.staffCount}`,
+        `Modules: ${formData.selectedModules.join(', ')}`,
+        `AI Addon: ${formData.includeAiAddon ? 'Yes' : 'No'}`,
+        `Project Scope: ${formData.requirements}`,
+      ].join('\n');
+      setWhatsappUrl(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`);
     } finally {
       setIsSubmitting(false);
     }
@@ -1014,6 +1036,15 @@ export default function BusinessManagementSystems() {
                       </div>
                     )}
 
+                    {whatsappUrl && !errorMessage && (
+                      <div className="alert alert-info mb-4" role="status">
+                        Your request is ready in WhatsApp. Press Send there to deliver it. If WhatsApp did not open, <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">open your prepared message</a>.
+                      </div>
+                    )}
+                    {whatsappUrl && errorMessage && (
+                      <p className="mb-4"><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Open your prepared WhatsApp message</a></p>
+                    )}
+
                     <div className="row g-3 mb-3">
                       <div className="col-md-6">
                         <label className="bms-form-label">Your Name *</label>
@@ -1172,7 +1203,7 @@ export default function BusinessManagementSystems() {
                       ) : (
                         <>
                           <i className="fas fa-paper-plane me-2" aria-hidden="true" />
-                          Request BMS Architecture Consultation
+                          {source === 'server' ? 'Request BMS Architecture Consultation' : 'Continue Consultation on WhatsApp'}
                         </>
                       )}
                     </button>

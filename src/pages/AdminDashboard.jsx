@@ -407,8 +407,11 @@ export default function AdminDashboard() {
           description: 'Describe who this plan is for',
           price: '$0',
           original: '',
+          period: '/month',
           featured: false,
           features: template,
+          complimentary: [],
+          notes: [],
         }],
       };
     });
@@ -448,20 +451,27 @@ export default function AdminDashboard() {
 
   // Plan field changes
   const handlePlanChange = (planIdx, field, value) => {
-    setSiteData((prev) => {
-      const copy = { ...prev };
-      copy.pricing[planIdx][field] = value;
-      return copy;
-    });
+    setSiteData((prev) => ({
+      ...prev,
+      pricing: prev.pricing.map((plan, index) =>
+        index === planIdx ? { ...plan, [field]: value } : plan
+      ),
+    }));
   };
 
   // Plan feature checklist changes
   const handlePlanFeatureChecklistChange = (planIdx, featIdx, field, value) => {
-    setSiteData((prev) => {
-      const copy = { ...prev };
-      copy.pricing[planIdx].features[featIdx][field] = value;
-      return copy;
-    });
+    setSiteData((prev) => ({
+      ...prev,
+      pricing: prev.pricing.map((plan, index) =>
+        index === planIdx ? {
+          ...plan,
+          features: plan.features.map((feature, featureIndex) =>
+            featureIndex === featIdx ? { ...feature, [field]: value } : feature
+          ),
+        } : plan
+      ),
+    }));
   };
 
   // Report success only after the content API confirms the save.
@@ -2048,7 +2058,7 @@ export default function AdminDashboard() {
                     </div>
                     <div className="row g-2 mb-3">
                       <div className="col-6">
-                        <label className="form-label">Price/mo</label>
+                        <label className="form-label">Price</label>
                         <input
                           type="text"
                           className="form-control"
@@ -2061,10 +2071,20 @@ export default function AdminDashboard() {
                         <input
                           type="text"
                           className="form-control"
-                          value={plan.original}
+                          value={plan.original || ''}
                           onChange={(e) => handlePlanChange(planIdx, 'original', e.target.value)}
                         />
                       </div>
+                    </div>
+                    <div className="mb-3">
+                      <label className="form-label">Price Period (leave blank for a fixed price)</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        value={plan.period ?? '/month'}
+                        onChange={(e) => handlePlanChange(planIdx, 'period', e.target.value)}
+                        placeholder="/month"
+                      />
                     </div>
                     <div className="mb-3">
                       <label className="form-label">Short Description</label>
@@ -2073,6 +2093,24 @@ export default function AdminDashboard() {
                         className="form-control"
                         value={plan.description}
                         onChange={(e) => handlePlanChange(planIdx, 'description', e.target.value)}
+                      />
+                    </div>
+                    <div className="mb-3">
+                      <label className="form-label">Complimentary Value-Adds (one per line)</label>
+                      <textarea
+                        className="form-control"
+                        rows="4"
+                        value={(plan.complimentary || []).join('\n')}
+                        onChange={(e) => handlePlanChange(planIdx, 'complimentary', e.target.value.split('\n'))}
+                      />
+                    </div>
+                    <div className="mb-3">
+                      <label className="form-label">Notes (one per line)</label>
+                      <textarea
+                        className="form-control"
+                        rows="3"
+                        value={(plan.notes || []).join('\n')}
+                        onChange={(e) => handlePlanChange(planIdx, 'notes', e.target.value.split('\n'))}
                       />
                     </div>
                     <hr className="my-3 opacity-10" />
