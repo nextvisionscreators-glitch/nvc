@@ -348,7 +348,7 @@ export const initialCmsData = {
       "name": "Talal Ahmad",
       "role": "Founder & Digital Marketer",
       "image": "/images/Talal Ahmad.webp",
-      "bio": "With over 5 years of experience in digital marketing and content creation, Talal leads the team with innovative ideas and strategic approach.",
+      "bio": "Talal turns bold ideas into clear growth plans, bringing creative content and digital marketing together to help brands move forward with purpose.",
       "social": {
         "facebook": "#",
         "twitter": "#",
@@ -359,7 +359,7 @@ export const initialCmsData = {
       "name": "Mohammed Tayyab",
       "role": "Senior Video Editor",
       "image": "/images/Mohammed Tayyab.webp",
-      "bio": "Mohammed Tayyab brings creative vision to life with exceptional video editing skills and deep understanding of YouTube algorithms.",
+      "bio": "From the first hook to the final frame, Tayyab shapes videos that hold attention and give every story its own energy.",
       "social": {
         "facebook": "#",
         "twitter": "#",
@@ -370,7 +370,7 @@ export const initialCmsData = {
       "name": "Mohammed Ahmad",
       "role": "Videographer",
       "image": "/images/Mohammed Ahmad.webp",
-      "bio": "Highly skilled videographer with 5 years of experience in wedding videography, product shoots, and commercial projects.",
+      "bio": "Ahmad finds the moments worth remembering, capturing weddings, products, and commercial stories with a sharp eye for detail.",
       "social": {
         "facebook": "#",
         "twitter": "#",
@@ -381,7 +381,7 @@ export const initialCmsData = {
       "name": "Zainab Ahmad",
       "role": "SEO Expert",
       "image": "/images/Zainab Ahmed.webp",
-      "bio": "Zainab Ahmad is a skilled SEO Expert with 3.5 years of professional experience in search engine optimization. She specializes in on-page SEO, off-page SEO, keyword research, technical SEO, and website performance optimization.",
+      "bio": "Zainab helps the right audience find the right brand, turning search insights, technical fixes, and thoughtful content into stronger visibility.",
       "social": {
         "facebook": "#",
         "twitter": "#",
@@ -392,7 +392,7 @@ export const initialCmsData = {
       "name": "Asad Raza",
       "role": "Virtual Assistant",
       "image": "/images/Asad Raza.webp",
-      "bio": "Dedicated E-commerce Virtual Assistant specializing in Amazon Seller Central and eBay Seller Hub. I manage product listings, SEO optimization, inventory tracking, and customer support to keep your store profitable and running smoothly.",
+      "bio": "Asad keeps online stores moving, from sharper Amazon and eBay listings to the daily details behind inventory and customer care.",
       "social": {
         "facebook": "#",
         "twitter": "#",
@@ -403,7 +403,7 @@ export const initialCmsData = {
       "name": "Fatima ali",
       "role": "Content Creator",
       "image": "/images/Fatima ali.webp",
-      "bio": "Creative content creator specializing in engaging social media content and reels.",
+      "bio": "Fatima brings fresh ideas to the feed, creating social posts and reels that feel timely, human, and easy to remember.",
       "social": {
         "facebook": "#",
         "twitter": "#",
@@ -414,7 +414,7 @@ export const initialCmsData = {
       "name": "Labiba Noor",
       "role": "Graphic Designer",
       "image": "/images/Labiba Noor.webp",
-      "bio": "Labiba Noor is a creative and detail-oriented Graphic Designer with 3 years of professional experience. She specializes in designing visually appealing graphics for social media, branding, marketing materials, and digital platforms.",
+      "bio": "Labiba gives ideas a visual identity, crafting brand and social designs that make a message instantly recognizable.",
       "social": {
         "facebook": "#",
         "twitter": "#",
@@ -425,7 +425,7 @@ export const initialCmsData = {
       "name": "Abdullah Naimet",
       "role": "Full Stack Developer",
       "image": "/images/Abdullah Naimet.webp",
-      "bio": "Full Stack Developer with 2 years of experience in modern web technologies, building fast, responsive, and scalable web applications for agency clients.",
+      "bio": "Abdullah connects clean design with dependable code, building responsive web experiences that are practical for the people using them.",
       "social": {
         "facebook": "#",
         "twitter": "#",
@@ -436,7 +436,7 @@ export const initialCmsData = {
   "socials": {
     "youtube": "#",
     "instagram": "#",
-    "facebook": "#",
+    "facebook": "https://www.facebook.com/profile.php?id=61572719922725",
     "tiktok": "#"
   },
   "posts": [
@@ -447,7 +447,7 @@ export const initialCmsData = {
       "category": "YouTube",
       "date": "August 5, 2026",
       "author": "Talal Ahmad",
-      "image": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=500&fit=crop",
+      "image": "/images/blog/youtube-growth.svg",
       "excerpt": "Learn the proven strategies we use to grow YouTube channels fast — from niche selection, SEO optimization, to consistent content schedules that actually work.",
       "content": "Growing a YouTube channel from scratch in 2026 requires more than just uploading high-definition videos. You need a data-backed approach that harmonizes YouTube's recommendation algorithm with irresistible human psychology.\n\nFirst, focus on your packaging: titles and thumbnails make up 80% of your click-through rate (CTR). Ensure your thumbnails have high contrast, legible text on mobile devices, and expressive human faces.\n\nSecond, optimize for Audience Retention: hook viewers within the first 15 seconds, eliminate fluff, and use dynamic visual pacing with B-roll and sound effects.\n\nThird, master YouTube SEO by researching high-demand search queries in your niche, adding descriptive tags, and structuring chapters in your video description.",
       "readTime": "5 min read",
@@ -532,7 +532,7 @@ export const initialCmsData = {
       "category": "E-Commerce",
       "date": "June 30, 2026",
       "author": "Asad Raza",
-      "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=500&fit=crop",
+      "image": "/images/blog/ecommerce-listings.svg",
       "excerpt": "Maximize your Amazon store revenue with these proven listing optimization strategies — keyword research, bullet points, A+ content, and PPC campaigns.",
       "content": "Optimizing your Amazon listings is essential for ranking organically and lowering your Advertising Cost of Sales (ACOS). Conduct exhaustive keyword indexing with tools like Helium10, write benefit-driven bullet points, and design compelling A+ content infographics.",
       "readTime": "9 min read",
@@ -610,55 +610,6 @@ export const initialCmsData = {
     "webhookSecret": ""
   },
   "caseStudies": [
-    {
-      "id": "CS-101",
-      "title": "Nasa Water Purification E-Commerce Success",
-      "slug": "nasa-water-purification-ecommerce-success",
-      "client_name": "Nasa Water Technologies",
-      "client_designation": "Head of Digital Operations, Pakistan",
-      "service_category": "E-Commerce",
-      "cover_gradient": "emerald-dark",
-      "summary": "Scaling high-ticket industrial and household RO water filtration systems across Pakistan with high-converting landing pages and targeted Meta ads.",
-      "challenge_text": "Nasa Water suffered from low website conversion rates, an outdated product catalog, and fragmented ad spend with a high Cost Per Acquisition (CPA) on social platforms. Customers struggled to understand filter maintenance schedules and replacement cartridge ordering.",
-      "solution_text": "Next Vision Creators redesigned their entire e-commerce funnel with high-impact product video demonstrations, a WhatsApp order concierge integration, automated post-purchase cartridge reminders, and granular Meta conversion campaigns targeted at homeowners and industrial clients.",
-      "metrics_before_after": [
-        {
-          "metric_name": "Monthly E-Commerce Revenue",
-          "before_val": "PKR 450K",
-          "after_val": "PKR 2.1M",
-          "growth_percentage": "+366%"
-        },
-        {
-          "metric_name": "ROAS on Meta Ads",
-          "before_val": "1.4x",
-          "after_val": "4.8x",
-          "growth_percentage": "+242%"
-        },
-        {
-          "metric_name": "Direct WhatsApp Inquiries",
-          "before_val": "18 / week",
-          "after_val": "145 / week",
-          "growth_percentage": "+705%"
-        },
-        {
-          "metric_name": "Average Cost Per Lead",
-          "before_val": "$12.50",
-          "after_val": "$3.20",
-          "growth_percentage": "-74%"
-        }
-      ],
-      "strategy_highlights": [
-        "High-fidelity 3D product render animations highlighting 7-stage RO filtration",
-        "Direct-to-WhatsApp 1-click ordering integration with automated lead capture",
-        "Geo-targeted Meta and TikTok video ads across major metropolitan hubs in Pakistan",
-        "CRM email sequence for replacement filter cartridge re-orders every 6 months"
-      ],
-      "testimonial_quote": "NVC completely restructured our digital presence. Within 60 days of launching the new video creatives and WhatsApp funnels, our order volume quadrupled. Highly recommended for any serious business.",
-      "testimonial_author": "Engr. Farhan Malik",
-      "testimonial_rating": 5,
-      "is_published": true,
-      "createdAt": "2026-08-15T00:00:00.000Z"
-    },
     {
       "id": "CS-102",
       "title": "Sadaat Student Consultancy Global Admissions Surge",
@@ -881,6 +832,27 @@ export const initialCmsData = {
       "dashboard_image": "/images/bms/pmc-dashboard.png",
       "logo_image": "/images/bms/pmc-logo.png",
       "createdAt": "2026-09-10T00:00:00.000Z"
+    },
+    {
+      "id": "CS-BMS-003",
+      "title": "Hina Signature Beauty Salon — Business Management Software",
+      "slug": "hina-signature-beauty-salon-bms",
+      "client_name": "Hina Signature Beauty Salon",
+      "client_designation": "Citi Housing, Gujranwala",
+      "service_category": "Business Management Systems",
+      "industry_category": "Beauty & Personal Care",
+      "cover_gradient": "maroon-indigo",
+      "summary": "A business management software project for Hina Signature Beauty Salon, a beauty and personal care business in Citi Housing, Gujranwala.",
+      "challenge_text": "A salon offering appointments and a wide range of beauty services needs a practical way to keep day-to-day business information organized.",
+      "solution_text": "Next Vision Creators developed business management software for Hina Signature Beauty Salon to support its day-to-day operations.",
+      "strategy_highlights": [
+        "Business management software for a beauty salon",
+        "Designed around day-to-day salon operations",
+        "Client based in Citi Housing, Gujranwala"
+      ],
+      "key_features": [],
+      "is_published": true,
+      "createdAt": "2026-12-13T00:00:00.000Z"
     }
   ],
   "merchandisePage": {
@@ -980,19 +952,15 @@ export const initialCmsData = {
       "isAvailable": true,
       "featured": false,
       "includedProductSlugs": [
-        "classic-crew-tshirt",
-        "structured-cotton-cap",
-        "eco-reusable-water-bottle",
-        "hardcover-notebook-notepad",
-        "executive-gel-pen"
+        "catalog-cotton-tshirt",
+        "catalog-structured-cap",
+        "catalog-matte-black-pen"
       ],
       "highlights": [
-        "1x Custom Branded T-Shirt",
-        "1x Structured Embroidered Cap",
-        "1x Eco-friendly Reusable Water Bottle",
-        "1x A5 Hardcover Notebook",
-        "1x Smooth Flow Gel Pen",
-        "Single-location 1-color logo branding included"
+        "1x Light Crewneck Cotton T-Shirt",
+        "1x Light 6-Panel Baseball Cap",
+        "1x Classic Matte Black Ballpoint Pen",
+        "Custom branding options confirmed with final quote"
       ]
     },
     {
@@ -1000,11 +968,11 @@ export const initialCmsData = {
       "tier": "Standard",
       "name": "Corporate Standard Pack",
       "badge": "Most Popular Choice",
-      "description": "Our balanced corporate tier featuring upgraded materials, durable tote carrier, and premium drinkware.",
+      "description": "A balanced corporate pack with branded apparel, reusable drinkware, and a writing essential.",
       "prices": {
         "EUR": 25
       },
-      "priceNotes": "Per person / recipient (includes premium tote carry-pack)",
+      "priceNotes": "Starting estimate per recipient; packaging is optional",
       "packagingPrice": {
         "EUR": 4
       },
@@ -1015,19 +983,15 @@ export const initialCmsData = {
       "isAvailable": true,
       "featured": true,
       "includedProductSlugs": [
-        "premium-polo-shirt",
-        "stainless-steel-bottle",
-        "hardcover-notebook-notepad",
-        "executive-gel-pen",
-        "heavyweight-canvas-tote"
+        "catalog-pique-polo",
+        "catalog-travel-coffee-cup",
+        "catalog-matte-black-pen"
       ],
       "highlights": [
-        "1x Branded Pique Polo Shirt or T-Shirt",
-        "1x Stainless Steel Sports Bottle or Ceramic Mug",
-        "1x Hardcover Ribbon-marker Notebook",
-        "1x Premium Matte Ballpoint Pen",
-        "1x Heavyweight Canvas Tote Bag",
-        "2-color branding & custom packaging badge"
+        "1x Light Piqué Polo Shirt",
+        "1x Speckled Travel Coffee Cup with Lid",
+        "1x Classic Matte Black Ballpoint Pen",
+        "Branding and packaging confirmed with final quote"
       ]
     },
     {
@@ -1039,7 +1003,7 @@ export const initialCmsData = {
       "prices": {
         "EUR": 30
       },
-      "priceNotes": "Per person / recipient (luxury magnetic closure box optional)",
+      "priceNotes": "Starting estimate per recipient; gift packaging is optional",
       "packagingPrice": {
         "EUR": 6
       },
@@ -1050,19 +1014,14 @@ export const initialCmsData = {
       "isAvailable": true,
       "featured": false,
       "includedProductSlugs": [
-        "heavyweight-hoodie-sweatshirt",
-        "vacuum-insulated-tumbler",
-        "luxury-leatherette-diary",
-        "heavy-metal-rollerball-pen",
-        "padded-laptop-sleeve"
+        "catalog-executive-gift-set",
+        "catalog-wireless-charger"
       ],
       "highlights": [
-        "1x Premium Heavyweight Hoodie or Pique Polo",
-        "1x Double-wall Vacuum Insulated Tumbler",
-        "1x Executive Leatherette Diary & Planner",
-        "1x Heavy Metal Laser-engraved Rollerball Pen",
-        "1x Padded Water-resistant Tech Sleeve / Backpack",
-        "Precision laser engraving & debossed branding options"
+        "1x Executive 3-Piece Gift Box Set",
+        "1x Round Wireless Charging Pad",
+        "Optional custom gift packaging",
+        "Branding details confirmed with final quote"
       ]
     }
   ],
@@ -1123,701 +1082,6 @@ export const initialCmsData = {
     }
   ],
   "merchandiseProducts": [
-    {
-      "id": "prod-tshirt-classic",
-      "slug": "classic-crew-tshirt",
-      "name": "Classic 100% Cotton Crew T-Shirt",
-      "categoryId": "cat-apparel",
-      "category": "Apparel and Uniforms",
-      "shortDescription": "180 GSM combed ring-spun cotton with reinforced collar and vibrant color fastness.",
-      "description": "Our staple corporate t-shirt crafted from premium 180 GSM ring-spun cotton. Pre-shrunk fabric ensures exact fitting across washes. Features double-needle stitching along hem and sleeves.",
-      "image": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 6.5
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Jet Black",
-        "Navy Blue",
-        "Pure White",
-        "Heather Grey",
-        "Crimson Red"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "2XL",
-        "3XL"
-      ],
-      "brandingMethods": [
-        "Screen Printing",
-        "Direct to Film (DTF)",
-        "Embroidery"
-      ],
-      "minQuantity": 20,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Popular",
-        "Essential"
-      ],
-      "featured": true,
-      "displayOrder": 1,
-      "status": "published",
-      "productionTime": "5-7 business days",
-      "specs": "180 GSM, 100% Ring-Spun Cotton, Bio-Washed, Anti-Pilling"
-    },
-    {
-      "id": "prod-polo-premium",
-      "slug": "premium-polo-shirt",
-      "name": "Executive Pique Knit Polo Shirt",
-      "categoryId": "cat-apparel",
-      "category": "Apparel and Uniforms",
-      "shortDescription": "220 GSM breathable honeycomb pique cotton with rib-knit collar and mother-of-pearl buttons.",
-      "description": "Refined executive polo shirt tailored for business casual office culture, golf outings, and trade exhibitions. Retains shape after repeated laundry cycles.",
-      "image": "https://images.unsplash.com/photo-1625910513413-7fc43a3d54ef?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1625910513413-7fc43a3d54ef?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 10.5
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Midnight Navy",
-        "Black Onyx",
-        "Steel Grey",
-        "Snow White",
-        "Burgundy"
-      ],
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "2XL"
-      ],
-      "brandingMethods": [
-        "High-Density Embroidery",
-        "Chest Patch"
-      ],
-      "minQuantity": 15,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Executive",
-        "Popular"
-      ],
-      "featured": true,
-      "displayOrder": 2,
-      "status": "published",
-      "productionTime": "6-8 business days",
-      "specs": "220 GSM Honeycomb Pique, 95% Cotton / 5% Elastane"
-    },
-    {
-      "id": "prod-hoodie-heavy",
-      "slug": "heavyweight-hoodie-sweatshirt",
-      "name": "Heavyweight Fleece Pullover Hoodie",
-      "categoryId": "cat-apparel",
-      "category": "Apparel and Uniforms",
-      "shortDescription": "340 GSM ultra-soft brushed fleece with double-layer hood and kangaroo front pocket.",
-      "description": "Cozy, durable, high-density cotton fleece hoodie ideal for developer teams, creative studios, and winter corporate gifts.",
-      "image": "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 16
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Carbon Black",
-        "Heather Charcoal",
-        "Deep Navy",
-        "Olive Drab"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "2XL"
-      ],
-      "brandingMethods": [
-        "Chenille Embroidery",
-        "Screen Printing",
-        "Embossed Patch"
-      ],
-      "minQuantity": 15,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Executive",
-        "Popular"
-      ],
-      "featured": true,
-      "displayOrder": 3,
-      "status": "published",
-      "productionTime": "7-10 business days",
-      "specs": "340 GSM Fleece, 80% Cotton / 20% Poly, Double-stitch"
-    },
-    {
-      "id": "prod-cap-cotton",
-      "slug": "structured-cotton-cap",
-      "name": "6-Panel Structured Cotton Cap",
-      "categoryId": "cat-apparel",
-      "category": "Apparel and Uniforms",
-      "shortDescription": "100% twill cotton with pre-curved visor and adjustable brass buckle closure.",
-      "description": "Clean, modern headwear with reinforced front buckram for crisp 3D puff embroidery. Universal fit with adjustable strap.",
-      "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 4.5
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Solid Black",
-        "Classic Navy",
-        "Stone Grey",
-        "White"
-      ],
-      "sizes": [
-        "Adjustable One-Size"
-      ],
-      "brandingMethods": [
-        "3D Puff Embroidery",
-        "Flat Embroidery",
-        "Woven Label"
-      ],
-      "minQuantity": 25,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Essential"
-      ],
-      "featured": false,
-      "displayOrder": 4,
-      "status": "published",
-      "productionTime": "5-7 business days",
-      "specs": "Heavy Cotton Twill, Brass Buckle, 6 Embroidered Eyelets"
-    },
-    {
-      "id": "prod-waterbottle-eco",
-      "slug": "eco-reusable-water-bottle",
-      "name": "BPA-Free Eco Sport Bottle (750ml)",
-      "categoryId": "cat-drinkware",
-      "category": "Drinkware",
-      "shortDescription": "Shatter-proof frosted Tritan bottle with leak-proof flip lid and silicone carrying loop.",
-      "description": "Ergonomic 750ml hydration bottle made from sustainable BPA-free food-grade Tritan. Odor-resistant with laser or screen print branding.",
-      "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 4
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Smoked Charcoal",
-        "Frost Clear",
-        "Cobalt Blue",
-        "Emerald"
-      ],
-      "sizes": [
-        "750 ml"
-      ],
-      "brandingMethods": [
-        "UV Rotary Print",
-        "Pad Print"
-      ],
-      "minQuantity": 25,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Eco-Friendly"
-      ],
-      "featured": false,
-      "displayOrder": 5,
-      "status": "published",
-      "productionTime": "5-7 business days",
-      "specs": "750ml, BPA-Free Tritan, Dishwasher Safe Upper Rack"
-    },
-    {
-      "id": "prod-tumbler-insulated",
-      "slug": "vacuum-insulated-tumbler",
-      "name": "Double-Wall Vacuum Insulated Tumbler (500ml)",
-      "categoryId": "cat-drinkware",
-      "category": "Drinkware",
-      "shortDescription": "304 food-grade stainless steel keeping drinks hot for 12 hours or cold for 24 hours.",
-      "description": "Sleek powder-coated exterior with copper vacuum insulation. Fits standard vehicle cup holders. Scratch-resistant matte powder finish.",
-      "image": "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 7.5
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Matte Black",
-        "Brushed Silver",
-        "Alpine White",
-        "Pacific Navy"
-      ],
-      "sizes": [
-        "500 ml"
-      ],
-      "brandingMethods": [
-        "Precision Laser Engraving",
-        "Full Rotary UV Print"
-      ],
-      "minQuantity": 20,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Executive",
-        "Popular"
-      ],
-      "featured": true,
-      "displayOrder": 6,
-      "status": "published",
-      "productionTime": "5-8 business days",
-      "specs": "18/8 304 Stainless Steel, Double-Wall Vacuum, Sweat-Proof"
-    },
-    {
-      "id": "prod-bottle-steel",
-      "slug": "stainless-steel-bottle",
-      "name": "Classic Stainless Steel Sports Bottle (600ml)",
-      "categoryId": "cat-drinkware",
-      "category": "Drinkware",
-      "shortDescription": "Single-wall lightweight stainless steel bottle with bamboo cap and steel carry handle.",
-      "description": "Minimalist Scandinavian design with bamboo accents. Sturdy, hygienic, and infinitely reusable.",
-      "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 5
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Silver Metallic",
-        "Matte Black",
-        "Ocean Blue"
-      ],
-      "sizes": [
-        "600 ml"
-      ],
-      "brandingMethods": [
-        "Laser Engraving",
-        "Screen Print"
-      ],
-      "minQuantity": 25,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Eco-Friendly"
-      ],
-      "featured": false,
-      "displayOrder": 7,
-      "status": "published",
-      "productionTime": "5-7 business days",
-      "specs": "600ml Food Grade Steel, Natural Bamboo Top, Leakproof"
-    },
-    {
-      "id": "prod-notebook-hardcover",
-      "slug": "hardcover-notebook-notepad",
-      "name": "A5 Hardcover Ribbon Notebook (192 Pages)",
-      "categoryId": "cat-stationery",
-      "category": "Office Supplies and Stationery",
-      "shortDescription": "80 GSM ivory acid-free paper, soft-touch vegan leatherette cover, elastic band, and inner pocket.",
-      "description": "Executive desk notebook designed for daily journaling, meeting agendas, and creative ideation. Lay-flat binding for seamless writing.",
-      "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 4.5
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Charcoal Black",
-        "Classic Tan",
-        "Navy Blue",
-        "Forest Green"
-      ],
-      "sizes": [
-        "A5 (14.8 x 21 cm)"
-      ],
-      "brandingMethods": [
-        "Blind Debossing",
-        "Gold / Silver Foil Stamping",
-        "Color Print"
-      ],
-      "minQuantity": 20,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Essential",
-        "Popular"
-      ],
-      "featured": true,
-      "displayOrder": 8,
-      "status": "published",
-      "productionTime": "5-7 business days",
-      "specs": "192 Ruled Pages, 80 GSM Acid-Free Ivory Paper, Expandable Pocket"
-    },
-    {
-      "id": "prod-diary-executive",
-      "slug": "luxury-leatherette-diary",
-      "name": "Executive Refillable Leatherette Organizer & Planner",
-      "categoryId": "cat-stationery",
-      "category": "Office Supplies and Stationery",
-      "shortDescription": "6-ring binder with business card slots, magnetic clasp, calendar year planner, and pen loop.",
-      "description": "High-end corporate agenda and daily organizer engineered for executives, partners, and senior management.",
-      "image": "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 8
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Rich Cognac",
-        "Obsidian Black",
-        "Espresso Brown"
-      ],
-      "sizes": [
-        "A5 Binder"
-      ],
-      "brandingMethods": [
-        "Hot Foil Stamp",
-        "Deep Deboss",
-        "Metal Plate Logo"
-      ],
-      "minQuantity": 15,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Executive"
-      ],
-      "featured": false,
-      "displayOrder": 9,
-      "status": "published",
-      "productionTime": "7-9 business days",
-      "specs": "PU Vegan Leather, 6-Ring Stainless Mechanism, 100 GSM Paper"
-    },
-    {
-      "id": "prod-pen-gel",
-      "slug": "executive-gel-pen",
-      "name": "Matte Aluminum Gel Ballpoint Pen",
-      "categoryId": "cat-stationery",
-      "category": "Office Supplies and Stationery",
-      "shortDescription": "Aluminum barrel with soft-touch rubberized grip and ultra-smooth 0.7mm Swiss ink cartridge.",
-      "description": "Modern minimalist ballpoint pen with clean tactile feel. Long writing life with smudge-free German document ink.",
-      "image": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 1.2
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Matte Black",
-        "Gunmetal Grey",
-        "Royal Navy",
-        "Crimson"
-      ],
-      "sizes": [
-        "Standard Pen"
-      ],
-      "brandingMethods": [
-        "Laser Engraving (Mirror Silver finish)",
-        "Pad Print"
-      ],
-      "minQuantity": 50,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Essential"
-      ],
-      "featured": false,
-      "displayOrder": 10,
-      "status": "published",
-      "productionTime": "3-5 business days",
-      "specs": "Aluminum Body, 0.7mm Black Gel Ink, 1,200m Writing Capacity"
-    },
-    {
-      "id": "prod-pen-metal",
-      "slug": "heavy-metal-rollerball-pen",
-      "name": "Weighted Brass Rollerball Pen with Gift Box",
-      "categoryId": "cat-stationery",
-      "category": "Office Supplies and Stationery",
-      "shortDescription": "Solid brass core with polished chrome accents and magnetic cap snap.",
-      "description": "Executive grade writing instrument balanced for effortless signing and prestige gift presentation.",
-      "image": "https://images.unsplash.com/photo-1585336261026-621e25d4826b?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1585336261026-621e25d4826b?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 5
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Piano Lacquer Black",
-        "Brushed Titanium",
-        "Rose Gold Accent"
-      ],
-      "sizes": [
-        "Executive Box Set"
-      ],
-      "brandingMethods": [
-        "Fine Laser Engraving"
-      ],
-      "minQuantity": 15,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Executive"
-      ],
-      "featured": true,
-      "displayOrder": 11,
-      "status": "published",
-      "productionTime": "4-6 business days",
-      "specs": "Solid Brass 38g, Schmidt Ceramic 0.6mm Rollerball Refill"
-    },
-    {
-      "id": "prod-tote-canvas",
-      "slug": "heavyweight-canvas-tote",
-      "name": "12 oz Heavy Cotton Canvas Tote Bag",
-      "categoryId": "cat-bags-tech",
-      "category": "Bags and IT Accessories",
-      "shortDescription": "Durable 100% natural cotton canvas with cross-stitched handles and gusset base.",
-      "description": "Sustainable, high-capacity everyday tote bag. Ideal for conference giveaways, retail merchandise, and employee laptop accessories.",
-      "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 3.2
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Natural Unbleached",
-        "Deep Black",
-        "Navy Blue"
-      ],
-      "sizes": [
-        "38 x 42 cm with 10 cm gusset"
-      ],
-      "brandingMethods": [
-        "Silkscreen Print",
-        "Full Color Digital Heat Transfer"
-      ],
-      "minQuantity": 25,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Eco-Friendly",
-        "Popular"
-      ],
-      "featured": false,
-      "displayOrder": 12,
-      "status": "published",
-      "productionTime": "5-7 business days",
-      "specs": "12 oz (340 GSM) Heavy Duty Canvas, Reinforced Stress Points"
-    },
-    {
-      "id": "prod-sleeve-laptop",
-      "slug": "padded-laptop-sleeve",
-      "name": "Water-Resistant Padded Laptop Sleeve (13-16\")",
-      "categoryId": "cat-bags-tech",
-      "category": "Bags and IT Accessories",
-      "shortDescription": "Neoprene/Oxford dual-layer padding with plush faux-fur interior lining and zippered charger pocket.",
-      "description": "Protects MacBooks and laptops against shock, scratches, and rain. Designed specifically for tech corporations and creative agencies.",
-      "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 8.5
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Space Grey",
-        "Midnight Black",
-        "Denim Heather"
-      ],
-      "sizes": [
-        "13-14 inch",
-        "15-16 inch"
-      ],
-      "brandingMethods": [
-        "Leatherette Embossed Patch",
-        "Silkscreen Print"
-      ],
-      "minQuantity": 15,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "IT",
-        "Popular"
-      ],
-      "featured": true,
-      "displayOrder": 13,
-      "status": "published",
-      "productionTime": "6-8 business days",
-      "specs": "Weatherproof Oxford Fabric, 8mm Memory Foam, YKK Zippers"
-    },
-    {
-      "id": "prod-backpack-commuter",
-      "slug": "executive-tech-backpack",
-      "name": "Waterproof Commuter Tech Backpack (22L)",
-      "categoryId": "cat-bags-tech",
-      "category": "Bags and IT Accessories",
-      "shortDescription": "Ergonomic breathable back support, hidden anti-theft pocket, USB charging pass-through, and luggage strap.",
-      "description": "Premium commuter backpack with dedicated padded 16\" laptop and tablet compartments. Built for business travel and daily transit.",
-      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 22
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "All Black",
-        "Charcoal Melange"
-      ],
-      "sizes": [
-        "22 Litres (fits up to 16\" Laptop)"
-      ],
-      "brandingMethods": [
-        "Subtle Metal Badge",
-        "Reflective Thermal Print"
-      ],
-      "minQuantity": 10,
-      "availability": "in-stock",
-      "isPackageEligible": false,
-      "tags": [
-        "Executive",
-        "IT"
-      ],
-      "featured": true,
-      "displayOrder": 14,
-      "status": "published",
-      "productionTime": "8-12 business days",
-      "specs": "900D Ballistic Nylon, Waterproof Zips, Ergonomic Foam Straps"
-    },
-    {
-      "id": "prod-lanyard-satin",
-      "slug": "premium-satin-lanyard",
-      "name": "Full-Color Sublimated Satin Lanyard with ID Holder",
-      "categoryId": "cat-promotional",
-      "category": "Promotional Products",
-      "shortDescription": "20mm smooth satin polyester with safety breakaway buckle and metal lobster claw hook.",
-      "description": "Essential event, conference, and office access accessory. Ultra-soft ribbon prevents neck chafing. Includes rigid crystal-clear acrylic ID holder.",
-      "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80"
-      ],
-      "prices": {
-        "EUR": 1.1
-      },
-      "currencies": [
-        "EUR",
-        "USD",
-        "PKR"
-      ],
-      "colors": [
-        "Full Custom Edge-to-Edge Print"
-      ],
-      "sizes": [
-        "20mm x 90cm"
-      ],
-      "brandingMethods": [
-        "Full-Color Dye Sublimation"
-      ],
-      "minQuantity": 50,
-      "availability": "in-stock",
-      "isPackageEligible": true,
-      "tags": [
-        "Essential"
-      ],
-      "featured": false,
-      "displayOrder": 15,
-      "status": "published",
-      "productionTime": "4-6 business days",
-      "specs": "Satin Polyester, Quick-release Safety Clip, Zinc Alloy Hook"
-    },
     {
       "id": "prod-mousepad-desk",
       "slug": "extended-desk-mat-mousepad",

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCms } from '../data/CmsContext';
 
 export default function Footer({ onNavigate }) {
-  const { data, source } = useCms();
+  const { data } = useCms();
   const { general = {}, socials = {} } = data || {};
 
   const navigate = useNavigate();
@@ -191,7 +191,7 @@ export default function Footer({ onNavigate }) {
                   <span className="badge-new-pill">NEW</span>
                 </Link>
               </li>
-              {source === 'server' && <><li className="mt-3 pt-3 border-top border-secondary border-opacity-25">
+              <><li className="mt-3 pt-3 border-top border-secondary border-opacity-25">
                 <a href="/portal/client" className="footer-portal-link client">
                   <i className="fas fa-user-shield me-2" aria-hidden="true" />
                   <span>Client Tracking Portal</span>
@@ -202,7 +202,7 @@ export default function Footer({ onNavigate }) {
                   <i className="fas fa-graduation-cap me-2" aria-hidden="true" />
                   <span>Student Training Portal</span>
                 </a>
-              </li></>}
+              </li></>
             </ul>
           </div>
 

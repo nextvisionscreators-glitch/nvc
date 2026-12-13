@@ -10,6 +10,7 @@ const CATEGORIES = [
   'Graphic Design',
   'Digital Marketing & SEO',
   'YouTube Automation',
+  'Business Management Systems',
   'E-Commerce'
 ];
 
@@ -48,7 +49,7 @@ export default function CaseStudies() {
         study.service_category?.toLowerCase().includes(query);
 
       return matchesCat && matchesSearch;
-    });
+    }).sort((a, b) => Number(b.slug === 'pasban-bms-pmc') - Number(a.slug === 'pasban-bms-pmc'));
   }, [caseStudies, selectedCategory, searchQuery]);
 
   return (
@@ -223,7 +224,7 @@ export default function CaseStudies() {
                           <i className="fas fa-arrow-right" aria-hidden="true" />
                         </Link>
                         <span style={{ fontSize: '0.84rem', color: 'var(--nvc-muted)', fontWeight: 600 }}>
-                          <i className="fas fa-shield-check text-success me-2" /> Verified Performance Data
+                          <i className="fas fa-briefcase text-success me-2" /> Client Project Overview
                         </span>
                       </div>
                     </div>

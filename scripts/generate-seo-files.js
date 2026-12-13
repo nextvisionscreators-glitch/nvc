@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
+import { initialCmsData } from '../src/data/cmsData.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(root, 'public');
@@ -57,6 +58,12 @@ const readContent = (key) => {
   }
 };
 
+// Static Vercel builds display the bundled CMS content. Generate their sitemap
+// from that same source so removed studies do not linger in search results.
+const sitemapContent = (key) => process.env.DYNAMIC_SITEMAP === '1'
+  ? (readContent(key) || initialCmsData[key])
+  : initialCmsData[key];
+
 const escape = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
@@ -74,7 +81,7 @@ const urls = [
   ...STATIC_ROUTES.map((r) => ({ loc: `${SITE}${r.path}`, lastmod: today, ...r })),
 ];
 
-for (const post of readContent('posts') || []) {
+for (const post of sitemapContent('posts') || []) {
   const slug = post.slug || post.id;
   if (!slug) continue;
   urls.push({
@@ -85,7 +92,7 @@ for (const post of readContent('posts') || []) {
   });
 }
 
-for (const study of readContent('caseStudies') || []) {
+for (const study of sitemapContent('caseStudies') || []) {
   const slug = study.slug || study.id;
   if (!slug) continue;
   if (study.is_published === false) continue;      // drafts are not public

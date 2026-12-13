@@ -127,18 +127,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nextvisioncreator.com/case-studies/bright-future-consultant-bfc-bms</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nextvisioncreator.com/case-studies/nasa-water-purification-ecommerce-success</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://nextvisioncreator.com/case-studies/sadaat-student-consultancy-global-admissions-surge</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
@@ -157,7 +145,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://nextvisioncreator.com/case-studies/bright-future-consultant-bfc-bms</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://nextvisioncreator.com/case-studies/pasban-bms-pmc</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nextvisioncreator.com/case-studies/hina-signature-beauty-salon-bms</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>

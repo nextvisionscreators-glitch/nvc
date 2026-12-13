@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">YouTube channel growth illustration</title>
+  <desc id="desc">A video play symbol beside an upward growth chart.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081530"/><stop offset="1" stop-color="#193a73"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff514d"/><stop offset="1" stop-color="#c91e29"/></linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="160" cy="116" r="190" fill="#2d68dc" opacity=".12"/>
+  <circle cx="1020" cy="650" r="270" fill="#ee3038" opacity=".1"/>
+  <g opacity=".2" stroke="#8eb3ff"><path d="M115 584h970M115 463h970M115 342h970M115 221h970"/><path d="M245 155v490M425 155v490M605 155v490M785 155v490M965 155v490"/></g>
+  <path d="M175 558l170-92 155 31 153-141 143 30 220-207" fill="none" stroke="#60e4d3" stroke-linecap="round" stroke-linejoin="round" stroke-width="23"/>
+  <path d="M962 180h57v57" fill="none" stroke="#60e4d3" stroke-linecap="round" stroke-linejoin="round" stroke-width="23"/>
+  <rect x="336" y="216" width="493" height="310" rx="72" fill="#050c1b" opacity=".45"/>
+  <rect x="318" y="196" width="493" height="310" rx="72" fill="url(#red)"/>
+  <path d="M518 265l158 86-158 87z" fill="#fff"/>
+  <circle cx="976" cy="137" r="12" fill="#60e4d3"/>
+  <circle cx="222" cy="653" r="11" fill="#ff716d"/>
+</svg>

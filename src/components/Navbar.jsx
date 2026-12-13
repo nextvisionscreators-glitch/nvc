@@ -32,7 +32,7 @@ const PORTALS = [
 ];
 
 export default function Navbar() {
-  const { data, source } = useCms();
+  const { data } = useCms();
   const { pathname } = useLocation();
   const pathForLink = (to) => pathname === to + '/' ? pathname : to;
   const general = data?.general || {};
@@ -182,7 +182,7 @@ export default function Navbar() {
               </li>
             ))}
 
-            {source === 'server' && <li className="nvc-nav-portals" ref={portalsRef}>
+            <li className="nvc-nav-portals" ref={portalsRef}>
               <button
                 type="button"
                 className="nvc-nav-link nvc-nav-trigger"
@@ -202,7 +202,7 @@ export default function Navbar() {
                   </a>
                 ))}
               </div>
-            </li>}
+            </li>
           </ul>
 
           <div className="nvc-nav-actions">
@@ -279,7 +279,7 @@ export default function Navbar() {
               <li><NavLink to="/booking" onClick={close} className="nvc-sheet-link">Booking</NavLink></li>
             </ul>
 
-            {source === 'server' && <><p className="nvc-sheet-label">Portals</p>
+            <><p className="nvc-sheet-label">Portals</p>
             <ul>
               {PORTALS.map((p) => (
                 <li key={p.to}>
@@ -288,7 +288,7 @@ export default function Navbar() {
                   </a>
                 </li>
               ))}
-            </ul></>}
+            </ul></>
 
             <div className="nvc-sheet-theme">
               <span>

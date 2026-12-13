@@ -78,7 +78,7 @@ const BUDGET_OPTIONS = [
 ];
 
 export default function EstimatePage() {
-  const { data: cmsData } = useCms();
+  const { data: cmsData, source } = useCms();
 
   useSeo({
     title: 'Request an Estimate',
@@ -153,6 +153,7 @@ export default function EstimatePage() {
   const [loading, setLoading] = useState(false);
   const [submittedRequestId, setSubmittedRequestId] = useState(null);
   const [deliveryNote, setDeliveryNote] = useState('');
+  const [deliveryFailed, setDeliveryFailed] = useState(false);
 
   const handleInputChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -233,6 +234,7 @@ export default function EstimatePage() {
   const handleSubmit = async () => {
     setLoading(true);
     setValidationError('');
+    setDeliveryFailed(false);
     const reqId = generateRequestId();
 
     // Build a human-readable text body for the email
@@ -305,22 +307,25 @@ export default function EstimatePage() {
       console.warn('EmailJS delivery failed:', emailErr?.message || emailErr);
     }
 
-    // 2. Save the lead to our own API — this is the record that matters.
-    try {
-      await api.post('/api/v1/leads', {
-        name: formData.fullName,
-        email: formData.email,
-        phone: formData.phone,
-        message: formData.projectDescription,
-        service: formData.services.join(', '),
-        projectType: formData.projectType,
-        budgetRange: `${formData.budget} (${formData.currency})`,
-        timeline: formData.startTime,
-        website: '',
-      });
-      apiSaved = true;
-    } catch (apiErr) {
-      console.warn('Lead API save failed:', apiErr?.message || apiErr);
+    // The static Vercel deployment has no lead API. Avoid a request that would
+    // return the app's HTML page instead of storing the lead.
+    if (source === 'server') {
+      try {
+        await api.post('/api/v1/leads', {
+          name: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.projectDescription,
+          service: formData.services.join(', '),
+          projectType: formData.projectType,
+          budgetRange: `${formData.budget} (${formData.currency})`,
+          timeline: formData.startTime,
+          website: '',
+        });
+        apiSaved = true;
+      } catch (apiErr) {
+        console.warn('Lead API save failed:', apiErr?.message || apiErr);
+      }
     }
 
     setLoading(false);
@@ -334,10 +339,10 @@ export default function EstimatePage() {
       );
       window.scrollTo({ top: 100, behavior: 'smooth' });
     } else {
-      // Nothing got through. Never claim success.
+      // Nothing got through. Offer a manual delivery path without claiming receipt.
+      setDeliveryFailed(true);
       setValidationError(
-        'We could not submit your request — the email service and our server are both unreachable. ' +
-        'Please try again, or send it directly on WhatsApp using the button below.'
+        'Your request has not been sent yet. Continue on WhatsApp and tap Send to deliver your project brief.'
       );
     }
   };
@@ -390,7 +395,7 @@ export default function EstimatePage() {
       formData.reference ? `🔗 *Reference:* ${formData.reference}` : '',
       formData.additionalInfo ? `💡 *Additional Notes:* ${formData.additionalInfo}` : '',
       ``,
-      `Submitted to nextvisionscreators@gmail.com`
+      `Please reply with an estimated proposal.`
     ].filter(Boolean);
 
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -1179,7 +1184,7 @@ export default function EstimatePage() {
                       />
                       <label className="form-check-label text-secondary small" htmlFor="termsCheck">
                         I confirm that the provided information is accurate and understand that this is an
-                        estimated budget request sent to <strong>nextvisionscreators@gmail.com</strong>.
+                        estimated budget request shared through the selected contact method.
                         Final pricing is confirmed upon formal project scope agreement.
                       </label>
                     </div>
@@ -1192,6 +1197,16 @@ export default function EstimatePage() {
                     <i className="fas fa-exclamation-circle me-2 fs-6"></i>
                     <div>{validationError}</div>
                   </div>
+                )}
+                {deliveryFailed && (
+                  <a
+                    href={getWhatsAppEstimateUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary-custom d-inline-flex align-items-center gap-2 mb-3"
+                  >
+                    <i className="fab fa-whatsapp" aria-hidden="true" /> Continue on WhatsApp
+                  </a>
                 )}
 
                 {/* Navigation Buttons */}

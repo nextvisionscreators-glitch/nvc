@@ -15,7 +15,7 @@ const blogPosts = [
     category: 'YouTube',
     date: 'August 5, 2026',
     author: 'Talal Ahmad',
-    image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=500&fit=crop',
+    image: '/images/blog/youtube-growth.svg',
     excerpt: 'Learn the proven strategies we use to grow YouTube channels fast — from niche selection, SEO optimization, to consistent content schedules that actually work.',
     readTime: '5 min read',
     tags: ['YouTube', 'Growth', 'SEO']
@@ -70,7 +70,7 @@ const blogPosts = [
     category: 'E-Commerce',
     date: 'June 30, 2026',
     author: 'Asad Raza',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=500&fit=crop',
+    image: '/images/blog/ecommerce-listings.svg',
     excerpt: 'Maximize your Amazon store revenue with these proven listing optimization strategies — keyword research, bullet points, A+ content, and PPC campaigns.',
     readTime: '9 min read',
     tags: ['Amazon', 'E-Commerce', 'Selling']
