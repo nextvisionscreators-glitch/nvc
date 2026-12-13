@@ -1,0 +1,613 @@
+/* ============================================================================
+   NVC SURFACES — the futuristic glass layer.
+   Loaded AFTER DesignSystem.css so it wins the cascade without needing
+   !important on most rules. Glass is applied deliberately: navigation, cards,
+   modals, panels and floating controls. Section bodies and body copy stay flat
+   so hierarchy survives.
+   ========================================================================= */
+
+/* ------------------------------------------------------------- NAVIGATION */
+.navbar {
+  background: color-mix(in srgb, var(--ground-deep) 55%, transparent) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur-lg)) saturate(160%);
+  border-bottom: 1px solid var(--glass-border) !important;
+  box-shadow: none;
+  z-index: var(--z-nav);
+}
+.navbar.scrolled {
+  background: color-mix(in srgb, var(--ground-deep) 84%, transparent) !important;
+  border-bottom: 1px solid var(--glass-border-lit) !important;
+  box-shadow: 0 10px 34px -18px rgba(0, 0, 0, 0.9);
+}
+/* Hairline of brand light along the bottom edge. */
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 8%; right: 8%; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent,
+    color-mix(in srgb, var(--brand-red) 55%, transparent),
+    color-mix(in srgb, var(--brand-blue) 55%, transparent), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.nav-link {
+  color: var(--text-soft) !important;
+  border-radius: var(--r-sm);
+  transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
+}
+.nav-link:hover { color: var(--text) !important; background: var(--glass-bg-faint); }
+.nav-link.active {
+  color: var(--text) !important;
+  background: color-mix(in srgb, var(--brand-red) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-red) 30%, transparent);
+}
+.nav-link::after {
+  height: 2px;
+  border-radius: 2px;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--brand-red) 60%, transparent);
+}
+
+.dropdown-menu {
+  background: var(--glass-bg-strong) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur-lg)) saturate(160%);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-4) !important;
+  z-index: var(--z-dropdown);
+}
+
+.theme-toggle {
+  background: var(--glass-bg-faint);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-sm);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.theme-toggle:hover {
+  border-color: color-mix(in srgb, var(--brand-cyan) 45%, transparent);
+  color: var(--brand-cyan) !important;
+  box-shadow: var(--glow-cyan);
+  transform: none;
+}
+
+/* ------------------------------------------------------------------- HERO */
+.hero {
+  background: transparent !important;
+  min-height: min(100vh, 900px) !important;
+}
+/* The aurora field replaces the old per-section grid and blob pseudo-elements. */
+.hero::before,
+.hero::after,
+.hero .container::before { display: none; }
+
+.hero h1 {
+  font-size: var(--fs-display);
+  letter-spacing: var(--track-tight);
+  line-height: var(--lh-tight);
+  background: linear-gradient(120deg, var(--text) 20%,
+    color-mix(in srgb, var(--brand-red-bright) 55%, var(--text)) 92%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.hero-stats { border-top: 1px solid var(--glass-border); padding-top: var(--space-6); }
+.stat-item h3 {
+  font-family: var(--font-display);
+  background: linear-gradient(135deg, var(--brand-red-bright), var(--brand-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+
+.service-icon {
+  background: linear-gradient(135deg, var(--brand-red), var(--brand-purple)) !important;
+  border-radius: var(--r-md);
+  box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--brand-red) 85%, transparent);
+}
+
+/* ---------------------------------------------------------------- BUTTONS */
+/* Primary: solid NVC red with a controlled glow — no busy inner gradient. */
+.btn-nav, .btn-primary-custom, .btn-pricing-primary {
+  background: var(--brand-red) !important;
+  border: 1px solid color-mix(in srgb, #fff 18%, var(--brand-red)) !important;
+  border-radius: var(--r-pill) !important;
+  box-shadow: var(--glow-red);
+  transition: transform var(--t-fast) var(--ease-out),
+              box-shadow var(--t-base) var(--ease-out),
+              background-color var(--t-fast) ease !important;
+}
+.btn-nav:hover, .btn-primary-custom:hover, .btn-pricing-primary:hover {
+  background: var(--brand-red-bright) !important;
+  box-shadow: var(--glow-red-lg) !important;
+  transform: translateY(-2px);
+}
+.btn-nav:active, .btn-primary-custom:active, .btn-pricing-primary:active {
+  transform: translateY(0) scale(0.985);
+  background: var(--brand-red-deep) !important;
+}
+
+/* Secondary: glass with a blue/purple hover glow. */
+.btn-outline-custom, .btn-pricing-outline {
+  background: var(--glass-bg-faint) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--r-pill) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.btn-outline-custom:hover, .btn-pricing-outline:hover {
+  background: color-mix(in srgb, var(--brand-blue) 12%, transparent) !important;
+  border-color: color-mix(in srgb, var(--brand-blue) 50%, transparent) !important;
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+  box-shadow: var(--glow-blue) !important;
+  transform: translateY(-2px);
+}
+
+/* Keyboard focus is always visible and always branded. */
+a:focus-visible, button:focus-visible,
+.form-control:focus-visible, .form-select:focus-visible,
+.nvc-auth-input:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ FORMS */
+.form-control, .form-select {
+  background-color: var(--glass-bg-faint) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--r-sm);
+  color: var(--text) !important;
+}
+.form-control:focus, .form-select:focus {
+  background-color: var(--glass-bg) !important;
+  border-color: color-mix(in srgb, var(--brand-cyan) 55%, transparent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-cyan) 18%, transparent) !important;
+}
+
+/* ----------------------------------------------------------------- MODALS */
+.video-modal {
+  background: color-mix(in srgb, var(--ground-deep) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.modal-content {
+  background: var(--glass-bg-strong) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--r-lg) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur-lg)) saturate(160%);
+  box-shadow: var(--shadow-4) !important;
+}
+
+/* ------------------------------------------------------ FLOATING WHATSAPP */
+.whatsapp-float {
+  animation: none;   /* the old pulse ring read as noisy against the aurora */
+  box-shadow: 0 10px 30px -8px rgba(37, 211, 102, 0.55),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  z-index: var(--z-float);
+}
+.whatsapp-float:hover { box-shadow: 0 14px 40px -8px rgba(37, 211, 102, 0.75); }
+
+/* ---------------------------------------------------------------- PRICING */
+.pricing-badge {
+  background: var(--brand-red);
+  box-shadow: var(--glow-red);
+  animation: none;
+  border-radius: var(--r-pill);
+}
+.btn-pricing { border-radius: var(--r-pill); }
+
+/* -------------------------------------------------------- SECTION RHYTHM */
+.section-title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--track-tight);
+}
+.section-subtitle { font-size: var(--fs-lead); color: var(--muted) !important; }
+
+/* ============================================================================
+   AUTH SCREEN — premium glass panel floating over the aurora
+   ========================================================================= */
+
+.nvc-auth-section,
+[data-theme="light"] .nvc-auth-section {
+  background: transparent;          /* the aurora is the backdrop */
+  padding: 120px var(--space-5) var(--space-8);
+}
+
+.nvc-auth-card-container,
+[data-theme="light"] .nvc-auth-card-container {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(165%);
+  backdrop-filter: blur(var(--glass-blur-lg)) saturate(165%);
+  animation: nvcScaleIn 620ms var(--ease-out) both;
+  overflow: hidden;
+}
+
+.nvc-auth-brand-side {
+  background: linear-gradient(165deg,
+    color-mix(in srgb, var(--brand-navy) 46%, transparent), transparent 62%);
+  border-right: 1px solid var(--glass-border);
+  animation: nvcRise 700ms 80ms var(--ease-out) both;
+}
+[data-theme="light"] .nvc-auth-brand-side {
+  background: linear-gradient(165deg,
+    color-mix(in srgb, var(--brand-blue) 8%, transparent), transparent 62%);
+  border-right: 1px solid var(--glass-border);
+}
+
+/* The logo always sits on a clean, plain WHITE plate — never on a gradient,
+   blob or graphic. */
+.nvc-auth-logo-halo {
+  background: #FFFFFF;
+  border-radius: var(--r-lg);
+  width: 116px;
+  height: 116px;
+  padding: 16px;
+  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.72),
+              0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.nvc-auth-logo-halo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 52px -16px rgba(0, 0, 0, 0.8);
+}
+
+.nvc-auth-brand-title,
+[data-theme="light"] .nvc-auth-brand-title { font-family: var(--font-display); color: var(--text); }
+.nvc-auth-brand-title span { color: var(--brand-red-bright); }
+.nvc-auth-brand-sub  { color: var(--muted); letter-spacing: var(--track-label); }
+.nvc-auth-brand-desc,
+[data-theme="light"] .nvc-auth-brand-desc { color: var(--muted); }
+.nvc-auth-accent-line {
+  width: 56px;
+  background: linear-gradient(90deg, var(--brand-red), var(--brand-purple));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--brand-red) 60%, transparent);
+}
+.nvc-auth-badge-icon  { color: var(--brand-cyan); }
+.nvc-auth-badge-label,
+[data-theme="light"] .nvc-auth-badge-label { color: var(--muted); }
+.nvc-auth-badges-row,
+[data-theme="light"] .nvc-auth-badges-row { border-top: 1px solid var(--glass-border); }
+
+.nvc-auth-form-side,
+[data-theme="light"] .nvc-auth-form-side {
+  background: transparent;
+  animation: nvcRise 700ms 160ms var(--ease-out) both;
+}
+
+.nvc-auth-heading,
+[data-theme="light"] .nvc-auth-heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  color: var(--text);
+}
+.nvc-auth-heading span { color: var(--red-ink); }
+.nvc-auth-subheading,
+[data-theme="light"] .nvc-auth-subheading { color: var(--muted); }
+.nvc-auth-label,
+[data-theme="light"] .nvc-auth-label { color: var(--text-soft); }
+
+.nvc-auth-input {
+  background: var(--surface) !important;
+  border: 1px solid var(--control-border) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--text) !important;
+}
+.nvc-auth-input:focus {
+  border-color: var(--blue-ink) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-ink) 23%, transparent) !important;
+}
+.nvc-auth-input-icon { color: var(--brand-red-bright); }
+.nvc-auth-input-toggle { color: var(--muted); }
+.nvc-auth-input-toggle:hover { color: var(--text); }
+
+.nvc-auth-submit-btn {
+  background: var(--brand-red) !important;
+  border: 1px solid color-mix(in srgb, #fff 18%, var(--brand-red)) !important;
+  border-radius: var(--r-pill) !important;
+  box-shadow: var(--glow-red);
+}
+.nvc-auth-submit-btn:hover:not(:disabled) {
+  background: var(--brand-red-deep) !important;
+  box-shadow: var(--glow-red-lg);
+  transform: translateY(-2px);
+}
+.nvc-auth-submit-btn:active:not(:disabled) { transform: translateY(0) scale(0.99); }
+
+.nvc-auth-portal-switch a {
+  color: var(--blue-ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.nvc-auth-portal-switch a:hover { color: var(--blue-ink); border-bottom-color: currentColor; }
+.nvc-auth-footer-note { color: var(--muted); }
+
+/* ============================================================================
+   MOBILE EFFECT BUDGET
+   ========================================================================= */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(var(--glass-blur-lg));
+    backdrop-filter: blur(var(--glass-blur-lg));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-md);
+  }
+}
+@media (max-width: 575px) {
+  /* Fewer blurred layers on small screens: cards go solid. */
+  .glass-card, .course-card, .pricing-card, .testimonial-card,
+  .team-card, .social-platform-card, .contact-form-wrapper,
+  .portal-card, .cs-card, .estimate-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: color-mix(in srgb, var(--surface) 92%, transparent) !important;
+  }
+  .nvc-auth-logo-halo { width: 92px; height: 92px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nvc-auth-card-container,
+  .nvc-auth-brand-side,
+  .nvc-auth-form-side { animation: none !important; }
+}
+
+/* ============================================================================
+   SECTION RHYTHM & LAYERED ATMOSPHERE
+   Replaces the previous blanket transparency with a purposeful alternating
+   section background system and subtle ambient depth.
+   ========================================================================= */
+
+/* Full-page wrappers allow their own rich background themes to paint */
+.cs-page-wrapper,
+.estimate-page-section,
+.portal-section,
+.nvc-auth-section {
+  position: relative;
+}
+
+/* Case-study hero keeps a subtle gradient edge rather than a solid block. */
+/* Scrollbar reads as part of the glass system. */
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border-lit);
+  border-radius: var(--r-pill);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--brand-red) 55%, transparent); background-clip: padding-box; }
+
+/* Text selection picks up the brand. */
+::selection { background: color-mix(in srgb, var(--brand-red) 45%, transparent); color: #fff; }
+
+/* ============================================================================
+   LOGO PLATE
+   Brand rule: whenever the logo needs its own background it gets a plain,
+   clean WHITE plate — never a gradient, blob or graphic behind it.
+   ========================================================================= */
+.nvc-logo-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: var(--r-sm);
+  padding: 6px 10px;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.45);
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+}
+.nvc-logo-plate img { max-height: 34px; width: auto; display: block; }
+.nvc-logo-plate-lg { padding: 8px 12px; border-radius: var(--r-md); }
+.nvc-logo-plate-lg img { max-height: 44px; }
+.navbar-brand:hover .nvc-logo-plate {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+[data-theme="light"] .nvc-logo-plate {
+  box-shadow: 0 4px 14px -8px rgba(11, 27, 58, 0.35), 0 0 0 1px rgba(11, 27, 58, 0.08);
+}
+
+/* ---------------------------------------------------- HERO VERTICAL RHYTHM */
+.hero { padding-top: 132px; padding-bottom: var(--space-8); }
+.hero .container { padding-bottom: 0; }
+.scroll-indicator { bottom: 20px; }
+@media (max-width: 991px) { .hero { padding-top: 116px; } }
+
+/* ============================================================================
+   BOOKING
+   ========================================================================= */
+.booking-page { min-height: 100vh; padding-top: 118px; }
+.booking-hero { padding-block: var(--space-7) var(--space-9); }
+
+.booking-eyebrow {
+  display: inline-block;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--brand-red-bright);
+  background: color-mix(in srgb, var(--brand-red) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-red) 28%, transparent);
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
+  margin-bottom: var(--space-4);
+}
+.booking-title {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--track-tight);
+  margin-bottom: var(--space-3);
+}
+.booking-sub {
+  color: var(--muted);
+  font-size: var(--fs-lead);
+  max-width: 56ch;
+  margin-inline: auto;
+}
+
+.booking-card {
+  border-radius: var(--r-xl);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.booking-group { border: 0; padding: 0; margin: 0 0 var(--space-6); }
+.booking-group:last-of-type { margin-bottom: var(--space-5); }
+.booking-group legend {
+  float: none;
+  width: auto;
+  font-family: var(--font-display);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--brand-red-bright);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--glass-border);
+  width: 100%;
+}
+
+/* Service picker */
+.booking-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--space-3);
+}
+.booking-service {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  background: var(--glass-bg-faint);
+  border: 1px solid var(--glass-border);
+  color: var(--text-soft);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease,
+              transform var(--t-fast) var(--ease-out), color var(--t-fast) ease;
+}
+.booking-service i { color: var(--brand-red-bright); font-size: 1rem; flex-shrink: 0; }
+.booking-service:hover { transform: translateY(-2px); border-color: var(--glass-border-lit); color: var(--text); }
+.booking-service.selected {
+  background: color-mix(in srgb, var(--brand-red) 15%, transparent);
+  border-color: color-mix(in srgb, var(--brand-red) 48%, transparent);
+  color: var(--text);
+  box-shadow: var(--glow-red);
+}
+
+.booking-group .form-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  color: var(--text-soft);
+  margin-bottom: 6px;
+}
+.booking-group .req { color: var(--brand-red-bright); }
+.booking-group .opt { color: var(--faint); font-weight: var(--fw-regular); text-transform: none; }
+.booking-hint { color: var(--faint); font-size: var(--fs-xs); margin: var(--space-3) 0 0; }
+.booking-error { color: var(--danger); font-size: var(--fs-xs); margin-top: var(--space-2); }
+
+.booking-submit { width: 100%; justify-content: center; padding: 14px 26px; font-size: 1rem; }
+.booking-foot { text-align: center; color: var(--faint); font-size: var(--fs-xs); margin: var(--space-3) 0 0; }
+
+/* Confirmation */
+.booking-confirm { border-radius: var(--r-xl); padding: clamp(1.5rem, 5vw, 3rem); text-align: center; }
+.booking-tick {
+  width: 74px; height: 74px; margin: 0 auto var(--space-5);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; color: #fff;
+  background: var(--brand-red);
+  box-shadow: var(--glow-red-lg);
+}
+.booking-ref {
+  display: inline-block;
+  margin: var(--space-5) 0 var(--space-4);
+  padding: 11px 22px;
+  border-radius: var(--r-sm);
+  background: var(--glass-bg-faint);
+  border: 1px solid var(--glass-border);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.booking-ref span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--brand-red-bright);
+  letter-spacing: 0.04em;
+  margin-left: 8px;
+  text-transform: none;
+}
+.booking-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-4);
+  text-align: left;
+  margin: 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--glass-border);
+}
+.booking-summary dt {
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--faint);
+  font-weight: var(--fw-semi);
+  margin-bottom: 4px;
+}
+.booking-summary dd { margin: 0; color: var(--text); font-weight: var(--fw-medium); }
+
+@media (max-width: 575px) {
+  .booking-page { padding-top: 96px; }
+  .booking-services { grid-template-columns: 1fr 1fr; }
+  .booking-service { padding: 11px 12px; font-size: var(--fs-xs); }
+}
+
+/* Nav labels must never wrap — "Case Studies" was breaking onto two lines. */
+.navbar-nav .nav-link { white-space: nowrap; }
+@media (min-width: 992px) and (max-width: 1300px) {
+  .navbar-nav { gap: 0.35rem; }
+  .navbar-nav .nav-link { font-size: 0.88rem; padding: 0.4rem 0.55rem !important; }
+  .btn-nav { padding: 9px 18px; font-size: 0.88rem; }
+}
+img[data-image-fallback] {
+  object-fit: contain !important;
+  background: var(--surface);
+}
+
+.service-consultation-card {
+  background: linear-gradient(140deg, color-mix(in srgb, var(--brand-blue) 9%, var(--surface)), var(--surface));
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--card-shadow);
+}
+.service-consultation-card .service-consultation-actions > a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  max-width: 100%;
+  gap: 0.5rem;
+}
+.service-consultation-card .service-consultation-actions i { color: currentColor; }
+.service-spotlight-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 8.5;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+}

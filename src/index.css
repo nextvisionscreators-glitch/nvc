@@ -1,0 +1,40 @@
+/*
+ * index.css — root typography, rendering hints, and app-shell layout only.
+ * All theme tokens, colors, and component styles live in styles/DesignSystem.css.
+ */
+
+:root {
+  /* 16px is the browser default and what the whole type scale is designed
+     around. The previous 18px inflated every rem on the page, which is why
+     the site read oversized at 100% zoom on a desktop. */
+  font-size: 16px;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 480px) {
+  :root { font-size: 15px; }
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Inline code / ID chips (used in the client, student & admin portals) */
+code {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 0.85em;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--nvc-primary, #ba1c1c) 12%, transparent);
+  color: var(--nvc-text, #f8fafc);
+}

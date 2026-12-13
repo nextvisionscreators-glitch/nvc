@@ -1,0 +1,341 @@
+/* ============================================================================
+   LEGAL PAGES & POLICIES STYLING
+   High-contrast, responsive, readable typography adhering to WCAG 2.1 AA.
+   ========================================================================= */
+
+.legal-page-wrapper {
+  min-height: 100vh;
+  background-color: var(--ground);
+  color: var(--text);
+}
+
+.legal-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2rem;
+}
+
+.badge-compliance {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--r-pill, 9999px);
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--brand-cyan, #22d3ee);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+}
+
+.legal-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.legal-meta {
+  color: var(--muted, #8D9BB5);
+  font-size: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.legal-article {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-soft, #C3CCDE);
+}
+
+.legal-section {
+  margin-bottom: 3.5rem;
+  scroll-margin-top: 120px;
+}
+
+.legal-section h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-section h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.legal-section p {
+  margin-bottom: 1.25rem;
+}
+
+.legal-section ul, 
+.legal-section ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.legal-section li {
+  margin-bottom: 0.75rem;
+}
+
+.legal-callout {
+  background: var(--surface, #0C1120);
+  border-left: 4px solid var(--brand-cyan, #22d3ee);
+  border-radius: 0 8px 8px 0;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  color: var(--text);
+}
+
+.rights-card {
+  background: var(--surface, #0C1120);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.25rem;
+  height: 100%;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.rights-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+}
+
+.deletion-box {
+  background: var(--surface-soft, #121A2C);
+  border: 1px solid rgba(240, 101, 95, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.legal-sidebar {
+  z-index: 10;
+}
+
+.legal-nav-card {
+  background: var(--surface, #0C1120);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.legal-toc .nav-link {
+  color: var(--muted, #8D9BB5);
+  padding: 0.45rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.legal-toc .nav-link:hover,
+.legal-toc .nav-link:focus {
+  color: var(--text);
+  background-color: var(--surface-high, #18223A);
+}
+
+.legal-links-bundle a {
+  color: var(--brand-cyan, #22d3ee);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.legal-links-bundle a:hover {
+  text-decoration: underline;
+}
+
+/* Accessibility: Skip to Content Link */
+.skip-to-content {
+  position: absolute;
+  top: -50px;
+  left: 10px;
+  background: var(--brand-red, #B01A18);
+  color: #ffffff !important;
+  padding: 10px 18px;
+  font-weight: 700;
+  z-index: 99999;
+  border-radius: 6px;
+  transition: top 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+}
+.skip-to-content:focus {
+  top: 15px;
+  outline: 3px solid var(--brand-cyan, #22d3ee);
+  outline-offset: 2px;
+}
+
+/* Cookie Consent Banner Styling */
+.cookie-consent-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  background: rgba(12, 17, 32, 0.95);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--line-strong, rgba(146, 178, 235, 0.26));
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.65);
+  padding: 1.25rem 0;
+  animation: slideUpConsent 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUpConsent {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.cookie-consent-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cookie-consent-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1 1 550px;
+}
+
+.cookie-consent-icon {
+  font-size: 1.75rem;
+  color: var(--brand-cyan, #22d3ee);
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.cookie-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--text, #F2F5FB);
+}
+
+.cookie-desc {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-soft, #C3CCDE);
+  margin-bottom: 0;
+}
+
+.cookie-link {
+  color: var(--brand-cyan, #22d3ee);
+  text-decoration: underline;
+}
+.cookie-link:hover {
+  color: #fff;
+}
+
+.cookie-preferences-panel {
+  background: var(--surface-soft, #121A2C);
+  border: 1px solid var(--line, rgba(146, 178, 235, 0.14));
+}
+
+.cookie-consent-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.cookie-btn {
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border-radius: var(--r-pill, 9999px);
+  white-space: nowrap;
+}
+
+.cookie-btn-accept {
+  background: var(--brand-red, #B01A18);
+  border-color: var(--brand-red, #B01A18);
+}
+.cookie-btn-accept:hover {
+  background: var(--brand-red-bright, #E2413C);
+  border-color: var(--brand-red-bright, #E2413C);
+}
+
+/* Light theme overrides for Legal pages & Policies */
+[data-theme="light"] .legal-page-wrapper {
+  background-color: var(--ground);
+  color: var(--text);
+}
+[data-theme="light"] .badge-compliance {
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.22);
+  color: #0284c7;
+}
+[data-theme="light"] .legal-callout {
+  background: var(--surface);
+  border-left-color: var(--brand-blue);
+  box-shadow: var(--shadow-1);
+}
+[data-theme="light"] .rights-card {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-1);
+}
+[data-theme="light"] .deletion-box {
+  background: var(--surface);
+  border-color: rgba(226, 65, 60, 0.25);
+  box-shadow: var(--shadow-2);
+}
+[data-theme="light"] .legal-nav-card {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-2);
+}
+[data-theme="light"] .legal-toc .nav-link:hover,
+[data-theme="light"] .legal-toc .nav-link:focus {
+  background-color: var(--surface-soft);
+  color: var(--text);
+}
+[data-theme="light"] .cookie-consent-bar {
+  background: rgba(255, 255, 255, 0.95);
+  border-top-color: var(--line-strong);
+  box-shadow: 0 -10px 40px rgba(11, 27, 58, 0.12);
+}
+[data-theme="light"] .cookie-title {
+  color: var(--text);
+}
+[data-theme="light"] .cookie-desc {
+  color: #334155;
+}
+[data-theme="light"] .cookie-link,
+[data-theme="light"] .cookie-link:hover { color: #12449c; }
+[data-theme="light"] .cookie-consent-bar .cookie-btn:is(.btn-outline-light, .btn-outline-secondary) {
+  color: #172b49 !important;
+  border-color: #75849a;
+  background: #fff;
+}
+[data-theme="light"] .cookie-consent-bar .cookie-btn:is(.btn-outline-light, .btn-outline-secondary):hover {
+  background: #e7edf7;
+}
+[data-theme="light"] .cookie-preferences-panel {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+/* Print styling for legal policies */
+@media print {
+  .nvc-nav, .site-footer, .legal-sidebar, .cookie-consent-bar {
+    display: none !important;
+  }
+  .legal-page-wrapper {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .legal-article, .legal-section h2, .legal-meta {
+    color: #000 !important;
+  }
+}
+

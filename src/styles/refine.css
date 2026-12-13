@@ -1,0 +1,540 @@
+/* ============================================================================
+   REFINEMENT PASS
+   Loaded last. Two jobs:
+     1. the floating Apple-style navigation
+     2. removing the boxed look — content floats on the aurora instead of
+        sitting inside heavy bordered cards
+   ========================================================================= */
+
+/* ==========================================================================
+   1 · FLOATING NAVIGATION
+   ========================================================================== */
+
+.nvc-nav {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100% - 24px));
+  z-index: var(--z-nav);
+  transition: transform var(--t-base) var(--ease-out), opacity var(--t-base) ease;
+  will-change: transform;
+}
+/* Hidden while scrolling down — lifted clear of the viewport, not just faded. */
+.nvc-nav.is-hidden:not(:focus-within) {
+  transform: translateX(-50%) translateY(calc(-100% - 20px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Shared surface colors for the floating bar, portal links, and mobile sheet. */
+.nvc-nav-bar,
+.nvc-sheet {
+  --nav-surface: rgba(12, 23, 41, 0.95);
+  --nav-border: #32435e;
+  --nav-ink: #e2e9f5;
+  --nav-hover: rgba(180, 204, 245, 0.10);
+  --nav-active: #ff9c97;
+  --nav-focus: #accaff;
+}
+
+[data-theme="light"] :is(.nvc-nav-bar, .nvc-sheet) {
+  --nav-surface: rgba(255, 255, 255, 0.97);
+  --nav-border: #cbd5e1;
+  --nav-ink: #273650;
+  --nav-hover: #eef2f7;
+  --nav-active: #9e211e;
+  --nav-focus: #174eaa;
+}
+
+.nvc-nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 18px;
+  background: var(--nav-surface);
+  border: 1px solid var(--nav-border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 26px -20px #02081780;
+}
+
+.nvc-nav.is-lifted .nvc-nav-bar {
+  box-shadow: 0 12px 30px -17px #02081780;
+}
+
+/* Brand / logo */
+.nvc-nav-brand { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+.nvc-nav-brand .nvc-logo-plate { padding: 4px 7px; border-radius: 9px; }
+.nvc-nav-brand .nvc-logo-plate img { max-height: 24px; }
+
+/* Nav link list */
+.nvc-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Navigation links */
+.nvc-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--nav-ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
+}
+.nvc-nav-link:hover,
+.nvc-nav-menu-item:hover,
+.nvc-sheet-link:hover {
+  color: var(--nav-ink);
+  background: var(--nav-hover);
+}
+
+.nvc-nav-link.is-active,
+.nvc-sheet-link.is-active {
+  color: var(--nav-active);
+  background: var(--nav-hover);
+  box-shadow: inset 0 -2px var(--nav-active);
+}
+
+.nvc-nav-trigger[aria-expanded="true"] {
+  background: var(--nav-hover);
+}
+
+.nvc-nav-bar :is(a, button):focus-visible,
+.nvc-sheet :is(a, button):focus-visible {
+  outline: 2px solid var(--nav-focus) !important;
+  outline-offset: 2px !important;
+}
+.nvc-nav-caret { font-size: 0.58rem; transition: transform var(--t-fast) ease; }
+.nvc-nav-caret.is-open { transform: rotate(180deg); }
+
+.nvc-nav-portals { position: relative; }
+.nvc-nav-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: var(--r-md);
+  background: var(--nav-surface);
+  border: 1px solid var(--nav-border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 28px -15px #02081780;
+  animation: nvcRise 180ms var(--ease-out) both;
+  z-index: var(--z-dropdown);
+}
+.nvc-nav-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  font-size: 0.88rem;
+  color: var(--nav-ink);
+  text-decoration: none;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+}
+.nvc-nav-menu-item i { color: var(--nav-active); width: 16px; text-align: center; flex-shrink: 0; }
+
+.nvc-nav-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+/* Icon button (theme toggle, burger) */
+.nvc-nav-icon {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--nav-ink);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: color var(--t-fast) ease, background-color var(--t-fast) ease,
+              border-color var(--t-fast) ease;
+}
+.nvc-nav-icon:hover {
+  color: var(--nav-ink);
+  background: var(--nav-hover);
+  border-color: var(--nav-border);
+}
+
+/* CTA button — slightly more compact */
+.nvc-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--brand-red);
+  color: #fff;
+  font-size: 0.83rem;
+  font-weight: var(--fw-semi);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) ease, transform var(--t-fast) var(--ease-out),
+              box-shadow var(--t-base) ease;
+}
+.nvc-nav-cta:hover {
+  background: var(--brand-red-bright);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: var(--glow-red-lg);
+}
+[data-theme="light"] .nvc-nav-cta {
+  box-shadow: 0 4px 14px -6px rgba(176, 26, 24, 0.55);
+}
+.nvc-nav-burger { display: none; }
+
+/* -------------------------------------------------------- mobile sheet */
+.nvc-sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: color-mix(in srgb, var(--ground-deep) 65%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 0;
+  padding: 0;
+  animation: nvcFade 200ms ease both;
+}
+.nvc-sheet {
+  position: fixed;
+  top: 76px;
+  left: 12px;
+  right: 12px;
+  max-height: calc(100vh - 88px);
+  max-height: calc(100dvh - 88px);
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  z-index: calc(var(--z-overlay) + 1);
+  padding: var(--space-4);
+  border-radius: var(--r-lg);
+  background: var(--nav-surface);
+  border: 1px solid var(--nav-border);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-4);
+  animation: nvcRise 240ms var(--ease-out) both;
+}
+.nvc-sheet-heading,
+.nvc-sheet-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--nav-ink);
+}
+.nvc-sheet-heading {
+  margin-bottom: 8px;
+  padding: 0 3px 8px 12px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--nav-border);
+}
+.nvc-sheet-theme {
+  margin-top: 12px;
+  padding: 8px 10px 0 12px;
+  border-top: 1px solid var(--nav-border);
+  font-size: 0.9rem;
+}
+.nvc-sheet ul { list-style: none; margin: 0; padding: 0; }
+.nvc-sheet-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  min-height: 44px;
+  font-size: 0.95rem;
+  font-weight: var(--fw-medium);
+  color: var(--nav-ink);
+  text-decoration: none;
+}
+.nvc-sheet-link i { color: var(--nav-active); width: 18px; text-align: center; }
+.nvc-sheet-label {
+  margin: var(--space-4) 0 var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--glass-border);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--nav-ink);
+}
+
+@media (max-width: 1080px) {
+  .nvc-nav-links { display: none; }
+  .nvc-nav-icon, .nvc-nav-cta { min-width: 44px; min-height: 44px; }
+  .nvc-nav-burger { display: inline-flex; align-items: center; justify-content: center; }
+  .nvc-nav-bar {
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nvc-nav-brand,
+  .nvc-nav-actions {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+  }
+}
+@media (max-width: 560px) {
+  .nvc-nav-cta span { display: none; }
+  .nvc-nav-cta { padding: 7px 11px; }
+  .nvc-nav-bar {
+    padding: 5px 7px 5px 9px;
+    align-items: center;
+  }
+  .nvc-nav-brand .nvc-logo-plate {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 5px;
+  }
+  .nvc-nav-brand .nvc-logo-plate img {
+    max-height: 22px;
+  }
+  .nvc-nav-burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* The old Bootstrap navbar is gone — make sure nothing reserves its space. */
+.navbar { display: none !important; }
+
+/* De-boxing now lives in cards.css — one surface layer for the whole site. */
+
+/* Statistics: numbers and labels, nothing else. */
+.counter-section {
+  background: transparent;
+  border: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding-block: var(--space-8);
+}
+.counter-box { padding: var(--space-4) var(--space-5); }
+.counter-box::after { display: none; }   /* the divider rules */
+.counter-icon { color: var(--brand-red-bright); opacity: 0.9; }
+.counter-number {
+  background: linear-gradient(135deg, var(--brand-red-bright), var(--brand-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.counter-label { color: var(--muted); }
+[data-theme="light"] .counter-icon { color: var(--brand-red); }
+
+.pricing-features li { border-bottom-color: color-mix(in srgb, var(--line) 70%, transparent); }
+.pricing-guarantee {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--glass-border) 60%, transparent);
+}
+
+/* Contact, estimate and the portals are forms; cards.css already gives them
+   the standard surface, so there is nothing to override here. The old rules
+   stripped .contact-info-card down to a single bottom rule, which left the
+   address, phone and email floating with no container — restored to a normal
+   card by simply deleting the exception. */
+.contact-info-card { padding: var(--space-5); }
+
+/* Portfolio tiles keep their image; drop the frame. */
+.portfolio-item { border-radius: var(--r-lg); }
+
+/* Section headings get more air now that the boxes are gone. */
+.section-subtitle { margin-bottom: var(--space-8); }
+
+/* Floating nav means content needs top clearance, not a navbar's height. */
+.hero { padding-top: 140px !important; }
+.cs-page-wrapper,
+.estimate-page-section,
+.booking-page,
+.portal-section,
+.nvc-auth-section { padding-top: 108px !important; }
+
+@media (max-width: 991px) {
+  .hero { padding-top: 118px !important; }
+}
+
+/* Small screens: no hover state to reveal, so give a permanent faint surface. */
+@media (max-width: 767px) {
+  .glass-card, .course-card, .team-card, .social-platform-card, .mission-vision-card, .cs-card {
+    background: color-mix(in srgb, var(--surface) 40%, transparent) !important;
+    border-color: color-mix(in srgb, var(--glass-border) 60%, transparent) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nvc-nav { transition: none; }
+  .nvc-sheet, .nvc-sheet-scrim, .nvc-nav-menu { animation: none; }
+  .nvc-nav.is-hidden { transform: translateX(-50%); opacity: 1; pointer-events: auto; }
+}
+
+/* The hero was reserving a full viewport and leaving a large dead band above
+   the next section. Size it to its content instead. */
+.hero {
+  min-height: 0 !important;
+  padding-bottom: var(--space-7) !important;
+}
+.hero .scroll-indicator { display: none; }   /* the gap it pointed at is gone */
+
+/* ==========================================================================
+   PAGE SHELL + PAGE HERO
+   Interior pages used to open with an 80px-tall gradient rectangle sitting on
+   top of a 100px spacer. Both are gone: the nav is floating and overlaid, so
+   the shell only reserves room for it, and the heading sits on the aurora.
+   ========================================================================== */
+.page-shell {
+  background: transparent;
+  color: var(--text);
+  min-height: 100vh;
+  padding-top: clamp(78px, 8vw, 100px);
+}
+
+.page-hero {
+  padding: clamp(1.5rem, 4vw, 2.75rem) 0 clamp(1.25rem, 3vw, 2rem);
+  text-align: center;
+  background: none;
+  border: 0;
+}
+
+.page-hero__eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  padding: 6px 18px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--brand-red) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-red) 26%, transparent);
+  color: var(--red-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+[data-theme="light"] .page-hero__eyebrow { color: var(--brand-red); }
+
+.page-hero__title {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 var(--space-4);
+}
+
+.page-hero__subtitle {
+  max-width: 62ch;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.08rem);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   BLOG TOOLBAR — search + categories, no band behind them
+   ========================================================================== */
+.blog-toolbar {
+  padding: var(--space-4) 0 var(--space-6);
+  background: none;
+  border: 0;
+}
+.blog-toolbar .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.blog-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100%, 480px);
+}
+.blog-search > i {
+  position: absolute;
+  left: 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+.blog-search input {
+  width: 100%;
+  padding: 12px 44px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  font-size: 0.94rem;
+  transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+}
+.blog-search input::placeholder { color: var(--muted); }
+.blog-search input:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--brand-red) 55%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-red) 18%, transparent);
+}
+.blog-search input::-webkit-search-cancel-button { display: none; }
+.blog-search__clear {
+  position: absolute;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--muted);
+  cursor: pointer;
+}
+.blog-search__clear:hover { color: var(--text); }
+
+.blog-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.blog-chip {
+  padding: 8px 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--glass-border);
+  background: color-mix(in srgb, var(--surface) 30%, transparent);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease),
+              background var(--dur-2) var(--ease);
+}
+.blog-chip:hover { color: var(--text); border-color: var(--glass-border-lit); }
+.blog-chip.is-active {
+  background: var(--btn-gradient, linear-gradient(135deg, var(--brand-red), var(--brand-red-deep)));
+  border-color: transparent;
+  color: #fff;
+}
+.blog-chip:focus-visible {
+  outline: 2px solid var(--brand-red-bright);
+  outline-offset: 2px;
+}

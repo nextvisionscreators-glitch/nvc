@@ -1,0 +1,310 @@
+/* ==========================================================================
+   CARDS — THE SINGLE SURFACE LAYER
+   ==========================================================================
+   Every card on the public site carries a quiet surface at rest — a tinted
+   fill, a hairline border and a soft shadow — and lifts to a brighter, glassier
+   surface on hover.
+
+   It used to be invisible at rest and only appear on hover. That looked clean
+   on a desktop with a mouse, but a phone has no hover: on touch the cards
+   never appeared at all, so services, courses, team, blog and pricing read as
+   loose text floating on the background. A resting surface fixes that for
+   every visitor and still leaves hover somewhere to go.
+
+   This file is the ONLY place that decides a card's background, border,
+   shadow or blur. DesignSystem.css now owns layout (padding, flex, radius)
+   and nothing else; the rival rules that used to live in surfaces.css and
+   refine.css have been deleted rather than overridden, which is why almost
+   nothing here needs !important.
+
+   Two rules for anyone editing this file:
+     1. Resting and hover surfaces are set HERE and nowhere else. If a card
+        looks wrong, fix the token or this file — do not add an override.
+     2. :focus-visible shows a focus ring and nothing else — tabbing through a
+        grid must never leave a trail of permanently lit cards.
+
+   Sections deliberately kept de-boxed (do not give these a surface):
+     .counter-section  — the 150/300/80/15 statistics
+     .page-hero        — interior page headings
+     .blog-toolbar     — search + category chips
+   ========================================================================== */
+
+.glass-card,
+.course-card,
+.team-card,
+.pricing-card,
+.testimonial-card,
+.social-platform-card,
+.mission-vision-card,
+.blog-card,
+.cs-card,
+.cs-stat-box,
+.contact-info-card,
+.estimate-card,
+.portal-card,
+.contact-form-wrapper,
+.service-editorial-card,
+article.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-lg, 18px);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(130%);
+  backdrop-filter: blur(var(--card-blur)) saturate(130%);
+  transition:
+    background-color var(--dur-2, 220ms) var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color     var(--dur-2, 220ms) var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow       var(--dur-2, 220ms) var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform        var(--dur-2, 220ms) var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* The one state that reveals the surface. */
+.glass-card:hover,
+.course-card:hover,
+.team-card:hover,
+.pricing-card:hover,
+.testimonial-card:hover,
+.social-platform-card:hover,
+.mission-vision-card:hover,
+.blog-card:hover,
+.cs-card:hover,
+.cs-stat-box:hover,
+.contact-info-card:hover,
+.estimate-card:hover,
+.service-editorial-card:hover,
+.portal-card:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(140%);
+  transform: translateY(-5px);
+}
+
+[data-theme="light"] .glass-card:hover,
+[data-theme="light"] .course-card:hover,
+[data-theme="light"] .team-card:hover,
+[data-theme="light"] .pricing-card:hover,
+[data-theme="light"] .testimonial-card:hover,
+[data-theme="light"] .social-platform-card:hover,
+[data-theme="light"] .mission-vision-card:hover,
+[data-theme="light"] .blog-card:hover,
+[data-theme="light"] .cs-card:hover,
+[data-theme="light"] .cs-stat-box:hover,
+[data-theme="light"] .contact-info-card:hover,
+[data-theme="light"] .estimate-card:hover,
+[data-theme="light"] .service-editorial-card:hover,
+[data-theme="light"] .portal-card:hover {
+  /* Tokens already carry the light values; nothing theme-specific needed. */
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Keyboard focus gets a ring, never the hover surface — so tabbing through a
+   grid does not leave a trail of permanently lit cards. */
+.glass-card:focus-visible,
+.course-card:focus-visible,
+.team-card:focus-visible,
+.pricing-card:focus-visible,
+.testimonial-card:focus-visible,
+.social-platform-card:focus-visible,
+.mission-vision-card:focus-visible,
+.blog-card:focus-visible,
+.cs-card:focus-visible,
+.portal-card:focus-visible {
+  outline: 2px solid var(--brand-red-bright, #e0362f);
+  outline-offset: 3px;
+}
+
+/* A card that is clicked, focused, "active" or "featured" is still just a
+   card. These used to pin the surface on permanently. */
+.glass-card.active,   .glass-card.focus,   .glass-card:active,
+.course-card.active,  .course-card:active,
+.team-card.active,    .team-card:active,
+.pricing-card.active, .pricing-card:active,
+.testimonial-card.active,
+.cs-card.active,
+.blog-card.active {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+.pricing-card.featured {
+  background: color-mix(in srgb, var(--brand-red) 7%, var(--card-bg));
+  border-color: color-mix(in srgb, var(--brand-red-bright) 45%, var(--card-border));
+  box-shadow: 0 16px 38px -16px rgba(176, 26, 24, 0.35), var(--card-shadow);
+  transform: translateY(-4px);
+}
+[data-theme="light"] .pricing-card.featured {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(176, 26, 24, 0.35);
+  box-shadow: 0 14px 34px -14px rgba(176, 26, 24, 0.22), 0 4px 12px rgba(11, 27, 58, 0.05);
+}
+/* …but a click still shows hover, because the pointer is over it. */
+.glass-card:active:hover,
+.course-card:active:hover,
+.team-card:active:hover,
+.pricing-card:active:hover,
+.pricing-card.featured:hover,
+.testimonial-card:active:hover,
+.cs-card:active:hover,
+.blog-card:active:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(140%);
+  transform: translateY(-3px);
+}
+[data-theme="light"] .pricing-card.featured:hover,
+[data-theme="light"] .glass-card:active:hover,
+[data-theme="light"] .course-card:active:hover,
+[data-theme="light"] .team-card:active:hover,
+[data-theme="light"] .cs-card:active:hover,
+[data-theme="light"] .blog-card:active:hover { background: rgba(255, 255, 255, 0.72); }
+
+/* The "Most popular" plan keeps its badge and its type */
+
+/* No decorative top hairline; that pseudo-element is what made every card
+   read as a rectangle even after the border came off. */
+.glass-card::after,
+.course-card::after,
+.pricing-card::after,
+.team-card::after,
+.testimonial-card::after,
+.social-platform-card::after,
+.blog-card::after,
+.cs-card::after { display: none; }
+
+/* Media inside a card follows the card's radius rather than staying square. */
+.glass-card > img,
+.course-card > img,
+.blog-card > img,
+.course-image,
+.blog-card__media,
+.cs-card-banner {
+  border-radius: calc(var(--r-lg, 18px) - 4px);
+  overflow: hidden;
+}
+.course-image img,
+.blog-card__media img { border-radius: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card, .course-card, .team-card, .pricing-card, .testimonial-card,
+  .social-platform-card, .mission-vision-card, .blog-card, .cs-card,
+  .cs-stat-box, .contact-info-card, .estimate-card, .portal-card {
+    transition: background-color 120ms linear, border-color 120ms linear;
+  }
+  .glass-card:hover, .course-card:hover, .team-card:hover, .pricing-card:hover,
+  .testimonial-card:hover, .social-platform-card:hover, .mission-vision-card:hover,
+  .blog-card:hover, .cs-card:hover, .cs-stat-box:hover, .contact-info-card:hover,
+  .estimate-card:hover, .portal-card:hover { transform: none; }
+}
+
+/* ==========================================================================
+   FILTER TABS
+   Minimal tabs, not buttons. Transparent ground, a gradient underline that
+   marks the active one, and a muted-to-bright colour shift on hover. Used by
+   the portfolio filter and available to any other filter row.
+   ========================================================================== */
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 20px);
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--glass-border, rgba(255, 255, 255, 0.14)) 55%, transparent);
+  padding-bottom: 0;
+}
+
+.filter-btn {
+  position: relative;
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 10px 4px 13px;
+  color: var(--muted, #97a1b4);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: color var(--dur-2, 220ms) var(--ease, ease);
+}
+
+/* The indicator: a hairline gradient that grows from the centre. */
+.filter-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--brand-red, #b01a18),
+    var(--brand-purple, #6d3fd4) 52%,
+    var(--brand-blue, #3d7dd8)
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--dur-2, 220ms) var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.filter-btn:hover { color: var(--text, #eef1f6); }
+.filter-btn:hover::after { transform: scaleX(0.45); }
+
+.filter-btn.active {
+  color: var(--text, #eef1f6);
+  font-weight: 600;
+}
+.filter-btn.active::after { transform: scaleX(1); }
+
+.filter-btn:focus-visible {
+  outline: 2px solid var(--brand-red-bright, #e0362f);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+[data-theme="light"] .filter-btn { color: #5d6678; }
+[data-theme="light"] .filter-btn:hover,
+[data-theme="light"] .filter-btn.active { color: #131720; }
+
+@media (max-width: 480px) {
+  .filter-tabs { gap: 2px; justify-content: space-between; }
+  .filter-btn { font-size: 0.84rem; padding: 9px 2px 12px; flex: 1 1 auto; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-btn::after { transition: none; }
+}
+
+/* ==========================================================================
+   TEAM AVATAR FALLBACK
+   Shown where no real photograph exists. Deliberately not the company logo:
+   a logo where a face belongs looks like a bug, initials look intentional.
+   ========================================================================== */
+.team-initials {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+.team-initials span {
+  opacity: 0.94;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+[data-theme="light"] .team-initials { filter: saturate(1.05) brightness(1.1); }
+
+/* An unfilled rating star: the solid glyph, dimmed. Using the regular-weight
+   star instead would pull in an entire extra webfont for one icon. */
+.testimonial-stars .fa-star.is-empty { opacity: 0.28; }

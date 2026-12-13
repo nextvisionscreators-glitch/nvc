@@ -1,0 +1,1324 @@
+/* ============================================================================
+   NVC THEME OVERRIDES — Global light & dark mode color standardization.
+   Loaded LAST. Enforces exact NVC brand identity (Dark Red #B01A18, Dark Navy #0C1B3A,
+   Electric Blue #2B6BF3, Cyan #22D3EE), eliminates washed-out text, and ensures
+   100% WCAG AA contrast and color harmony across every page.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. SITE FOOTER & FOOTER PRE-BANNER (Luxury Dark Anchor Ground in BOTH themes)
+   ========================================================================== */
+
+/* The footer is the visual anchor of the site — dark navy in both modes */
+.site-footer {
+  background: #060b17 !important;
+  border-top: 1px solid rgba(146, 178, 235, 0.12) !important;
+  color: #ffffff !important;
+}
+[data-theme="light"] .site-footer {
+  background: #0c1b3a !important;
+  border-top: 1px solid rgba(12, 27, 58, 0.35) !important;
+  color: #ffffff !important;
+}
+
+/* Footer pre-banner: Rich, dark luxury banner with red glow in BOTH modes */
+.site-footer .footer-pre-banner,
+.footer-pre-banner {
+  background: linear-gradient(135deg, rgba(176, 26, 24, 0.18) 0%, rgba(12, 27, 58, 0.95) 100%) !important;
+  border: 1px solid rgba(176, 26, 24, 0.35) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.5), 0 0 24px -6px rgba(176, 26, 24, 0.25) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+[data-theme="light"] .site-footer .footer-pre-banner,
+[data-theme="light"] .footer-pre-banner {
+  background: linear-gradient(135deg, rgba(176, 26, 24, 0.22) 0%, rgba(6, 14, 32, 0.96) 100%) !important;
+  border: 1px solid rgba(176, 26, 24, 0.45) !important;
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.4), 0 0 24px -6px rgba(176, 26, 24, 0.25) !important;
+}
+
+/* Footer pre-banner pill badge */
+.footer-pre-banner .footer-pill-tag,
+[data-theme="light"] .site-footer .footer-pre-banner .footer-pill-tag {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 14px !important;
+  border-radius: 999px !important;
+  background: rgba(176, 26, 24, 0.25) !important;
+  border: 1px solid rgba(226, 65, 60, 0.5) !important;
+  color: #ff6b6b !important;
+  -webkit-text-fill-color: #ff6b6b !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+.footer-pre-banner .footer-pill-tag i,
+[data-theme="light"] .site-footer .footer-pre-banner .footer-pill-tag i {
+  color: #ff6b6b !important;
+}
+
+/* Footer pre-banner title and description */
+.footer-pre-banner .footer-banner-title,
+[data-theme="light"] .site-footer .footer-pre-banner .footer-banner-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 800 !important;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem) !important;
+  line-height: 1.25 !important;
+}
+
+.footer-pre-banner .footer-banner-desc,
+[data-theme="light"] .site-footer .footer-pre-banner .footer-banner-desc {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+  font-size: 0.96rem !important;
+  line-height: 1.6 !important;
+  max-width: 620px !important;
+}
+
+/* Footer pre-banner buttons */
+.footer-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-banner-actions a {
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+@media (min-width: 992px) {
+  .footer-banner-actions { justify-content: flex-end; }
+}
+
+@media (max-width: 575px) {
+  .footer-banner-actions a { padding-inline: 10px; }
+}
+.footer-pre-banner .btn-primary-custom,
+[data-theme="light"] .site-footer .footer-pre-banner .btn-primary-custom {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: var(--brand-red, #B01A18) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 18px rgba(176, 26, 24, 0.5) !important;
+  text-decoration: none !important;
+}
+.footer-pre-banner .btn-primary-custom:hover,
+[data-theme="light"] .site-footer .footer-pre-banner .btn-primary-custom:hover {
+  background: var(--brand-red-deep) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 8px 26px rgba(226, 65, 60, 0.7) !important;
+  transform: translateY(-2px);
+}
+
+.footer-pre-banner .footer-estimate-btn,
+.footer-pre-banner .btn-custom,
+.footer-pre-banner .btn-outline-custom,
+[data-theme="light"] .site-footer .footer-pre-banner .footer-estimate-btn,
+[data-theme="light"] .site-footer .footer-pre-banner .btn-custom,
+[data-theme="light"] .site-footer .footer-pre-banner .btn-outline-custom {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(34, 211, 238, 0.08) !important;
+  border: 1px solid rgba(34, 211, 238, 0.4) !important;
+  color: #22d3ee !important;
+  -webkit-text-fill-color: #22d3ee !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transition: all 0.25s ease !important;
+}
+.footer-pre-banner .footer-estimate-btn i,
+.footer-pre-banner .btn-custom i,
+[data-theme="light"] .site-footer .footer-pre-banner .footer-estimate-btn i,
+[data-theme="light"] .site-footer .footer-pre-banner .btn-custom i {
+  color: #22d3ee !important;
+}
+.footer-pre-banner .footer-estimate-btn:hover,
+.footer-pre-banner .btn-custom:hover,
+[data-theme="light"] .site-footer .footer-pre-banner .footer-estimate-btn:hover,
+[data-theme="light"] .site-footer .footer-pre-banner .btn-custom:hover {
+  background: rgba(34, 211, 238, 0.2) !important;
+  border-color: #22d3ee !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.45) !important;
+  transform: translateY(-2px);
+}
+.footer-pre-banner .footer-estimate-btn:hover i,
+.footer-pre-banner .btn-custom:hover i,
+[data-theme="light"] .site-footer .footer-pre-banner .footer-estimate-btn:hover i,
+[data-theme="light"] .site-footer .footer-pre-banner .btn-custom:hover i {
+  color: #ffffff !important;
+}
+
+/* The footer stays navy when the rest of the site switches theme. */
+.site-footer :is(.footer-portal-link, .footer-back-to-top, .footer-social-btn):not(:hover) {
+  background: #152541;
+  border-color: #526786;
+  color: #E2EBF8;
+}
+
+.site-footer .footer-trust-pill {
+  background: #152541;
+  border-color: #526786;
+  color: #E2EBF8;
+}
+
+.site-footer :is(.footer-portal-link, .footer-back-to-top, .footer-social-btn):focus-visible {
+  outline: 2px solid #A9C7FF !important;
+  outline-offset: 3px !important;
+}
+
+.site-footer .footer-trust-pill .text-success { color: #80E7AC !important; }
+.site-footer .footer-trust-pill .text-info { color: #6DE2F1 !important; }
+.site-footer .footer-trust-pill .text-warning { color: #F9D183 !important; }
+
+/* Footer columns text readability */
+[data-theme="light"] .site-footer .footer-text,
+[data-theme="light"] .site-footer .footer-contact-row span,
+[data-theme="light"] .site-footer .footer-business-meta span {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+[data-theme="light"] .site-footer .footer-meta-link,
+[data-theme="light"] .site-footer .footer-links a {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+[data-theme="light"] .site-footer .footer-meta-link:hover,
+[data-theme="light"] .site-footer .footer-links a:hover {
+  color: var(--brand-red-bright, #e2413c) !important;
+}
+
+/* ==========================================================================
+   2. ABOUT SECTION & MISSION / VISION CARDS (Screenshot 3 Fix)
+   ========================================================================== */
+
+/* Mission and Vision card base */
+.mission-vision-card {
+  border-radius: 18px !important;
+  padding: 2rem !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease !important;
+}
+
+/* Dark mode Mission & Vision */
+[data-theme="dark"] .mission-vision-card,
+.mission-vision-card {
+  background: #0a1120 !important;
+  border: 1px solid rgba(146, 178, 235, 0.12) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5) !important;
+}
+.mission-card-accent {
+  border-top: 3px solid var(--brand-red, #b01a18) !important;
+}
+.vision-card-accent {
+  border-top: 3px solid var(--brand-blue, #2b6bf3) !important;
+}
+
+/* Light mode Mission & Vision */
+[data-theme="light"] .mission-vision-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.09) !important;
+  box-shadow: 0 4px 20px rgba(12, 27, 58, 0.06) !important;
+}
+[data-theme="light"] .mission-card-accent {
+  border-top: 3px solid #b01a18 !important;
+}
+[data-theme="light"] .vision-card-accent {
+  border-top: 3px solid #2b6bf3 !important;
+}
+
+/* Icon Wraps inside Mission & Vision */
+.mission-icon-wrap,
+.vision-icon-wrap {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 1.25rem !important;
+}
+
+/* Mission: Red bullseye icon */
+.mission-icon-wrap {
+  background: rgba(176, 26, 24, 0.14) !important;
+  border: 1px solid rgba(176, 26, 24, 0.35) !important;
+}
+.mission-icon-wrap i,
+.mission-vision-card .mission-icon-wrap i {
+  font-size: 1.35rem !important;
+  color: #e2413c !important;
+  margin: 0 !important;
+  display: inline-block !important;
+}
+[data-theme="light"] .mission-icon-wrap {
+  background: rgba(176, 26, 24, 0.08) !important;
+  border-color: rgba(176, 26, 24, 0.22) !important;
+}
+[data-theme="light"] .mission-icon-wrap i,
+[data-theme="light"] .mission-vision-card .mission-icon-wrap i {
+  color: #b01a18 !important;
+}
+
+/* Vision: Cyan/Blue eye icon — FIXES RED ICON IN BLUE WRAP */
+.vision-icon-wrap {
+  background: rgba(43, 107, 243, 0.14) !important;
+  border: 1px solid rgba(43, 107, 243, 0.35) !important;
+}
+.vision-icon-wrap i,
+.mission-vision-card .vision-icon-wrap i {
+  font-size: 1.35rem !important;
+  color: #38bdf8 !important; /* Proper Cyan/Blue eye icon */
+  margin: 0 !important;
+  display: inline-block !important;
+}
+[data-theme="light"] .vision-icon-wrap {
+  background: rgba(43, 107, 243, 0.08) !important;
+  border-color: rgba(43, 107, 243, 0.22) !important;
+}
+[data-theme="light"] .vision-icon-wrap i,
+[data-theme="light"] .mission-vision-card .vision-icon-wrap i {
+  color: #2563eb !important;
+}
+
+/* Mission & Vision Titles */
+.mission-title,
+.mission-vision-card .mission-title {
+  font-family: var(--font-heading, 'Outfit', sans-serif) !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 0.75rem !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+[data-theme="light"] .mission-title,
+[data-theme="light"] .mission-vision-card .mission-title {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+
+/* Mission & Vision Descriptions */
+.mission-desc,
+.mission-vision-card .mission-desc {
+  font-size: 0.94rem !important;
+  line-height: 1.65 !important;
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+}
+[data-theme="light"] .mission-desc,
+[data-theme="light"] .mission-vision-card .mission-desc {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+
+/* About Section Text in Light Mode */
+[data-theme="light"] .about,
+[data-theme="light"] .about-section {
+  background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%) !important;
+  border-top: 1px solid rgba(12, 27, 58, 0.06) !important;
+  border-bottom: 1px solid rgba(12, 27, 58, 0.06) !important;
+}
+[data-theme="light"] .about-lead-text {
+  color: #1e293b !important;
+  -webkit-text-fill-color: #1e293b !important;
+}
+[data-theme="light"] .about-body-text {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+[data-theme="light"] .about-editorial-badge {
+  background: #ffffff !important;
+  border-color: rgba(12, 27, 58, 0.12) !important;
+  color: #0c1b3a !important;
+  box-shadow: 0 4px 16px rgba(12, 27, 58, 0.06) !important;
+}
+
+/* ==========================================================================
+   3. GLOBAL CARDS & SURFACES IN LIGHT MODE
+   ========================================================================== */
+
+/* Standardized cards in light mode: pristine white, subtle ink borders, soft shadows */
+[data-theme="light"] .glass-card,
+[data-theme="light"] .course-card,
+[data-theme="light"] .team-card,
+[data-theme="light"] .pricing-card,
+[data-theme="light"] .testimonial-card,
+[data-theme="light"] .social-platform-card,
+[data-theme="light"] .blog-card,
+[data-theme="light"] .cs-card,
+[data-theme="light"] .cs-stat-box,
+[data-theme="light"] .contact-info-card,
+[data-theme="light"] .estimate-card,
+[data-theme="light"] .portal-card,
+[data-theme="light"] .contact-form-wrapper,
+[data-theme="light"] .service-editorial-card,
+[data-theme="light"] article.glass-card {
+  background: #ffffff !important;
+  border-color: rgba(11, 27, 58, 0.09) !important;
+  box-shadow:
+    0 2px 8px -2px rgba(11, 27, 58, 0.06),
+    0 10px 28px -10px rgba(11, 27, 58, 0.09) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Hover elevation */
+[data-theme="light"] .glass-card:hover,
+[data-theme="light"] .course-card:hover,
+[data-theme="light"] .team-card:hover,
+[data-theme="light"] .pricing-card:hover,
+[data-theme="light"] .testimonial-card:hover,
+[data-theme="light"] .social-platform-card:hover,
+[data-theme="light"] .blog-card:hover,
+[data-theme="light"] .cs-card:hover,
+[data-theme="light"] .cs-stat-box:hover,
+[data-theme="light"] .contact-info-card:hover,
+[data-theme="light"] .estimate-card:hover,
+[data-theme="light"] .service-editorial-card:hover,
+[data-theme="light"] .portal-card:hover {
+  background: #ffffff !important;
+  border-color: rgba(176, 26, 24, 0.28) !important;
+  box-shadow:
+    0 16px 40px -12px rgba(11, 27, 58, 0.14),
+    0 0 20px -8px rgba(176, 26, 24, 0.14) !important;
+}
+
+/* Global Headings in light mode */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] h5,
+[data-theme="light"] h6:not(.site-footer *) {
+  color: #0b1020;
+}
+[data-theme="light"] .section-title {
+  color: #0b1020 !important;
+  -webkit-text-fill-color: #0b1020 !important;
+}
+[data-theme="light"] .section-subtitle {
+  color: #5a6885 !important;
+}
+[data-theme="light"] .page-hero__title {
+  color: #0b1020 !important;
+  -webkit-text-fill-color: #0b1020 !important;
+}
+[data-theme="light"] .page-hero__subtitle {
+  color: #5a6885 !important;
+}
+
+/* ==========================================================================
+   4. CASE STUDIES & CASE STUDY DETAIL (Full Theme Coordination)
+   ========================================================================== */
+
+/* Page wrapper light background */
+[data-theme="light"] .cs-page-wrapper {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 40%, #f1f5f9 100%) !important;
+  color: #0b1020 !important;
+}
+
+/* Case study badges & filter tabs in light mode */
+[data-theme="light"] .cs-hero-badge {
+  background: rgba(176, 26, 24, 0.08) !important;
+  border: 1px solid rgba(176, 26, 24, 0.25) !important;
+  color: #b01a18 !important;
+}
+[data-theme="light"] .cs-pill-btn {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.12) !important;
+  color: #475569 !important;
+}
+[data-theme="light"] .cs-pill-btn:hover {
+  color: #0c1b3a !important;
+  border-color: #b01a18 !important;
+}
+[data-theme="light"] .cs-pill-btn.active {
+  background: #b01a18 !important;
+  border-color: #b01a18 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(176, 26, 24, 0.35) !important;
+}
+
+/* Case study cards in light mode */
+[data-theme="light"] .cs-card {
+  background: #ffffff !important;
+  border-color: rgba(12, 27, 58, 0.09) !important;
+  box-shadow: 0 4px 20px rgba(12, 27, 58, 0.06) !important;
+}
+[data-theme="light"] .cs-card-title {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+[data-theme="light"] .cs-card-summary {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+[data-theme="light"] .cs-metrics-pill-row {
+  background: #f8fafc !important;
+  border: 1px solid rgba(12, 27, 58, 0.06) !important;
+}
+[data-theme="light"] .cs-metric-mini-label {
+  color: #64748b !important;
+}
+
+/* Case study detail tables and highlights */
+[data-theme="light"] .cs-metric-table-wrap {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.12) !important;
+  box-shadow: 0 4px 20px rgba(12, 27, 58, 0.05) !important;
+}
+[data-theme="light"] .cs-metric-row-header {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border-bottom: 1px solid rgba(12, 27, 58, 0.1) !important;
+}
+[data-theme="light"] .cs-metric-row {
+  border-bottom: 1px solid rgba(12, 27, 58, 0.08) !important;
+}
+[data-theme="light"] .cs-metric-row:hover {
+  background: #f8fafc !important;
+}
+
+[data-theme="light"] .cs-highlight-item {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.09) !important;
+}
+[data-theme="light"] .cs-highlight-check {
+  background: rgba(16, 185, 129, 0.1) !important;
+  color: #059669 !important;
+}
+
+[data-theme="light"] .cs-testimonial-box {
+  background: #f8fafc !important;
+  border: 1px solid rgba(12, 27, 58, 0.1) !important;
+}
+[data-theme="light"] .cs-quote-text {
+  color: #1e293b !important;
+  -webkit-text-fill-color: #1e293b !important;
+}
+
+[data-theme="light"] .cs-cta-panel {
+  background: linear-gradient(135deg, rgba(176, 26, 24, 0.06) 0%, rgba(43, 107, 243, 0.06) 100%), #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.1) !important;
+  box-shadow: 0 10px 30px rgba(12, 27, 58, 0.06) !important;
+}
+[data-theme="light"] .cs-cta-panel h2 {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+[data-theme="light"] .cs-cta-panel p {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+
+/* ==========================================================================
+   5. BRANDED MERCHANDISE PAGE (Full Light Mode Standardization)
+   ========================================================================== */
+
+[data-theme="light"] .merch-shell {
+  color: #0b1020 !important;
+}
+
+/* Package cards in light mode */
+[data-theme="light"] .merch-pkg-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.1) !important;
+  box-shadow: 0 4px 20px rgba(12, 27, 58, 0.06) !important;
+}
+[data-theme="light"] .merch-pkg-card:hover {
+  border-color: rgba(43, 107, 243, 0.45) !important;
+  box-shadow: 0 16px 36px rgba(12, 27, 58, 0.12) !important;
+}
+[data-theme="light"] .merch-pkg-header {
+  border-bottom-color: rgba(12, 27, 58, 0.08) !important;
+}
+[data-theme="light"] .merch-pkg-tier {
+  color: #0284c7 !important;
+}
+[data-theme="light"] .merch-pkg-title {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+[data-theme="light"] .merch-pkg-amount {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+[data-theme="light"] .merch-pkg-desc {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+[data-theme="light"] .merch-pkg-features li {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+
+/* Product cards in light mode */
+[data-theme="light"] .merch-prod-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.1) !important;
+  box-shadow: 0 4px 16px rgba(12, 27, 58, 0.05) !important;
+}
+[data-theme="light"] .merch-prod-name {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+[data-theme="light"] .merch-prod-desc {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+[data-theme="light"] .merch-prod-cat {
+  color: #0284c7 !important;
+}
+
+/* Builder & Category tabs in light mode */
+[data-theme="light"] .merch-builder-section {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.1) !important;
+  box-shadow: 0 10px 30px rgba(12, 27, 58, 0.06) !important;
+}
+[data-theme="light"] .merch-cat-tab-btn {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.14) !important;
+  color: #475569 !important;
+}
+[data-theme="light"] .merch-cat-tab-btn:hover {
+  color: #0c1b3a !important;
+  border-color: #2b6bf3 !important;
+}
+[data-theme="light"] .merch-cat-tab-btn.is-active {
+  background: #2b6bf3 !important;
+  border-color: #2b6bf3 !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   6. PORTALS (Client & Student) LIGHT & DARK THEMES
+   ========================================================================== */
+
+[data-theme="light"] .portal-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.1) !important;
+  box-shadow: 0 4px 20px rgba(12, 27, 58, 0.06) !important;
+}
+[data-theme="light"] .portal-card h3,
+[data-theme="light"] .portal-card h4,
+[data-theme="light"] .portal-card h5,
+[data-theme="light"] .portal-card h6 {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+
+/* Billing summary inside portals in light mode */
+[data-theme="light"] .billing-summary {
+  background: #f8fafc !important;
+  border: 1px solid rgba(12, 27, 58, 0.1) !important;
+}
+[data-theme="light"] .billing-summary span.fw-bold {
+  color: #0c1b3a !important;
+}
+
+/* ==========================================================================
+   7. ESTIMATE & BOOKING PAGES
+   ========================================================================== */
+
+[data-theme="light"] .estimate-card,
+[data-theme="light"] .booking-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.1) !important;
+}
+
+[data-theme="light"] .estimate-upload-dropzone,
+[data-theme="light"] .estimate-upload-card {
+  background: #f8fafc !important;
+  border-color: rgba(12, 27, 58, 0.16) !important;
+}
+[data-theme="light"] .estimate-upload-dropzone strong,
+[data-theme="light"] .estimate-upload-card strong {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+
+[data-theme="light"] .estimate-success-area h2 {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+
+[data-theme="light"] .booking-service {
+  background: rgba(11, 27, 58, 0.04) !important;
+  border-color: rgba(11, 27, 58, 0.11) !important;
+  color: #2b3752 !important;
+}
+[data-theme="light"] .booking-service:hover {
+  border-color: rgba(11, 27, 58, 0.22) !important;
+  color: #0b1020 !important;
+}
+[data-theme="light"] .booking-service.selected {
+  background: rgba(176, 26, 24, 0.07) !important;
+  border-color: rgba(176, 26, 24, 0.38) !important;
+  color: var(--brand-red) !important;
+}
+
+/* ==========================================================================
+   8. COURSES, TEAM, BLOG & SERVICES PAGES
+   ========================================================================== */
+
+/* Courses */
+[data-theme="light"] .course-card {
+  background: #ffffff !important;
+  border-color: rgba(12, 27, 58, 0.09) !important;
+}
+[data-theme="light"] .course-card h3,
+[data-theme="light"] .course-card h4 {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+[data-theme="light"] .course-card p,
+[data-theme="light"] .course-card li {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+
+/* Team */
+[data-theme="light"] .team-card {
+  background: #ffffff !important;
+  border-color: rgba(12, 27, 58, 0.09) !important;
+}
+[data-theme="light"] .team-card h4,
+[data-theme="light"] .team-card h5 {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+[data-theme="light"] .team-card p {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+
+/* Blog */
+[data-theme="light"] .blog-card {
+  background: #ffffff !important;
+  border-color: rgba(12, 27, 58, 0.09) !important;
+}
+[data-theme="light"] .blog-card h3,
+[data-theme="light"] .blog-card h4 {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+[data-theme="light"] .blog-card p {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+
+/* Services */
+[data-theme="light"] .service-editorial-card {
+  background: #ffffff !important;
+  border-color: rgba(12, 27, 58, 0.09) !important;
+}
+[data-theme="light"] .service-editorial-card h3 {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+[data-theme="light"] .service-editorial-card p {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+
+/* ==========================================================================
+   9. GLOBAL BUTTONS & FORMS IN BOTH MODES
+   ========================================================================== */
+
+/* Primary CTA Button */
+.btn-primary-custom,
+.btn-nav,
+.nvc-nav-cta {
+  background: var(--brand-red, #B01A18) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+.btn-primary-custom:hover,
+.btn-nav:hover,
+.nvc-nav-cta:hover {
+  background: #e2413c !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(226, 65, 60, 0.6) !important;
+}
+
+/* Outline CTA Button */
+[data-theme="light"] .btn-outline-custom {
+  background: transparent !important;
+  border-color: rgba(11, 27, 58, 0.22) !important;
+  color: #0b1020 !important;
+  -webkit-text-fill-color: #0b1020 !important;
+}
+[data-theme="light"] .btn-outline-custom:hover {
+  background: rgba(176, 26, 24, 0.07) !important;
+  border-color: rgba(176, 26, 24, 0.45) !important;
+  color: var(--brand-red) !important;
+  -webkit-text-fill-color: var(--brand-red) !important;
+}
+
+/* Form controls in light mode */
+[data-theme="light"] .form-control,
+[data-theme="light"] .form-select {
+  background-color: #ffffff !important;
+  border-color: rgba(11, 27, 58, 0.14) !important;
+  color: #0b1020 !important;
+}
+[data-theme="light"] .form-control:focus,
+[data-theme="light"] .form-select:focus {
+  background-color: #ffffff !important;
+  border-color: rgba(176, 26, 24, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(176, 26, 24, 0.1) !important;
+}
+[data-theme="light"] .form-control::placeholder { color: #8695b0; }
+
+/* Focus outlines */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand-red-bright, #e2413c) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   COUNTERS & GROWTH METRICS STYLING (Both Light & Dark Modes)
+   ========================================================================== */
+
+/* Dark Mode Counter Cards */
+.counter-box {
+  background: rgba(14, 23, 42, 0.7) !important;
+  border: 1px solid rgba(146, 178, 235, 0.12) !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(12px) !important;
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5) !important;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.counter-box:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(176, 26, 24, 0.45) !important;
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.6), 0 0 24px -6px rgba(176, 26, 24, 0.25) !important;
+}
+
+.counter-box .counter-label {
+  color: var(--text-soft, #c3ccde) !important;
+  -webkit-text-fill-color: var(--text-soft, #c3ccde) !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+}
+
+.counter-box .counter-number {
+  font-weight: 800 !important;
+  font-size: clamp(2.2rem, 3.5vw, 3rem) !important;
+  background: linear-gradient(135deg, #e2413c 0%, #38bdf8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.counter-box .counter-plus {
+  color: #e2413c !important;
+  -webkit-text-fill-color: #e2413c !important;
+  font-size: 1.6rem !important;
+  font-weight: 800 !important;
+}
+
+/* Light Mode Counter Section & Cards */
+[data-theme="light"] .counter-section {
+  background:
+    radial-gradient(ellipse 65% 50% at 85% 20%, rgba(176, 26, 24, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 15% 75%, rgba(43, 107, 243, 0.03) 0%, transparent 60%),
+    linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%) !important;
+  border-top: 1px solid rgba(12, 27, 58, 0.08) !important;
+  border-bottom: 1px solid rgba(12, 27, 58, 0.08) !important;
+  box-shadow: none !important;
+}
+
+[data-theme="light"] .counter-section .section-title {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+
+[data-theme="light"] .counter-section .section-subtitle {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+
+[data-theme="light"] .counter-box {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.1) !important;
+  box-shadow: 0 4px 16px -2px rgba(12, 27, 58, 0.06), 0 12px 28px -6px rgba(12, 27, 58, 0.08) !important;
+  border-radius: 20px !important;
+}
+
+[data-theme="light"] .counter-box:hover {
+  border-color: rgba(176, 26, 24, 0.35) !important;
+  box-shadow: 0 8px 24px -4px rgba(176, 26, 24, 0.15), 0 16px 32px -8px rgba(12, 27, 58, 0.1) !important;
+  transform: translateY(-4px) !important;
+}
+
+[data-theme="light"] .counter-box .counter-label {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+}
+
+[data-theme="light"] .counter-box .counter-number {
+  background: linear-gradient(135deg, #b01a18 0%, #2563eb 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+[data-theme="light"] .counter-ring-bg {
+  stroke: rgba(12, 27, 58, 0.09) !important;
+}
+
+[data-theme="light"] .counter-ring-progress {
+  stroke: #b01a18 !important;
+  filter: drop-shadow(0 0 4px rgba(176, 26, 24, 0.3)) !important;
+}
+
+[data-theme="light"] .counter-icon-center i {
+  color: #b01a18 !important;
+  -webkit-text-fill-color: #b01a18 !important;
+}
+
+/* Growth Chart Card in Dark Mode */
+.growth-chart-card {
+  background: rgba(14, 23, 42, 0.75) !important;
+  border: 1px solid rgba(146, 178, 235, 0.14) !important;
+  border-radius: 24px !important;
+  backdrop-filter: blur(14px) !important;
+  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.55) !important;
+}
+
+.growth-chart-card .svg-chart-container {
+  background: rgba(8, 14, 28, 0.65) !important;
+  border: 1px solid rgba(146, 178, 235, 0.12) !important;
+  border-radius: 16px !important;
+}
+
+/* Growth Chart Card in Light Mode */
+[data-theme="light"] .growth-chart-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 27, 58, 0.1) !important;
+  box-shadow: 0 10px 36px -6px rgba(12, 27, 58, 0.08) !important;
+  border-radius: 24px !important;
+}
+
+[data-theme="light"] .growth-chart-title {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+
+[data-theme="light"] .growth-chart-desc {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+
+[data-theme="light"] .growth-kpi-title {
+  color: #0c1b3a !important;
+  -webkit-text-fill-color: #0c1b3a !important;
+}
+
+[data-theme="light"] .growth-highlight-row p {
+  color: #64748b !important;
+  -webkit-text-fill-color: #64748b !important;
+}
+
+[data-theme="light"] .growth-chart-card .svg-chart-container {
+  background: #f8fafc !important;
+  border: 1px solid rgba(12, 27, 58, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 8px rgba(12, 27, 58, 0.04) !important;
+}
+
+[data-theme="light"] .growth-chart-card .svg-chart-container span.text-muted {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+
+[data-theme="light"] .chart-milestones-row {
+  border-color: rgba(12, 27, 58, 0.1) !important;
+}
+
+[data-theme="light"] .chart-milestone-pill {
+  border-radius: 10px !important;
+}
+
+[data-theme="light"] .chart-milestone-pill .milestone-period {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .chart-milestone-pill .milestone-reach {
+  color: #0c1b3a !important;
+}
+
+[data-theme="light"] .chart-milestone-pill .milestone-growth {
+  color: #059669 !important;
+}
+
+[data-theme="light"] .chart-milestone-pill:hover,
+[data-theme="light"] .chart-milestone-pill.active {
+  background: rgba(176, 26, 24, 0.08) !important;
+}
+
+.chart-grid-line {
+  stroke: rgba(255, 255, 255, 0.07);
+}
+.chart-grid-axis {
+  stroke: rgba(255, 255, 255, 0.14);
+}
+[data-theme="light"] .chart-grid-line {
+  stroke: rgba(12, 27, 58, 0.09) !important;
+}
+[data-theme="light"] .chart-grid-axis {
+  stroke: rgba(12, 27, 58, 0.18) !important;
+}
+
+/* ==========================================================================
+   HOMEPAGE PORTFOLIO — BMS SOFTWARE CARDS (Both Light & Dark Modes)
+   ========================================================================== */
+
+.portfolio-bms-intro {
+  background: rgba(14, 23, 42, 0.65);
+  border: 1px solid rgba(146, 178, 235, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+[data-theme="light"] .portfolio-bms-intro {
+  background: #ffffff;
+  border: 1px solid rgba(12, 27, 58, 0.1);
+  box-shadow: 0 4px 18px rgba(12, 27, 58, 0.05);
+}
+
+[data-theme="light"] .portfolio-bms-intro h3 {
+  color: #0c1b3a !important;
+}
+
+.portfolio-software-card {
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(14, 23, 42, 0.7) !important;
+  border: 1px solid rgba(146, 178, 235, 0.14) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.5) !important;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-software-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(176, 26, 24, 0.45) !important;
+  box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.6), 0 0 24px -6px rgba(176, 26, 24, 0.25) !important;
+}
+
+[data-theme="light"] .portfolio-software-card {
+  background: #ffffff !important;
+  border-color: rgba(12, 27, 58, 0.1) !important;
+  box-shadow: 0 6px 20px -4px rgba(12, 27, 58, 0.08) !important;
+}
+
+[data-theme="light"] .portfolio-software-card:hover {
+  border-color: rgba(176, 26, 24, 0.35) !important;
+  box-shadow: 0 12px 32px -6px rgba(12, 27, 58, 0.12) !important;
+}
+
+.portfolio-software-preview {
+  background: #080e1c;
+  border-bottom: 1px solid rgba(146, 178, 235, 0.12);
+  position: relative;
+}
+
+.portfolio-preview-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 1rem;
+  background: rgba(12, 27, 58, 0.85);
+  border-bottom: 1px solid rgba(146, 178, 235, 0.1);
+  font-size: 0.75rem;
+}
+
+.portfolio-preview-url {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  color: #94a3b8;
+  font-family: monospace;
+  font-size: 0.72rem;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portfolio-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.portfolio-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  display: inline-block;
+  animation: bmsPulse 2s infinite ease-in-out;
+}
+
+.portfolio-preview-media {
+  position: relative;
+  overflow: hidden;
+  height: 240px;
+}
+
+.portfolio-software-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.portfolio-software-card:hover .portfolio-software-img {
+  transform: scale(1.03);
+}
+
+.portfolio-software-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 27, 58, 0.65);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.portfolio-preview-media:hover .portfolio-software-overlay {
+  opacity: 1;
+}
+
+.portfolio-software-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(146, 178, 235, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .portfolio-software-logo {
+  background: #f1f5f9;
+  border-color: rgba(12, 27, 58, 0.12);
+}
+
+.portfolio-software-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.portfolio-industry-pill {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(43, 107, 243, 0.15);
+  border: 1px solid rgba(43, 107, 243, 0.35);
+  color: #38bdf8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+[data-theme="light"] .portfolio-industry-pill {
+  background: rgba(43, 107, 243, 0.08);
+  color: #1d4ed8;
+  border-color: rgba(43, 107, 243, 0.2);
+}
+
+.portfolio-software-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text, #f2f5fb);
+  line-height: 1.35;
+}
+
+[data-theme="light"] .portfolio-software-title {
+  color: #0c1b3a;
+}
+
+.portfolio-software-desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+[data-theme="light"] .portfolio-software-desc {
+  color: #475569 !important;
+}
+
+.portfolio-features-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.portfolio-feature-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(146, 178, 235, 0.1);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-soft, #c3ccde);
+}
+
+[data-theme="light"] .portfolio-feature-chip {
+  background: #f8fafc;
+  border-color: rgba(12, 27, 58, 0.08);
+  color: #334155;
+}
+
+/* Public hero and high-opacity form surfaces */
+[data-theme] .hero,
+.hero {
+  --text: #f1f5ff;
+  --glass-border: #344764;
+  isolation: isolate;
+  color: var(--text);
+  background: radial-gradient(ellipse at 68% 32%, #152f59 0%, transparent 62%), #09162d !important;
+}
+
+.hero h1,
+.hero .lead {
+  color: #f1f5ff !important;
+  -webkit-text-fill-color: #f1f5ff !important;
+}
+
+.hero .hero-description,
+.hero .stat-item p {
+  color: #c3cfe4 !important;
+  -webkit-text-fill-color: #c3cfe4 !important;
+}
+
+.hero .stat-item h3 {
+  color: #a9c7ff;
+  -webkit-text-fill-color: #a9c7ff;
+}
+
+[data-theme] .hero .btn-outline-custom,
+.hero .btn-outline-custom {
+  background: #172947 !important;
+  border-color: #7290bc !important;
+  color: #f1f5ff !important;
+  -webkit-text-fill-color: #f1f5ff !important;
+}
+
+[data-theme] .hero a:focus-visible,
+.hero a:focus-visible {
+  outline: 2px solid #a9c7ff !important;
+  outline-offset: 4px !important;
+}
+
+/* One moving gradient behind the content keeps the glow inexpensive to animate. */
+.hero::before {
+  display: block;
+  content: '';
+  position: absolute;
+  inset: -22% -14%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+  background:
+    radial-gradient(ellipse at 25% 75%, rgba(54, 113, 213, 0.38), transparent 49%),
+    radial-gradient(ellipse at 76% 24%, rgba(93, 108, 207, 0.27), transparent 43%);
+  animation: nvcHeroGlow 12s ease-in-out infinite alternate;
+}
+
+@keyframes nvcHeroGlow {
+  from { transform: translate3d(-9%, 4%, 0); }
+  to { transform: translate3d(10%, -7%, 0); }
+}
+
+@media (max-width: 767px) {
+  .hero::before {
+    inset: -12%;
+    animation-duration: 16s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none; }
+}
+
+[data-theme="dark"] .contact-form-wrapper,
+[data-theme="dark"] .booking-card {
+  background: #111d30 !important;
+}
+
+[data-theme="dark"] :is(.contact-form-wrapper, .booking-card) :is(.form-control, .form-select) {
+  background: #0b1526 !important;
+}
+
+[data-theme="light"] :is(.contact-form-wrapper, .booking-card) :is(.form-control, .form-select) {
+  background: #fff !important;
+  border-color: #96a3b8 !important;
+}
+
+/* Keep estimate fields distinguishable from the form panel in either theme. */
+[data-theme] .estimate-card :is(.form-control, .form-select) {
+  background-color: var(--surface) !important;
+  border-color: var(--control-border) !important;
+}
+
+[data-theme] .estimate-card :is(.form-control, .form-select):focus {
+  border-color: var(--blue-ink) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-ink) 23%, transparent) !important;
+}
+
+/* A navy wash gives dark pages depth without changing their card surfaces. */
+[data-theme="dark"] :is(.page-shell, .bms-page, .merch-shell, .cs-page-wrapper, .estimate-page-section),
+[data-theme="dark"] #root:has(.nvc-nav) .nvc-auth-section {
+  background:
+    radial-gradient(ellipse 65% 620px at 82% 130px, rgba(43, 107, 243, 0.15), transparent 78%),
+    radial-gradient(ellipse 54% 620px at 8% 490px, rgba(41, 79, 146, 0.18), transparent 76%),
+    linear-gradient(180deg, var(--ground) 0, var(--surface) min(1250px, 70%), var(--ground) 100%);
+}

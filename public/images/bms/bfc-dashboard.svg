@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1020"/>
+      <stop offset="50%" stop-color="#0d172e"/>
+      <stop offset="100%" stop-color="#070c18"/>
+    </linearGradient>
+    <linearGradient id="sidebarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#080e1c"/>
+      <stop offset="100%" stop-color="#050912"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14203d"/>
+      <stop offset="100%" stop-color="#0e1830"/>
+    </linearGradient>
+    <linearGradient id="primaryRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B01A18"/>
+      <stop offset="100%" stop-color="#E2413C"/>
+    </linearGradient>
+    <linearGradient id="primaryBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2B6BF3"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="750" fill="url(#bgGrad)"/>
+
+  <!-- Left Sidebar -->
+  <rect width="240" height="750" fill="url(#sidebarGrad)"/>
+  <line x1="240" y1="0" x2="240" y2="750" stroke="rgba(146, 178, 235, 0.1)" stroke-width="1"/>
+
+  <!-- Sidebar Brand -->
+  <circle cx="50" cy="45" r="18" fill="url(#primaryRed)"/>
+  <text x="50" y="51" fill="#fff" font-family="'Outfit', sans-serif" font-weight="bold" font-size="16" text-anchor="middle">BFC</text>
+  <text x="80" y="44" fill="#fff" font-family="'Outfit', sans-serif" font-weight="800" font-size="15">Bright Future</text>
+  <text x="80" y="58" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="1">BMS ENTERPRISE</text>
+
+  <!-- Sidebar Nav Items -->
+  <!-- Active Item: Dashboard -->
+  <rect x="16" y="95" width="208" height="40" rx="8" fill="rgba(176, 26, 24, 0.16)"/>
+  <rect x="16" y="95" width="4" height="40" rx="2" fill="#E2413C"/>
+  <text x="50" y="120" fill="#fff" font-family="'Inter', sans-serif" font-size="13" font-weight="700">📊 Dashboard</text>
+
+  <text x="50" y="165" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="13" font-weight="500">🎓 Student Leads</text>
+  <text x="50" y="205" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="13" font-weight="500">🏛️ Universities</text>
+  <text x="50" y="245" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="13" font-weight="500">✈️ Visa Cases</text>
+  <text x="50" y="285" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="13" font-weight="500">📁 Documents Vault</text>
+  <text x="50" y="325" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="13" font-weight="500">💳 Invoices &amp; Fees</text>
+  <text x="50" y="365" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="13" font-weight="500">📈 Reports &amp; Audit</text>
+
+  <!-- User Profile in Sidebar Bottom -->
+  <rect x="16" y="680" width="208" height="50" rx="10" fill="rgba(146, 178, 235, 0.05)"/>
+  <circle cx="42" cy="705" r="15" fill="#1e293b"/>
+  <text x="42" y="710" fill="#38bdf8" font-family="'Inter', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">MD</text>
+  <text x="68" y="700" fill="#fff" font-family="'Inter', sans-serif" font-size="12" font-weight="600">Director Office</text>
+  <text x="68" y="716" fill="#10B981" font-family="'Inter', sans-serif" font-size="10">● Enterprise Admin</text>
+
+  <!-- Top Navigation Bar -->
+  <rect x="240" y="0" width="960" height="70" fill="rgba(8, 14, 28, 0.7)"/>
+  <line x1="240" y1="70" x2="1200" y2="70" stroke="rgba(146, 178, 235, 0.1)" stroke-width="1"/>
+
+  <text x="270" y="42" fill="#fff" font-family="'Outfit', sans-serif" font-size="19" font-weight="800">Education &amp; Visa Operations Workspace</text>
+  <rect x="730" y="18" width="230" height="34" rx="17" fill="rgba(146, 178, 235, 0.06)" stroke="rgba(146, 178, 235, 0.15)"/>
+  <text x="750" y="40" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="12">🔍 Search student or case...</text>
+
+  <rect x="980" y="18" width="190" height="34" rx="17" fill="url(#primaryRed)"/>
+  <text x="1075" y="40" fill="#fff" font-family="'Inter', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">+ New Visa Case</text>
+
+  <!-- 4 KPI Cards -->
+  <!-- Card 1 -->
+  <g filter="url(#cardShadow)">
+    <rect x="270" y="95" width="210" height="105" rx="14" fill="url(#cardGrad)" stroke="rgba(146, 178, 235, 0.12)"/>
+    <text x="290" y="125" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="11" font-weight="600" text-transform="uppercase">Total Active Students</text>
+    <text x="290" y="162" fill="#fff" font-family="'Outfit', sans-serif" font-size="28" font-weight="800">1,248</text>
+    <text x="290" y="185" fill="#10B981" font-family="'Inter', sans-serif" font-size="11" font-weight="600">↑ +18% this month</text>
+  </g>
+
+  <!-- Card 2 -->
+  <g filter="url(#cardShadow)">
+    <rect x="500" y="95" width="210" height="105" rx="14" fill="url(#cardGrad)" stroke="rgba(146, 178, 235, 0.12)"/>
+    <text x="520" y="125" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="11" font-weight="600" text-transform="uppercase">Visa Cases In Process</text>
+    <text x="520" y="162" fill="#38BDF8" font-family="'Outfit', sans-serif" font-size="28" font-weight="800">342</text>
+    <text x="520" y="185" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="11">UK, Canada, Europe, Aus</text>
+  </g>
+
+  <!-- Card 3 -->
+  <g filter="url(#cardShadow)">
+    <rect x="730" y="95" width="210" height="105" rx="14" fill="url(#cardGrad)" stroke="rgba(146, 178, 235, 0.12)"/>
+    <text x="750" y="125" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="11" font-weight="600" text-transform="uppercase">University Offers</text>
+    <text x="750" y="162" fill="#A855F7" font-family="'Outfit', sans-serif" font-size="28" font-weight="800">189</text>
+    <text x="750" y="185" fill="#10B981" font-family="'Inter', sans-serif" font-size="11" font-weight="600">89% Offer Acceptance</text>
+  </g>
+
+  <!-- Card 4 -->
+  <g filter="url(#cardShadow)">
+    <rect x="960" y="95" width="210" height="105" rx="14" fill="url(#cardGrad)" stroke="rgba(146, 178, 235, 0.12)"/>
+    <text x="980" y="125" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="11" font-weight="600" text-transform="uppercase">Fee Revenue (YTD)</text>
+    <text x="980" y="162" fill="#E2413C" font-family="'Outfit', sans-serif" font-size="28" font-weight="800">$184.5K</text>
+    <text x="980" y="185" fill="#10B981" font-family="'Inter', sans-serif" font-size="11" font-weight="600">0 Overdue Invoices</text>
+  </g>
+
+  <!-- Main Pipeline Panel -->
+  <g filter="url(#cardShadow)">
+    <rect x="270" y="225" width="900" height="280" rx="16" fill="url(#cardGrad)" stroke="rgba(146, 178, 235, 0.12)"/>
+    
+    <text x="295" y="260" fill="#fff" font-family="'Outfit', sans-serif" font-size="16" font-weight="700">Live Admission &amp; Visa Pipeline Tracker</text>
+    <text x="1080" y="260" fill="#38BDF8" font-family="'Inter', sans-serif" font-size="12" font-weight="600">View All →</text>
+    <line x1="270" y1="280" x2="1170" y2="280" stroke="rgba(146, 178, 235, 0.08)" stroke-width="1"/>
+
+    <!-- Column 1: Document Review -->
+    <rect x="290" y="300" width="200" height="185" rx="10" fill="rgba(8, 14, 28, 0.6)"/>
+    <text x="305" y="322" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="11" font-weight="700">DOCUMENT REVIEW (48)</text>
+    <rect x="300" y="335" width="180" height="60" rx="8" fill="#162340"/>
+    <text x="312" y="355" fill="#fff" font-family="'Inter', sans-serif" font-size="11" font-weight="600">Ali Hassan • MSc CS</text>
+    <text x="312" y="372" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="10">Univ. of Hertfordshire (UK)</text>
+    <rect x="300" y="405" width="180" height="60" rx="8" fill="#162340"/>
+    <text x="312" y="425" fill="#fff" font-family="'Inter', sans-serif" font-size="11" font-weight="600">Fatima Noor • BBA</text>
+    <text x="312" y="442" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="10">Deakin University (Australia)</text>
+
+    <!-- Column 2: University Offer Issued -->
+    <rect x="510" y="300" width="200" height="185" rx="10" fill="rgba(8, 14, 28, 0.6)"/>
+    <text x="525" y="322" fill="#38BDF8" font-family="'Inter', sans-serif" font-size="11" font-weight="700">OFFER RECEIVED (34)</text>
+    <rect x="520" y="335" width="180" height="60" rx="8" fill="#162340"/>
+    <text x="532" y="355" fill="#fff" font-family="'Inter', sans-serif" font-size="11" font-weight="600">Zainab Tariq • LLM</text>
+    <text x="532" y="372" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="10">Queen Mary University</text>
+    <rect x="520" y="405" width="180" height="60" rx="8" fill="#162340"/>
+    <text x="532" y="425" fill="#fff" font-family="'Inter', sans-serif" font-size="11" font-weight="600">Usman Ghani • Data Sci</text>
+    <text x="532" y="442" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="10">University of Galway</text>
+
+    <!-- Column 3: Embassy Visa Lodged -->
+    <rect x="730" y="300" width="200" height="185" rx="10" fill="rgba(8, 14, 28, 0.6)"/>
+    <text x="745" y="322" fill="#F59E0B" font-family="'Inter', sans-serif" font-size="11" font-weight="700">VISA LODGED (29)</text>
+    <rect x="740" y="335" width="180" height="60" rx="8" fill="#162340"/>
+    <text x="752" y="355" fill="#fff" font-family="'Inter', sans-serif" font-size="11" font-weight="600">Hamza Bilal • Work Permit</text>
+    <text x="752" y="372" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="10">Germany Opportunity Card</text>
+    <rect x="740" y="405" width="180" height="60" rx="8" fill="#162340"/>
+    <text x="752" y="425" fill="#fff" font-family="'Inter', sans-serif" font-size="11" font-weight="600">Mariam Shah • Student Visa</text>
+    <text x="752" y="442" fill="#8d9bb5" font-family="'Inter', sans-serif" font-size="10">Canada Study Permit</text>
+
+    <!-- Column 4: Approved & Enrolled -->
+    <rect x="950" y="300" width="200" height="185" rx="10" fill="rgba(8, 14, 28, 0.6)"/>
+    <text x="965" y="322" fill="#10B981" font-family="'Inter', sans-serif" font-size="11" font-weight="700">VISA APPROVED (118)</text>
+    <rect x="960" y="335" width="180" height="60" rx="8" fill="#123826" stroke="#10B981" stroke-width="1"/>
+    <text x="972" y="355" fill="#fff" font-family="'Inter', sans-serif" font-size="11" font-weight="600">Ahmed Raza • UK Tier 4</text>
+    <text x="972" y="372" fill="#A7F3D0" font-family="'Inter', sans-serif" font-size="10">✅ Visa Granted (Sept Intake)</text>
+    <rect x="960" y="405" width="180" height="60" rx="8" fill="#123826" stroke="#10B981" stroke-width="1"/>
+    <text x="972" y="425" fill="#fff" font-family="'Inter', sans-serif" font-size="11" font-weight="600">Areeba Khan • Aus 500</text>
+    <text x="972" y="442" fill="#A7F3D0" font-family="'Inter', sans-serif" font-size="10">✅ Visa Granted (Monash)</text>
+  </g>
+
+  <!-- Bottom Two Split Panels -->
+  <!-- Document & Tasks Panel -->
+  <g filter="url(#cardShadow)">
+    <rect x="270" y="525" width="440" height="195" rx="14" fill="url(#cardGrad)" stroke="rgba(146, 178, 235, 0.12)"/>
+    <text x="295" y="555" fill="#fff" font-family="'Outfit', sans-serif" font-size="15" font-weight="700">Document Management &amp; Expiry Alerts</text>
+    <line x1="270" y1="570" x2="710" y2="570" stroke="rgba(146, 178, 235, 0.08)"/>
+
+    <text x="295" y="600" fill="#fff" font-family="'Inter', sans-serif" font-size="12">📄 IELTS Academic Score Card (Valid)</text>
+    <text x="650" y="600" fill="#10B981" font-family="'Inter', sans-serif" font-size="11" text-anchor="end">7.5 Bands</text>
+
+    <text x="295" y="635" fill="#fff" font-family="'Inter', sans-serif" font-size="12">📑 Bank Statement &amp; Affidavit Attestation</text>
+    <text x="650" y="635" fill="#38BDF8" font-family="'Inter', sans-serif" font-size="11" text-anchor="end">Verified</text>
+
+    <text x="295" y="670" fill="#fff" font-family="'Inter', sans-serif" font-size="12">🛂 Passport Expiry Alert (6 months left)</text>
+    <text x="650" y="670" fill="#F59E0B" font-family="'Inter', sans-serif" font-size="11" text-anchor="end">Renewal Alert</text>
+  </g>
+
+  <!-- Financial Invoicing Panel -->
+  <g filter="url(#cardShadow)">
+    <rect x="730" y="525" width="440" height="195" rx="14" fill="url(#cardGrad)" stroke="rgba(146, 178, 235, 0.12)"/>
+    <text x="755" y="555" fill="#fff" font-family="'Outfit', sans-serif" font-size="15" font-weight="700">Recent Consultant Fee Invoices</text>
+    <line x1="730" y1="570" x2="1170" y2="570" stroke="rgba(146, 178, 235, 0.08)"/>
+
+    <text x="755" y="600" fill="#fff" font-family="'Inter', sans-serif" font-size="12">INV-2026-089 • University Filing Fee</text>
+    <text x="1110" y="600" fill="#10B981" font-family="'Inter', sans-serif" font-size="12" font-weight="bold" text-anchor="end">$450.00 (Paid)</text>
+
+    <text x="755" y="635" fill="#fff" font-family="'Inter', sans-serif" font-size="12">INV-2026-090 • Visa Legal Retainer</text>
+    <text x="1110" y="635" fill="#10B981" font-family="'Inter', sans-serif" font-size="12" font-weight="bold" text-anchor="end">$800.00 (Paid)</text>
+
+    <text x="755" y="670" fill="#fff" font-family="'Inter', sans-serif" font-size="12">INV-2026-091 • Translation &amp; Apostille</text>
+    <text x="1110" y="670" fill="#F59E0B" font-family="'Inter', sans-serif" font-size="12" font-weight="bold" text-anchor="end">$120.00 (Pending)</text>
+  </g>
+</svg>
+

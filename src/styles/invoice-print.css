@@ -1,0 +1,374 @@
+/* ==========================================================================
+   INVOICE DOCUMENT
+   One stylesheet for the invoice, used by the admin preview and the print
+   page. The document is a light business record on white — deliberately not
+   themed with the dark dashboard, because it ends up on paper or in a PDF.
+   ========================================================================== */
+
+:root {
+  --inv-ink:        #16181d;
+  --inv-muted:      #5b6270;
+  --inv-faint:      #8b93a3;
+  --inv-line:       #dfe3ea;
+  --inv-line-soft:  #eef1f5;
+  --inv-brand:      #b01a18;
+  --inv-navy:       #1b2a4a;
+  --inv-tint:       #f7f8fa;
+  --inv-page:       210mm;
+  --inv-pad:        15mm;
+}
+
+/* ------------------------------------------------------------- shell --- */
+
+.print-shell {
+  min-height: 100vh;
+  background: #4a4f58;
+  padding: 24px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.print-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.print-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--inv-ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.print-toolbar button:first-child { background: var(--inv-brand); color: #fff; }
+.print-toolbar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.print-toolbar__hint { color: rgba(255, 255, 255, 0.75); font-size: 0.82rem; }
+
+.print-message {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: var(--inv-ink);
+  max-width: 460px;
+}
+.print-message h1 { font-size: 1.3rem; margin: 0 0 8px; }
+.print-message p { margin: 0; color: var(--inv-muted); }
+
+/** A real A4 sheet on screen, so the preview matches the paper. */
+.print-sheet {
+  width: var(--inv-page);
+  min-height: 297mm;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  padding: var(--inv-pad);
+  box-sizing: border-box;
+}
+
+/* Small screens cannot show 210mm; scale the whole sheet rather than
+   reflowing it, so what is on screen is still the printed layout. */
+@media (max-width: 900px) {
+  .print-sheet {
+    transform: scale(0.62);
+    transform-origin: top center;
+    margin-bottom: -110mm;
+  }
+}
+@media (max-width: 560px) {
+  .print-sheet {
+    transform: scale(0.42);
+    margin-bottom: -170mm;
+  }
+}
+
+/* ---------------------------------------------------------- document --- */
+
+.inv {
+  color: var(--inv-ink);
+  font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.inv * { box-sizing: border-box; }
+.inv__muted { color: var(--inv-faint); }
+
+/* Header ------------------------------------------------------------- */
+
+.inv__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--inv-navy);
+}
+
+.inv__company { display: flex; gap: 14px; align-items: flex-start; max-width: 62%; }
+
+/* The logo always sits on plain white, never on a tinted or dark plate. */
+.inv__logo {
+  flex: none;
+  width: 62px;
+  height: 62px;
+  background: #fff;
+  border: 1px solid var(--inv-line);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+.inv__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+.inv__company-name {
+  margin: 0;
+  font-size: 16pt;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--inv-navy);
+  line-height: 1.15;
+}
+.inv__company-tagline {
+  margin: 2px 0 8px;
+  font-size: 8.5pt;
+  color: var(--inv-brand);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.inv__company-contact {
+  margin: 0;
+  font-style: normal;
+  font-size: 8.5pt;
+  color: var(--inv-muted);
+  line-height: 1.65;
+}
+
+.inv__meta { text-align: right; flex: none; }
+.inv__word {
+  margin: 0;
+  font-size: 26pt;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--inv-navy);
+}
+.inv__number {
+  margin: 4px 0 10px;
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--inv-brand);
+  font-variant-numeric: tabular-nums;
+}
+.inv__meta-list { margin: 0 0 10px; font-size: 8.5pt; }
+.inv__meta-list > div { display: flex; gap: 10px; justify-content: flex-end; }
+.inv__meta-list dt { color: var(--inv-muted); }
+.inv__meta-list dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Status pill --------------------------------------------------------- */
+
+.inv-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 8pt;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  border: 1.5px solid currentColor;
+  white-space: nowrap;
+}
+.inv-status--lg { font-size: 9.5pt; padding: 6px 16px; }
+.inv-status--paid      { color: #157347; background: #e8f6ee; }
+.inv-status--partial   { color: #a35a00; background: #fff3e2; }
+.inv-status--unpaid    { color: var(--inv-brand); background: #fdeceb; }
+.inv-status--cancelled { color: #5b6270; background: #eef0f3; }
+
+/* Parties ------------------------------------------------------------- */
+
+.inv__parties {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+  margin: 18px 0;
+}
+.inv__party {
+  background: var(--inv-tint);
+  border-radius: 8px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--inv-navy);
+}
+.inv__party:last-child { border-left-color: var(--inv-brand); }
+.inv__party h2 {
+  margin: 0 0 8px;
+  font-size: 8pt;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--inv-muted);
+}
+.inv__party p { margin: 0 0 2px; font-size: 9.5pt; }
+.inv__party-name { font-weight: 700; font-size: 11pt !important; margin-bottom: 4px !important; }
+
+.inv__kv { margin: 0; font-size: 9.5pt; }
+.inv__kv > div { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.inv__kv dt { color: var(--inv-muted); }
+.inv__kv dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.inv__kv .is-due dd { color: var(--inv-brand); font-weight: 800; }
+
+/* Items --------------------------------------------------------------- */
+
+.inv__items { margin-bottom: 18px; }
+.inv__items table { width: 100%; border-collapse: collapse; }
+
+.inv__items thead th {
+  background: var(--inv-navy);
+  color: #fff;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 9px 10px;
+  text-align: left;
+}
+.inv__items thead th.inv__col-num,
+.inv__items thead th.inv__col-qty { text-align: right; }
+
+.inv__items tbody td {
+  padding: 10px;
+  border-bottom: 1px solid var(--inv-line-soft);
+  font-size: 9.5pt;
+  vertical-align: top;
+}
+.inv__items tbody tr:nth-child(even) td { background: #fbfcfd; }
+
+.inv__col-desc { width: 42%; word-break: break-word; }
+.inv__col-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.inv__col-qty { text-align: right; white-space: nowrap; width: 62px; font-variant-numeric: tabular-nums; }
+.inv__col-amount { font-weight: 700; }
+
+.inv__item-name { display: block; font-weight: 600; }
+.inv__item-kind {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 7.5pt;
+  color: var(--inv-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Totals -------------------------------------------------------------- */
+
+.inv__totals-row {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+.inv__totals-row:only-child,
+.inv__totals-row > .inv__totals:only-child { margin-left: auto; }
+
+.inv__notes h2 {
+  margin: 0 0 6px;
+  font-size: 8pt;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--inv-muted);
+}
+.inv__notes p {
+  margin: 0;
+  font-size: 9pt;
+  color: var(--inv-muted);
+  line-height: 1.6;
+  background: var(--inv-tint);
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+
+.inv__totals { margin-left: auto; width: 100%; }
+.inv__total-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 12px;
+  font-size: 9.5pt;
+  font-variant-numeric: tabular-nums;
+}
+.inv__total-line span:last-child { font-weight: 600; }
+.inv__total-line--grand {
+  border-top: 1.5px solid var(--inv-line);
+  margin-top: 4px;
+  padding-top: 9px;
+  font-size: 11pt;
+  font-weight: 800;
+}
+.inv__total-line--grand span:last-child { font-weight: 800; }
+.inv__total-line--balance {
+  margin-top: 6px;
+  padding: 11px 12px;
+  background: var(--inv-brand);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 12pt;
+  font-weight: 800;
+}
+.inv__total-line--balance span:last-child { font-weight: 800; }
+
+/* Footer -------------------------------------------------------------- */
+
+.inv__foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--inv-line);
+  text-align: center;
+}
+.inv__thanks { margin: 0 0 3px; font-weight: 700; font-size: 9.5pt; color: var(--inv-navy); }
+.inv__terms { margin: 0; font-size: 8pt; color: var(--inv-faint); }
+
+/* ------------------------------------------------------------- print --- */
+
+@page {
+  size: A4 portrait;
+  margin: 15mm;
+}
+
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .no-print, .print-toolbar { display: none !important; }
+
+  .print-shell {
+    display: block;
+    min-height: 0;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  .print-sheet {
+    width: auto;
+    min-height: 0;
+    padding: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+
+  .inv { font-size: 10pt; }
+  .inv__items thead { display: table-header-group; }   /* repeat on page 2 */
+  .inv__items tbody tr { page-break-inside: avoid; }
+  .inv__totals-row, .inv__foot, .inv__parties { page-break-inside: avoid; }
+
+  /* Keep the fills the design depends on. */
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}

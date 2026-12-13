@@ -1,0 +1,29 @@
+# Next Vision Creators — Search, AEO & GEO Robot Directives
+User-agent: *
+Disallow: /admin
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /invoice/
+Disallow: /api/
+Allow: /
+
+# Answer Engine Optimization (AEO) & Generative Engine Optimization (GEO) Bots
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: Google-Extended
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: cohere-ai
+User-agent: Bytespider
+User-agent: CCBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /invoice/
+Disallow: /api/
+
+Sitemap: https://nextvisioncreators.com/sitemap.xml
+# Authoritative AI Knowledge Graph Specification
+# See: https://nextvisioncreators.com/llms.txt

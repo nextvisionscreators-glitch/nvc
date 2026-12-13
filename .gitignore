@@ -1,0 +1,45 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment secrets - NEVER commit
+.env
+.env.local
+.env.*.local
+
+# Server runtime data and uploads
+server/data.json
+server/uploads/*
+!server/uploads/.gitkeep
+server/nvc.db
+server/nvc.db-journal
+server/backups/
+
+# Local npm cache
+.npm-cache/
+.claude/
+.trash-phase35/
+server/nvc.db-wal
+server/nvc.db-shm
+.smoke-profile-*

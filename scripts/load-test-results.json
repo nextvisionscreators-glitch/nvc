@@ -1,0 +1,58 @@
+[
+  {
+    "concurrency": 100,
+    "durationSec": "6.29",
+    "totalRequests": 4542,
+    "rps": "722.6",
+    "p50": "4.95",
+    "p95": "453.95",
+    "p99": "495.11",
+    "max": "540.52",
+    "status2xx": 4542,
+    "status4xx": 0,
+    "status5xx": 0,
+    "networkErrors": 0
+  },
+  {
+    "concurrency": 250,
+    "durationSec": "6.67",
+    "totalRequests": 5229,
+    "rps": "783.7",
+    "p50": "6.64",
+    "p95": "1032.28",
+    "p99": "1099.78",
+    "max": "1257.54",
+    "status2xx": 5229,
+    "status4xx": 0,
+    "status5xx": 0,
+    "networkErrors": 0
+  },
+  {
+    "concurrency": 500,
+    "durationSec": "9.03",
+    "totalRequests": 6180,
+    "rps": "684.2",
+    "p50": "115.50",
+    "p95": "2978.07",
+    "p99": "3296.33",
+    "max": "3385.76",
+    "status2xx": 6180,
+    "status4xx": 0,
+    "status5xx": 0,
+    "networkErrors": 0
+  },
+  {
+    "concurrency": 1000,
+    "durationSec": "6.46",
+    "totalRequests": 3170,
+    "rps": "490.9",
+    "p50": "1610.99",
+    "p95": "3723.19",
+    "p99": "3958.70",
+    "max": "4017.81",
+    "status2xx": 2593,
+    "status4xx": 0,
+    "status5xx": 0,
+    "networkErrors": 577
+  }
+]
