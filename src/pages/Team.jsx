@@ -4,6 +4,7 @@ import { useCms } from '../data/CmsContext';
 import TeamCard from '../components/TeamCard';
 import Footer from '../components/Footer';
 import { useSeo } from '../lib/useSeo';
+import '../styles/team.css';
 
 const DEPARTMENTS = [
   'All Members',
@@ -76,24 +77,15 @@ export default function TeamPage() {
           </div>
 
           {/* Executive Philosophy Strip */}
-          <div
-            style={{
-              background: 'linear-gradient(135deg, rgba(12, 27, 58, 0.75) 0%, rgba(176, 26, 24, 0.12) 100%)',
-              border: '1px solid var(--nvc-line)',
-              borderRadius: '20px',
-              padding: 'clamp(1.8rem, 3.5vw, 2.5rem)',
-              marginTop: '60px',
-              textAlign: 'center',
-            }}
-          >
+          <div className="team-standards">
             <div style={{ maxWidth: '780px', margin: '0 auto' }}>
-              <span style={{ color: 'var(--brand-red-bright)', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', display: 'inline-block', marginBottom: '8px' }}>
+              <span className="team-standards__eyebrow">
                 Our Collective Standards
               </span>
-              <h3 style={{ color: 'var(--nvc-text)', fontWeight: 800, fontSize: 'clamp(1.4rem, 2.4vw, 1.9rem)', marginBottom: '14px' }}>
+              <h3 className="team-standards__title">
                 Uncompromising Creative Quality Meets Algorithmic Precision
               </h3>
-              <p style={{ color: 'var(--nvc-muted)', fontSize: '0.96rem', lineHeight: 1.65, margin: 0 }}>
+              <p className="team-standards__copy">
                 Whether engineering a high-load Business Management System for a healthcare network or color grading a cinematic brand film in 8K, our team applies rigorous peer reviews, immutable QA checklists, and relentless attention to detail.
               </p>
             </div>
