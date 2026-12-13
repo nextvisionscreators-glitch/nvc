@@ -5,7 +5,7 @@ import { api } from '../lib/api';
 import { trackConversion } from '../utils/analytics';
 
 export default function Contact() {
-  const { data } = useCms();
+  const { data, source } = useCms();
   const { general, services } = data;
 
   const [formData, setFormData] = useState({
@@ -22,7 +22,7 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const submitting = useRef(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'partial' | 'error' | null
-  const [statusDetail, setStatusDetail] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -63,13 +63,14 @@ export default function Contact() {
     ];
     const encodedMessage = encodeURIComponent(messageLines.join('\n'));
     const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedMessage}`;
+    setWhatsappUrl(whatsappUrl);
 
     // Open WhatsApp in a new tab immediately
     try {
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     } catch (_) {}
 
-    // Parallel attempt to save to backend API / Google Script if configured
+    // Google Script uses no-cors, so a browser cannot confirm delivery.
     try {
       if (general.googleScriptUrl) {
         fetch(general.googleScriptUrl, {
@@ -80,22 +81,18 @@ export default function Contact() {
         }).catch(() => {});
       }
 
-      await api.post('/api/v1/contact-messages', { ...formData, website: '' });
-      trackConversion('contact_submitted');
-
-      setLoading(false);
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', phone: '', service: '', message: '' });
-      setValidated(false);
-      setTimeout(() => setSubmitStatus(null), 8000);
+      if (source === 'server') {
+        await api.post('/api/v1/contact-messages', { ...formData, website: '' });
+        trackConversion('contact_submitted');
+        setSubmitStatus('success');
+      } else {
+        setSubmitStatus('ready');
+      }
     } catch (error) {
-      setLoading(false);
-      // WhatsApp opened, so the enquiry is not lost — but be honest that our
-      // own copy did not save rather than reporting a clean success.
-      setSubmitStatus('partial');
-      setStatusDetail(error?.message || 'Could not reach our server.');
-      setTimeout(() => setSubmitStatus(null), 10000);
+      console.warn('Contact API save failed:', error?.message || error);
+      setSubmitStatus('ready');
     } finally {
+      setLoading(false);
       submitting.current = false;
     }
   };
@@ -324,17 +321,16 @@ export default function Contact() {
                 <div className="alert alert-success mt-3 d-flex align-items-center" role="alert">
                   <i className="fas fa-check-circle me-2 fs-5"></i>
                   <div>
-                    <strong>Inquiry Sent!</strong> WhatsApp chat opened with your project details. We will respond shortly!
+                    <strong>Inquiry saved.</strong> Please tap Send in WhatsApp to share your details with our team.
                   </div>
                 </div>
               )}
-              {submitStatus === 'partial' && (
-                <div className="alert alert-warning mt-3 d-flex align-items-start" role="alert">
-                  <i className="fas fa-triangle-exclamation me-2 fs-5 mt-1" aria-hidden="true"></i>
+              {submitStatus === 'ready' && (
+                <div className="alert alert-info mt-3 d-flex align-items-start" role="status">
+                  <i className="fab fa-whatsapp me-2 fs-5 mt-1" aria-hidden="true"></i>
                   <div>
-                    <strong>WhatsApp opened with your details.</strong> We could not save a copy on our
-                    server{statusDetail ? ` (${statusDetail})` : ''}, so please send the WhatsApp message
-                    to make sure it reaches us.
+                    <strong>Your message is ready.</strong> Tap Send in WhatsApp to deliver it to our team.
+                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="d-block mt-2">Open WhatsApp message</a>
                   </div>
                 </div>
               )}

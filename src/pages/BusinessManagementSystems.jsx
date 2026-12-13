@@ -253,7 +253,7 @@ export default function BusinessManagementSystems() {
       await api.post('/api/v1/leads', payload);
       setSubmitSuccess(true);
     } catch {
-      setErrorMessage('We could not save your request. Please send it through WhatsApp instead.');
+      setErrorMessage('Please send your prepared request on WhatsApp to reach our team.');
       const message = [
         '*BMS Consultation Request*',
         `Name: ${formData.name}`,

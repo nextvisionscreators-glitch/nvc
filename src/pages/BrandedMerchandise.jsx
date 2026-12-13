@@ -25,7 +25,7 @@ function restoreArtwork() {
 }
 
 export default function BrandedMerchandise() {
-  const { data } = useCms();
+  const { data, source } = useCms();
 
   useSeo({
     title: 'Branded Merchandise & Corporate Gifts | Next Vision Creators',
@@ -403,6 +403,35 @@ export default function BrandedMerchandise() {
       website: quoteForm.website, // honeypot
     };
 
+    const quoteMessage = [
+      '*New Merchandise Quote Request — NVC*',
+      `Name: ${payload.fullName}`,
+      `Email: ${payload.email}`,
+      `Company: ${payload.company}`,
+      `Location: ${payload.city}, ${payload.country}`,
+      `Recipients: ${payload.recipients}`,
+      `Package: ${payload.packageTier}`,
+      calculatedTotals.hasUnpricedItems
+        ? 'Estimated total: final quote required'
+        : `Estimated total: ${payload.currency} ${payload.estimatedTotal}`,
+      `Items: ${payload.items.map((item) => `${item.productName} x${item.quantity}`).join(', ') || 'Custom package'}`,
+      payload.deliveryDate ? `Delivery date: ${payload.deliveryDate}` : '',
+      payload.notes ? `Notes: ${payload.notes}` : '',
+      uploadedArtwork ? `Artwork file to share separately: ${uploadedArtwork.originalName}` : '',
+    ].filter(Boolean).join('\n');
+    const manualQuote = {
+      manual: true,
+      message: 'Your quote details are ready. Open WhatsApp and tap Send to deliver them to our team.',
+      whatsappUrl: `https://wa.me/${cleanPhone}?text=${encodeURIComponent(quoteMessage)}`,
+    };
+
+    if (source !== 'server') {
+      setSubmissionSuccess(manualQuote);
+      quotePending.current = false;
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
       const response = await api.post('/api/v1/merchandise/inquiries', payload);
       saveArtwork(null);
@@ -412,7 +441,7 @@ export default function BrandedMerchandise() {
       if (err.code === 'ARTWORK_UNAVAILABLE' || err.code === 'ARTWORK_ALREADY_ATTACHED') {
         setArtworkError(err.message);
       } else {
-        alert(err.message || 'Submission failed. Please check required fields and try again.');
+        setSubmissionSuccess(manualQuote);
       }
     } finally {
       quotePending.current = false;
@@ -1254,6 +1283,9 @@ export default function BrandedMerchandise() {
 
               {/* Artwork Upload */}
               <div className="merch-form-full">
+                {source !== 'server' ? (
+                  <p className="merch-field-help">Have a logo or artwork? Attach it in the WhatsApp chat after sending your quote request.</p>
+                ) : (<>
                 <p id="artwork-help" className="form-label">
                   Brand logo or artwork (optional, up to 10 MB)
                 </p>
@@ -1294,6 +1326,7 @@ export default function BrandedMerchandise() {
                     </button>
                   </div>
                 )}
+                </>)}
               </div>
 
               <div className="merch-form-full merch-field">
@@ -1443,18 +1476,18 @@ export default function BrandedMerchandise() {
                 margin: '0 auto 1.25rem',
               }}
             >
-              <i className="fas fa-check" aria-hidden="true" />
+              <i className={submissionSuccess.manual ? 'fab fa-whatsapp' : 'fas fa-check'} aria-hidden="true" />
             </div>
 
             <h3 style={{ color: 'var(--text)', fontWeight: 800, marginBottom: '0.75rem' }}>
-              Quotation Request Received!
+              {submissionSuccess.manual ? 'Your Quote Request Is Ready' : 'Quotation Request Received!'}
             </h3>
 
             <p style={{ color: 'var(--text-soft)', fontSize: '0.95rem', lineHeight: 1.6 }}>
               {submissionSuccess.message}
             </p>
 
-            <div
+            {!submissionSuccess.manual && <div
               style={{
                 background: 'var(--surface-soft)',
                 padding: '1rem',
@@ -1467,7 +1500,13 @@ export default function BrandedMerchandise() {
               <strong style={{ fontSize: '1.4rem', color: 'var(--brand-cyan)', letterSpacing: '0.05em' }}>
                 {submissionSuccess.reference}
               </strong>
-            </div>
+            </div>}
+
+            {submissionSuccess.manual && (
+              <a href={submissionSuccess.whatsappUrl} target="_blank" rel="noopener noreferrer" className="merch-btn-primary px-4 d-inline-flex align-items-center gap-2">
+                <i className="fab fa-whatsapp" aria-hidden="true" /> Continue on WhatsApp
+              </a>
+            )}
 
             <button
               type="button"

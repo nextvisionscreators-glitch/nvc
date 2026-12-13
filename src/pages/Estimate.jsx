@@ -1193,8 +1193,8 @@ export default function EstimatePage() {
 
                 {/* Validation Error Message */}
                 {validationError && (
-                  <div className="alert alert-danger py-2 px-3 small my-3 d-flex align-items-center">
-                    <i className="fas fa-exclamation-circle me-2 fs-6"></i>
+                  <div className={`alert ${deliveryFailed ? 'alert-info' : 'alert-danger'} py-2 px-3 small my-3 d-flex align-items-center`}>
+                    <i className={`fas ${deliveryFailed ? 'fa-circle-info' : 'fa-exclamation-circle'} me-2 fs-6`}></i>
                     <div>{validationError}</div>
                   </div>
                 )}

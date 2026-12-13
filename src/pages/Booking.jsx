@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCms } from '../data/CmsContext';
-import { api, ApiError } from '../lib/api';
+import { api } from '../lib/api';
 import { useSeo } from '../lib/useSeo';
 import Footer from '../components/Footer';
 import { trackConversion } from '../utils/analytics';
@@ -25,7 +25,7 @@ const TIME_SLOTS = [
 ];
 
 export default function Booking() {
-  const { data } = useCms();
+  const { data, source } = useCms();
   const general = data?.general || {};
   const services = data?.services || [];
 
@@ -49,13 +49,11 @@ export default function Booking() {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const pending = useRef(false);
-  const [failure, setFailure] = useState('');
   const [booked, setBooked] = useState(null);
 
   const set = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) setErrors((e) => ({ ...e, [field]: undefined }));
-    if (failure) setFailure('');
   };
 
   const validate = () => {
@@ -76,7 +74,7 @@ export default function Booking() {
     if (!booked) return '#';
     const lines = [
       '*New Appointment Booking — NVC*',
-      `📌 *Reference:* ${booked.reference}`,
+      booked.manual ? '' : `📌 *Reference:* ${booked.reference}`,
       '',
       `👤 *Name:* ${form.name.trim()}`,
       `📧 *Email:* ${form.email.trim()}`,
@@ -95,18 +93,22 @@ export default function Booking() {
     if (pending.current || !validate()) return;
     pending.current = true;
     setSubmitting(true);
-    setFailure('');
+    if (source !== 'server') {
+      setBooked({ manual: true });
+      setSubmitting(false);
+      pending.current = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     try {
       const result = await api.post('/api/v1/bookings', { ...form, website: '' });
       trackConversion('booking_submitted');
       setBooked(result);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
-      setFailure(
-        err instanceof ApiError && err.isOffline
-          ? 'We could not reach our booking system. Please send your request on WhatsApp instead and we will confirm right away.'
-          : (err?.message || 'Your booking could not be saved. Please try again.')
-      );
+      console.warn('Booking API save failed:', err?.message || err);
+      setBooked({ manual: true });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
       pending.current = false;
       setSubmitting(false);
@@ -128,15 +130,16 @@ export default function Booking() {
           <div className="container" style={{ maxWidth: '720px' }}>
             <div className="glass booking-confirm">
               <div className="booking-tick" aria-hidden="true"><i className="fas fa-check"></i></div>
-              <h1 className="booking-title">Appointment requested</h1>
+              <h1 className="booking-title">{booked.manual ? 'Your request is ready' : 'Appointment requested'}</h1>
               <p className="booking-sub">
-                Thanks {form.name.split(' ')[0]} — your request is saved. Send it on WhatsApp below and our
-                team will confirm your slot.
+                {booked.manual
+                  ? `Thanks ${form.name.split(' ')[0]} — tap the WhatsApp button below, then Send to deliver your request. Our team will confirm your slot.`
+                  : `Thanks ${form.name.split(' ')[0]} — your request is saved. Send it on WhatsApp below and our team will confirm your slot.`}
               </p>
 
-              <div className="booking-ref">
+              {!booked.manual && <div className="booking-ref">
                 Reference <span>{booked.reference}</span>
-              </div>
+              </div>}
 
               <dl className="booking-summary">
                 <div><dt>Service</dt><dd>{form.service}</dd></div>
@@ -147,7 +150,7 @@ export default function Booking() {
 
               <div className="d-flex flex-wrap justify-content-center gap-3 mt-4">
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary-custom">
-                  <i className="fab fa-whatsapp fs-5" aria-hidden="true"></i> Confirm on WhatsApp
+                  <i className="fab fa-whatsapp fs-5" aria-hidden="true"></i> Send on WhatsApp
                 </a>
                 <Link to="/" className="btn-outline-custom">Back to home</Link>
               </div>
@@ -254,13 +257,6 @@ export default function Booking() {
                 </div>
               </div>
             </fieldset>
-
-            {failure && (
-              <div className="alert alert-danger d-flex align-items-start" role="alert">
-                <i className="fas fa-triangle-exclamation me-2 mt-1" aria-hidden="true"></i>
-                <div>{failure}</div>
-              </div>
-            )}
 
             {/* Item 6: GDPR explicit consent */}
             <div className="form-check mb-3">
