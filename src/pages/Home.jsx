@@ -74,7 +74,6 @@ export default function Home() {
   return (
     <div className="home-container">
       <Hero onNavigate={handleNavigate} />
-      <About />
       <Services />
 
       {/* Featured Showcase: Branded Merchandise & Corporate Gifts */}
@@ -116,7 +115,7 @@ export default function Home() {
                 Custom Branded Merchandise &amp; Corporate Gifts
               </h2>
               <p style={{ color: 'var(--text-soft)', fontSize: '1.02rem', lineHeight: 1.65, margin: 0, maxWidth: '720px' }}>
-                Premium employee welcome packs, custom apparel, insulated thermal drinkware, luxury stationery, and event swags with instant multi-currency quotes (PKR, GBP, USD).
+                Employee welcome packs, custom apparel, drinkware, and stationery with EUR base estimates shown in EUR, USD, or PKR.
               </p>
             </div>
             <div className="col-lg-4 text-lg-end">
@@ -268,6 +267,7 @@ export default function Home() {
 
       <FaqSection />
 
+      <About />
       <Contact />
       <Footer onNavigate={handleNavigate} />
 

@@ -56,7 +56,7 @@ export default function Hero({ onNavigate }) {
   };
   const handleArrowScroll = (e) => {
     e.preventDefault();
-    onNavigate('about');
+    onNavigate('services');
   };
 
   return (
@@ -67,6 +67,11 @@ export default function Hero({ onNavigate }) {
             <h1 id="hero-title">{hero.title}</h1>
             <p className="lead" id="hero-lead">{hero.lead}</p>
             <p className="hero-description" id="hero-description">{hero.description}</p>
+            <ul className="hero-focus-list" aria-label="What we do">
+              <li>Business software &amp; websites</li>
+              <li>Brand content &amp; marketing</li>
+              <li>Practical digital training</li>
+            </ul>
 
             <div className="d-flex flex-wrap gap-3">
               <a href="#services" onClick={handleExplore} className="btn-primary-custom" id="hero-cta-services">
@@ -91,7 +96,7 @@ export default function Hero({ onNavigate }) {
         </div>
       </div>
 
-      <a href="#about" onClick={handleArrowScroll} className="scroll-indicator" aria-label="Scroll down">
+      <a href="#services" onClick={handleArrowScroll} className="scroll-indicator" aria-label="Scroll to services">
         <i className="fas fa-chevron-down fa-2x" aria-hidden="true"></i>
       </a>
     </section>

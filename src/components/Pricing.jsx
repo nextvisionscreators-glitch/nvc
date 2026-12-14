@@ -18,7 +18,7 @@ export default function Pricing({ onNavigate }) {
     <section id="pricing" className="pricing">
       <div className="container">
         <h2 className="section-title">NextGen Service Packages &amp; Pricing</h2>
-        <p className="section-subtitle">Scalable digital marketing, content production, and enterprise operations systems engineered to accelerate business performance.</p>
+        <p className="section-subtitle">Choose the level of content, campaign support, or business software your work needs.</p>
 
         <div className="pricing-section-wrapper">
           <div id="pricing-list">
@@ -32,7 +32,8 @@ export default function Pricing({ onNavigate }) {
                       aria-pressed={activeIndex === index}
                       onClick={() => setSelectedIndex(index)}
                     >
-                      {option.name}
+                      <span className="pricing-selector-name">{option.name}</span>
+                      <span className="pricing-selector-price">{option.price}</span>
                     </button>
                   ))}
                 </div>
@@ -42,6 +43,7 @@ export default function Pricing({ onNavigate }) {
                   )}
 
                   <div className="pricing-header">
+                    <span className="pricing-eyebrow">{activeIndex === 2 ? 'Business software' : 'Monthly creative support'}</span>
                     <h3 className="pricing-name">{plan.name}</h3>
                     <p className="pricing-description">{plan.description}</p>
                     <div className="pricing-rate">
@@ -52,6 +54,12 @@ export default function Pricing({ onNavigate }) {
                         </div>
                       )}
                     </div>
+                  </div>
+
+                  <div className="pricing-highlights" aria-label="Package highlights">
+                    {(plan.features || []).filter((feature) => feature.included).slice(0, 3).map((feature) => (
+                      <span key={feature.name}><i className="fas fa-check" aria-hidden="true" />{feature.name}</span>
+                    ))}
                   </div>
 
                   <details className="pricing-disclosure">

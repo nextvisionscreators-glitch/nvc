@@ -68,7 +68,7 @@ export default function Footer({ onNavigate }) {
                 Ready to elevate your brand's digital presence?
               </h3>
               <p className="footer-banner-desc mb-0">
-                Partner with Pakistan's premier video production, YouTube automation, and creative training powerhouse.
+                Bring your next website, business system, campaign, or production project to our team.
               </p>
             </div>
             <div className="col-lg-5 footer-banner-actions">
@@ -96,7 +96,7 @@ export default function Footer({ onNavigate }) {
               <span>Studio Open Now &bull; PKT Business Hours</span>
             </div>
             <p className="footer-text mb-4">
-              <strong>Next Vision Creators (NVC)</strong> is an international creative digital media agency and training institute. Specializing in high-retention 4K/8K video post-production, branding, digital marketing, corporate merchandise, and hands-on creator bootcamps.
+              <strong>Next Vision Creators (NVC)</strong> builds business software, websites, brand design, video content, digital campaigns, and hands-on training.
             </p>
 
             {/* Direct Contact Points */}
@@ -247,7 +247,7 @@ export default function Footer({ onNavigate }) {
         <div className="footer-bottom-bar pt-4 border-top border-secondary border-opacity-25 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
           <div className="footer-bottom-text text-center text-md-start">
             <p className="mb-1 small text-muted">
-              &copy; {new Date().getFullYear()} Next Vision Creators. All Rights Reserved. Registered in Pakistan.
+              &copy; {new Date().getFullYear()} Next Vision Creators. All Rights Reserved.
             </p>
             <p className="mb-0 small text-muted" style={{ opacity: 0.8 }}>
               Crafted with precision &amp; passion for visionary creators and brands worldwide 🌐

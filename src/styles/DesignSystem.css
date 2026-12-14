@@ -1355,7 +1355,7 @@ section:where(:not([class*="ax-"])) {
 
 /* ── 12. TEAM CARD (Reusable) ── */
 .team-card {
-  text-align: center;
+  text-align: left;
   padding: 0 !important;
   overflow: hidden !important;
   justify-content: flex-start !important;
@@ -1388,26 +1388,21 @@ section:where(:not([class*="ax-"])) {
   margin-bottom: 4px;
 }
 .team-role {
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
+  letter-spacing: 0;
   color: var(--nvc-primary) !important;
   margin-bottom: 12px;
 }
 .team-bio {
   font-size: 0.87rem;
   flex: 1;
-  -webkit-line-clamp: 4;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   margin-bottom: 16px;
 }
 .team-social-links {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
   margin-top: auto;
 }

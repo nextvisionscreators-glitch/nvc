@@ -9,10 +9,10 @@ import path from 'node:path';
 const PRERENDER_ROUTES = [
   {
     path: '/',
-    title: 'Next Vision Creators | Premier Digital Media Agency & Training Institute',
-    description: 'Next Vision Creators (NVC) is a premier digital media agency and creative training institute in Kamoke, Gujranwala. Video editing, branding, and career bootcamps.',
-    heading: 'Next Vision Creators — Digital Media Agency & Creative Institute',
-    content: 'Premier digital media agency and creative training institute providing professional video post-production, branding, digital marketing, and student bootcamps with international excellence.'
+    title: 'Next Vision Creators | Software, Design & Digital Media',
+    description: 'Next Vision Creators builds business software, websites, brand identities, video content, and digital campaigns. Explore our services and client work.',
+    heading: 'Next Vision Creators',
+    content: 'Business software, websites, brand design, video production, digital marketing, and practical training from one team.'
   },
   {
     path: '/services',
@@ -24,7 +24,7 @@ const PRERENDER_ROUTES = [
   {
     path: '/courses',
     title: 'Academy Courses & Bootcamps | Next Vision Creators',
-    description: 'Industry-standard training in video post-production, graphic design, and digital media in Kamoke. Hands-on practical bootcamps.',
+    description: 'Practical training in video post-production, graphic design, and digital media. Explore the courses from Next Vision Creators.',
     heading: 'Creative Academy & Professional Training',
     content: 'Master video post-production, motion graphics, and graphic design with mentor-led practical bootcamps designed for global freelancing.'
   },
@@ -92,10 +92,12 @@ function prerenderSeoPlugin() {
           );
         }
 
-        // Inject canonical and Open Graph meta tags
+        // Replace existing canonical and Open Graph tags so crawlers see one value.
         const canonicalUrl = `https://nextvisioncreator.com${route.path === '/' ? '' : route.path}`;
-        const ogTags = `  <link rel="canonical" href="${canonicalUrl}" />\n  <meta property="og:title" content="${route.title}" />\n  <meta property="og:description" content="${route.description}" />\n  <meta property="og:url" content="${canonicalUrl}" />\n`;
-        routeHtml = routeHtml.replace(/<\/head>/i, `${ogTags}</head>`);
+        routeHtml = routeHtml.replace(/<link rel="canonical" href="[^"]*"\s*\/>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
+        routeHtml = routeHtml.replace(/<meta property="og:title" content="[^"]*"\s*\/>/i, `<meta property="og:title" content="${route.title}" />`);
+        routeHtml = routeHtml.replace(/<meta property="og:description" content="[^"]*"\s*\/>/i, `<meta property="og:description" content="${route.description}" />`);
+        routeHtml = routeHtml.replace(/<meta property="og:url" content="[^"]*"\s*\/>/i, `<meta property="og:url" content="${canonicalUrl}" />`);
 
         // Keep the semantic snapshot available to non-JavaScript crawlers while
         // showing visitors a centered, branded loading state during hydration.

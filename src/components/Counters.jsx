@@ -1,11 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useCms } from '../data/CmsContext';
+import React, { useState } from 'react';
 
 export default function Counters() {
-  const { data } = useCms();
-  const counters = data.counters || [];
-  const sectionRef = useRef(null);
-  const [animated, setAnimated] = useState(false);
   const [activeChartPoint, setActiveChartPoint] = useState(3);
 
   const chartData = [
@@ -15,49 +10,8 @@ export default function Counters() {
     { period: 'Q4', reach: '15.8M Views', growth: '+340%', roas: '4.8x', x: 340, y: 20 },
   ];
 
-  useEffect(() => {
-    const container = sectionRef.current;
-    if (!container) return;
-
-    const counterNumbers = container.querySelectorAll('.counter-number');
-    let hasAnimated = false;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          hasAnimated = true;
-          setAnimated(true);
-
-          counterNumbers.forEach((counter) => {
-            const targetVal = parseInt(counter.getAttribute('data-target'), 10) || 0;
-            let start = 0;
-            const duration = 2000;
-            const stepTime = 30;
-            const steps = duration / stepTime;
-            const increment = targetVal / steps;
-
-            const timer = setInterval(() => {
-              start += increment;
-              if (start >= targetVal) {
-                counter.innerText = targetVal.toLocaleString();
-                clearInterval(timer);
-              } else {
-                counter.innerText = Math.floor(start).toLocaleString();
-              }
-            }, stepTime);
-          });
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    observer.observe(container);
-    return () => observer.disconnect();
-  }, [counters]);
-
   return (
-    <section ref={sectionRef} className="counter-section py-5" id="growth-metrics" aria-label="Agency Impact and Growth Metrics">
+    <section className="counter-section py-5" id="growth-metrics" aria-label="Example of campaign reporting">
       <div className="container">
         {/* Section Header */}
         <div className="text-center mb-5">
@@ -79,54 +33,12 @@ export default function Counters() {
             }}
           >
             <i className="fas fa-chart-line" aria-hidden="true" />
-            <span>Proven Track Record</span>
+            <span>How We Report</span>
           </div>
-          <h2 className="section-title">Measurable Growth &amp; Impact</h2>
+          <h2 className="section-title">A Clear View of Campaign Progress</h2>
           <p className="section-subtitle">
-            Our data-driven video production and marketing pipelines generate real audience retention and scalable ROI.
+            This illustrative quarterly view shows how we can discuss reach, creative work, and campaign decisions with clients.
           </p>
-        </div>
-
-        {/* 4 Counter KPI Cards */}
-        <div className="row justify-content-center g-4 mb-5" id="counters-list">
-          {counters.map((c, idx) => {
-            const strokeDashoffset = animated ? 60 : 283;
-            return (
-              <div className="col-lg-3 col-sm-6" key={idx}>
-                <div className="counter-box glass-card h-100 p-4 text-center lift">
-                  <div className="counter-ring-wrapper mb-3">
-                    <svg className="counter-svg-ring" viewBox="0 0 100 100">
-                      <circle
-                        className="counter-ring-bg"
-                        cx="50"
-                        cy="50"
-                        r="45"
-                      />
-                      <circle
-                        className="counter-ring-progress"
-                        cx="50"
-                        cy="50"
-                        r="45"
-                        style={{
-                          strokeDashoffset,
-                          transition: 'stroke-dashoffset 2s cubic-bezier(0.22, 1, 0.36, 1)',
-                        }}
-                      />
-                    </svg>
-                    <div className="counter-icon-center">
-                      <i className={c.icon} aria-hidden="true" />
-                    </div>
-                  </div>
-
-                  <div className="counter-number-row d-flex justify-content-center align-items-baseline gap-1">
-                    <span className="counter-number" data-target={c.target}>0</span>
-                    <span className="counter-plus text-danger fw-bold">+</span>
-                  </div>
-                  <div className="counter-label mt-1">{c.label}</div>
-                </div>
-              </div>
-            );
-          })}
         </div>
 
         {/* Visual Growth Graph Showcase Card */}
@@ -134,12 +46,12 @@ export default function Counters() {
           <div className="row align-items-center g-4">
             {/* Chart Info */}
             <div className="col-lg-5">
-              <span className="badge-new-pill mb-2">PERFORMANCE ANALYTICS</span>
+              <span className="badge-new-pill mb-2">ILLUSTRATIVE REPORT</span>
               <h3 className="growth-chart-title mb-3">
                 Compound Audience Reach &amp; Organic Engagement
               </h3>
               <p className="growth-chart-desc text-muted mb-4">
-                Across YouTube Automation channels and brand campaigns, our retention pacing and custom motion design consistently outperform industry benchmarks.
+                A sample reporting layout, not a claim about a specific client campaign. We replace these example values with verified project data when available.
               </p>
 
               {/* Dynamic KPI Highlights */}
@@ -172,10 +84,8 @@ export default function Counters() {
             <div className="col-lg-7">
               <div className="svg-chart-container p-3 glass-card">
                 <div className="d-flex justify-content-between align-items-center mb-3 px-2">
-                  <span className="small text-muted fw-bold">QUARTERLY VIRAL REACH CURVE</span>
-                  <span className="small text-success fw-bold">
-                    <i className="fas fa-arrow-trend-up me-1" /> Active Trajectory
-                  </span>
+                  <span className="small text-muted fw-bold">SAMPLE QUARTERLY REACH CURVE</span>
+                  <span className="small text-success fw-bold">Example data</span>
                 </div>
 
                 <div className="chart-svg-wrapper" style={{ position: 'relative', width: '100%', height: '180px' }}>

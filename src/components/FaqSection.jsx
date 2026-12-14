@@ -36,7 +36,7 @@ const FAQS_DATA = [
     category: 'Branded Merchandise',
     tag: 'Corporate Gifting',
     q: 'Can Next Vision Creators ship custom branded corporate merchandise internationally?',
-    a: 'Yes! We design, manufacture, and deliver luxury corporate welcome kits, custom apparel, insulated drinkware, bespoke stationery, and premium tech gear worldwide. We support instant multi-currency quoting (PKR, GBP, USD, EUR) with full door-to-door courier tracking and volume discounts.',
+    a: 'We offer branded welcome kits, apparel, drinkware, stationery, and tech accessories. Catalog estimates use EUR as the base currency and can be viewed in USD or PKR. Shipping and bulk pricing are confirmed in your final quote.',
   },
   {
     id: 'training',

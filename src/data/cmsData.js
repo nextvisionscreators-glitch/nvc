@@ -3,7 +3,7 @@ import { merchandiseCatalogAdditions } from './merchCatalogAdditions.js';
 export const initialCmsData = {
   "general": {
     "title": "Next Vision Creators (NVC) - Next-Level Media for Next-Gen Creators",
-    "description": "Premium digital media agency in Pakistan. Video editing, graphic design, digital marketing, YouTube automation, and professional training courses.",
+    "description": "Next Vision Creators builds business management systems, websites, brand identities, video content, and digital campaigns for clients across markets.",
     "phone": "0331-6996815",
     "whatsapp": "923316996815",
     "email": "nextvisionscreators@gmail.com",
@@ -20,8 +20,8 @@ export const initialCmsData = {
   "hero": {
     "badge": "Available for new projects",
     "title": "Next Vision Creators",
-    "lead": "Next-Level Media for Next-Gen Creators",
-    "description": "We create videos, brands, and digital success stories. Premium digital media agency based in Kamoke, Pakistan, serving clients worldwide.",
+    "lead": "Business systems, creative work, and growth support in one place.",
+    "description": "We build software and websites for businesses, create content and campaigns that support growth, and teach practical digital skills. Explore our projects and services below.",
     "stats": [
       {
         "target": 500,
@@ -38,14 +38,14 @@ export const initialCmsData = {
     ]
   },
   "about": {
-    "image": "/images/about us .webp",
-    "lead": "Welcome to Next Vision Creators (NVC), founded by Talal Ahmad in the heart of Kamoke, District Gujranwala, Pakistan.",
+    "image": "/images/bms/bfc-public-workspace.jpg",
+    "lead": "Founded by Talal Ahmad, Next Vision Creators brings software development and creative production into one team.",
     "paragraphs": [
-      "We are a creative digital media and marketing agency dedicated to elevating brands and telling compelling stories. Our team of talented creators, strategists, and technologists work together to craft digital experiences that captivate audiences and drive results.",
-      "At NVC, we don't just create content; we create experiences that resonate. Whether you're a startup looking to make your mark or an established brand seeking to reinvent your digital presence, we're here to bring your vision to life."
+      "Our work spans business management software, websites, brand design, video editing, and digital marketing. The same team can shape a client workflow, build its interface, and create the media that explains it.",
+      "Explore the Bright Future Consultant and Pasban systems below. They show the kind of practical, client-specific work we want every new project to be judged by."
     ],
     "mission": "Empower youth with digital skills and provide creative brand solutions that help businesses thrive in the digital age.",
-    "vision": "Become Pakistan's leading creative media company in digital services and training, transforming ideas into impactful digital experiences."
+    "vision": "Build digital services and training that help clients and emerging creators turn practical ideas into useful work."
   },
   "services": [
     {

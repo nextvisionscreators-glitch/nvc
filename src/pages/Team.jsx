@@ -42,7 +42,7 @@ export default function TeamPage() {
       <PageHero
         eyebrow="The Creators"
         title="Meet Our Team"
-        subtitle="The directors, software architects, and creative specialists behind Next Vision Creators"
+        subtitle="Meet the people behind our software, design, video, and marketing work"
       />
 
       {/* Team Platform Body */}
@@ -76,17 +76,17 @@ export default function TeamPage() {
             ))}
           </div>
 
-          {/* Executive Philosophy Strip */}
+          {/* How we work */}
           <div className="team-standards">
             <div style={{ maxWidth: '780px', margin: '0 auto' }}>
               <span className="team-standards__eyebrow">
-                Our Collective Standards
+                How We Work
               </span>
               <h3 className="team-standards__title">
-                Uncompromising Creative Quality Meets Algorithmic Precision
+                Creative work with a clear purpose
               </h3>
               <p className="team-standards__copy">
-                Whether engineering a high-load Business Management System for a healthcare network or color grading a cinematic brand film in 8K, our team applies rigorous peer reviews, immutable QA checklists, and relentless attention to detail.
+                We start with the brief, show work in progress, and make room for feedback. The same care goes into a client dashboard, a video edit, and a brand campaign.
               </p>
             </div>
           </div>

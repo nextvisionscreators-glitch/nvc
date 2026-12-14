@@ -27,15 +27,6 @@ const initialsOf = (name) =>
     .map((part) => part.charAt(0).toUpperCase())
     .join('') || '?';
 
-/** A stable hue per person, so the same name always gets the same colour. */
-const hueOf = (name) => {
-  let hash = 0;
-  for (let i = 0; i < String(name).length; i += 1) {
-    hash = (hash * 31 + String(name).charCodeAt(i)) % 360;
-  }
-  return hash;
-};
-
 const isRealPhoto = (image) => {
   if (!image || !image.trim()) return false;
   const file = decodeURIComponent(image.trim().split('/').pop()).toLowerCase();
@@ -67,47 +58,19 @@ function Avatar({ name, image }) {
     );
   }
 
-  const hue = hueOf(name);
   return (
     <div
       className="team-initials"
       role="img"
       aria-label={`${name} — no photograph available`}
-      style={{
-        '--avatar-hue': hue,
-        background: `linear-gradient(140deg,
-          hsl(${hue} 42% 32%),
-          hsl(${(hue + 40) % 360} 38% 22%))`,
-      }}
     >
       <span aria-hidden="true">{initialsOf(name)}</span>
     </div>
   );
 }
 
-const getSpecializations = (role) => {
-  const r = (role || '').toLowerCase();
-  if (r.includes('founder') || r.includes('director') || r.includes('ceo')) {
-    return ['Executive Strategy', 'Creative Direction', 'Brand Systems'];
-  }
-  if (r.includes('video') || r.includes('editor') || r.includes('vfx') || r.includes('animat')) {
-    return ['DaVinci Resolve', '4K Post-Production', 'Color Grading'];
-  }
-  if (r.includes('graphic') || r.includes('design') || r.includes('brand')) {
-    return ['Visual Identity', 'Typography', 'Figma Systems'];
-  }
-  if (r.includes('market') || r.includes('seo') || r.includes('social')) {
-    return ['High-ROAS Funnels', 'Performance Ads', 'Algorithmic Scale'];
-  }
-  if (r.includes('developer') || r.includes('engineer') || r.includes('software')) {
-    return ['Full-Stack BMS', 'React & Node', 'Cloud Database'];
-  }
-  return ['Creative Media', 'Industry Certified'];
-};
-
 export default function TeamCard({ member }) {
   const { name, role, bio, image, social = {} } = member;
-  const tags = getSpecializations(role);
 
   const links = [
     ['facebook', 'fab fa-facebook-f', 'Facebook'],
@@ -125,12 +88,6 @@ export default function TeamCard({ member }) {
       <div className="team-card-body">
         <h4>{name}</h4>
         <p className="team-role">{role}</p>
-
-        <div className="team-spec-tags">
-          {tags.map((tag, tIdx) => (
-            <span key={tIdx} className="team-spec-pill">{tag}</span>
-          ))}
-        </div>
 
         <p className="team-bio">{bio}</p>
 

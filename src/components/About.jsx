@@ -1,5 +1,6 @@
 import PublicImage from './PublicImage';
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useCms } from '../data/CmsContext';
 
 export default function About() {
@@ -15,26 +16,35 @@ export default function About() {
             <span>Corporate Identity &amp; Creative Media</span>
           </div>
           <h2 className="section-title">About Us</h2>
-          <p className="section-subtitle">Where enterprise management meets creative digital innovation</p>
+          <p className="section-subtitle">Software, design, and content built around real client work</p>
         </div>
         
         <div className="row align-items-center mb-5 g-4">
           <div className="col-lg-6 mb-4 mb-lg-0">
-            <div className="about-image about-editorial-frame">
-              <PublicImage
-                id="about-image"
-                src={about.image}
-                alt="Next Vision Creators Leadership"
-                className="img-fluid about-editorial-img"
-                width="720"
-                height="540"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="about-editorial-badge">
-                <i className="fas fa-shield-halved text-danger me-2" aria-hidden="true" />
-                <span>Verified Corporate Agency &amp; Training Hub</span>
-              </div>
+            <div className="about-work-grid" aria-label="Selected business software projects">
+              <Link to="/case-studies/bright-future-consultant-bfc-bms" className="about-work-card about-work-card--main">
+                <PublicImage
+                  id="about-image"
+                  src={about.image}
+                  alt="Bright Future Consultant business management workspace"
+                  width="720"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span><strong>Bright Future Consultant</strong>Business management workspace</span>
+              </Link>
+              <Link to="/case-studies/pasban-bms-pmc" className="about-work-card about-work-card--secondary">
+                <PublicImage
+                  src="/images/bms/pmc-dashboard.png"
+                  alt="Pasban medical center and pharmacy dashboard"
+                  width="720"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span><strong>Pasban</strong>Medical center and pharmacy system</span>
+              </Link>
             </div>
           </div>
           <div className="col-lg-6" id="about-text-container">

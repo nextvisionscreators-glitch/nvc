@@ -10,9 +10,9 @@ import { useCms } from '../data/CmsContext';
  */
 const SERVICE_META = {
   'Business Management Systems (BMS)': {
-    image: '/images/stock/photo-1551288049-bebda4e38f71.jpg',
-    category: 'Enterprise Tech',
-    badge: 'Automation & ERP',
+    image: '/images/bms/pmc-dashboard.png',
+    category: 'Business Software',
+    badge: 'Client Project',
     link: '/services/business-management-systems',
   },
   'Video Editing': {
@@ -36,7 +36,7 @@ const SERVICE_META = {
   'YouTube Automation': {
     image: '/images/stock/photo-1533750349088-cd871a92f312.jpg',
     category: 'Channel Media',
-    badge: 'Algorithmic Scale',
+    badge: 'Channel Content',
     link: '/services',
   },
   'Social Media Management': {
@@ -75,7 +75,7 @@ export default function Services({ heading = true, id = 'services' }) {
             </div>
             <h2 className="section-title">Our Services</h2>
             <p className="section-subtitle">
-              Corporate management, creative digital production, and automated scalability tailored for ambitious businesses
+              Business software, websites, video production, design, and marketing from one team
             </p>
           </div>
         )}
@@ -89,8 +89,8 @@ export default function Services({ heading = true, id = 'services' }) {
             const targetLink = srv.link || meta.link || '/services';
 
             return (
-              <div className="col-lg-4 col-md-6" key={idx}>
-                <article className="service-editorial-card lift">
+              <div className={`${idx === 0 ? 'col-lg-8' : 'col-lg-4'} col-md-6`} key={idx}>
+                <article className={`service-editorial-card lift ${idx === 0 ? 'service-editorial-card--featured' : ''}`}>
                   <div className="service-editorial-media">
                     <PublicImage
                       src={serviceImage}
@@ -103,15 +103,10 @@ export default function Services({ heading = true, id = 'services' }) {
                       decoding="async"
                     />
                     <span className="service-category-badge">{category}</span>
-                    <span className="service-floating-icon" aria-hidden="true">
-                      <i className={srv.icon || 'fas fa-arrow-right'} />
-                    </span>
                   </div>
 
                   <div className="service-editorial-body">
-                    <div className="service-editorial-submeta">
-                      <span className="service-submeta-badge">{badge}</span>
-                    </div>
+                    {idx === 0 && <div className="service-editorial-submeta"><span className="service-submeta-badge">{badge}</span></div>}
                     <h3 className="service-editorial-title service-title">{srv.title}</h3>
                     <p className="service-editorial-text service-text">{srv.description || srv.text}</p>
                     <div className="service-editorial-footer">

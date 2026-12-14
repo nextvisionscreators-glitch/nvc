@@ -96,11 +96,11 @@ export default function Shorts({ onPlayShort }) {
           }}
         >
           <i className="fas fa-play" aria-hidden="true" />
-          <span>High-Retention Content</span>
+          <span>Video Editing</span>
         </div>
-        <h3 className="shorts-title">Shorts &amp; Viral Reels</h3>
+        <h3 className="shorts-title">Shorts &amp; Reels</h3>
         <p className="shorts-subtitle">
-          Dynamic 9:16 vertical edits tailored for algorithmic discovery on Instagram, TikTok &amp; YouTube Shorts
+          Vertical edits for Instagram, TikTok, and YouTube Shorts, shaped around each story and audience.
         </p>
       </div>
 
