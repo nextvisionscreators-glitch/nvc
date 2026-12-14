@@ -57,8 +57,8 @@ function PortfolioThumbnail({ item, onPlayVideo }) {
 
 export default function Portfolio({ onPlayVideo, onPlayShort }) {
   const { data: { portfolio } } = useCms();
-  const [activeFilter, setActiveFilter] = useState('all');
-  const filteredItems = portfolio.filter((item) => activeFilter === 'all' || item.category === activeFilter);
+  const [activeFilter, setActiveFilter] = useState(null);
+  const filteredItems = portfolio.filter((item) => item.category === activeFilter);
   const visibleCategories = Object.entries(CATEGORIES)
     .filter(([id]) => portfolio.some((item) => item.category === id));
   const renderThumbnail = (item, index) => (
@@ -70,28 +70,32 @@ export default function Portfolio({ onPlayVideo, onPlayShort }) {
       <div className="container">
         <h2 className="section-title">Our Portfolio</h2>
 
-        <div className="filter-tabs" role="group" aria-label="Filter portfolio by category">
-          {[['all', 'All Work'], ...visibleCategories].map(([id, label]) => (
+        <p className="text-center mb-4">Open a folder to see the work inside.</p>
+        <div className="reference-folder-grid" role="group" aria-label="Portfolio categories">
+          {visibleCategories.map(([id, label]) => (
             <button
               key={id}
               type="button"
-              aria-pressed={activeFilter === id}
-              className={`filter-btn ${activeFilter === id ? 'active' : ''}`}
-              onClick={() => setActiveFilter(id)}
+              aria-expanded={activeFilter === id}
+              aria-controls="portfolio-grid"
+              className={`reference-folder ${activeFilter === id ? 'is-open' : ''}`}
+              onClick={() => setActiveFilter((current) => current === id ? null : id)}
             >
-              {label}
+              <span className="reference-folder-back" aria-hidden="true" />
+              <span className="reference-folder-paper" aria-hidden="true" />
+              <span className="reference-folder-front"><strong>{label}</strong><small>{portfolio.filter((item) => item.category === id).length} projects</small></span>
             </button>
           ))}
         </div>
 
-        <div id="portfolio-grid" key={activeFilter}>
+        {activeFilter && <div id="portfolio-grid" key={activeFilter} className="reference-folder-content">
           <div className="portfolio-layout portfolio-layout--systems">
             {filteredItems.filter((item) => item.category === 'bms').map(renderThumbnail)}
           </div>
           <div className="portfolio-layout portfolio-layout--creative">
             {filteredItems.filter((item) => item.category !== 'bms').map(renderThumbnail)}
           </div>
-        </div>
+        </div>}
 
         <Shorts onPlayShort={onPlayShort} />
       </div>

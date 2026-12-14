@@ -20,7 +20,7 @@ const LINKS = [
   { to: '/services/branded-merchandise', label: 'Merchandise' },
   { to: '/case-studies', label: 'Case Studies' },
   { to: '/courses', label: 'Courses' },
-  { to: '/team', label: 'Team' },
+  { to: '/about', label: 'About Us' },
   { to: '/blog', label: 'Blog' },
   { to: '/estimate', label: 'Estimate' },
 ];
@@ -166,6 +166,7 @@ export default function Navbar() {
             <span className="nvc-logo-plate d-inline-flex align-items-center">
               <img src={general.logoImage || '/images/logo.webp'} alt="Next Vision Creators" />
             </span>
+            <span className="nvc-brand-copy"><strong>Next Vision Creators</strong><small>Build. Create. Grow.</small></span>
           </Link>
 
           <ul className="nvc-nav-links">

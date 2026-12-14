@@ -28,7 +28,7 @@ const STATIC_ROUTES = [
   { path: '/services/branded-merchandise',         priority: '0.9', changefreq: 'weekly' },
   { path: '/courses',                      priority: '0.9', changefreq: 'monthly' },
   { path: '/case-studies',                 priority: '0.8', changefreq: 'monthly' },
-  { path: '/team',                         priority: '0.7', changefreq: 'monthly' },
+  { path: '/about',                        priority: '0.7', changefreq: 'monthly' },
   { path: '/blog',                         priority: '0.8', changefreq: 'weekly' },
   { path: '/booking',                      priority: '0.9', changefreq: 'monthly' },
   { path: '/estimate',                     priority: '0.8', changefreq: 'monthly' },

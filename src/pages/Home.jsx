@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCms } from '../data/CmsContext';
 import Hero from '../components/Hero';
-import About from '../components/About';
 import Services from '../components/Services';
 import Courses from '../components/Courses';
 import Pricing from '../components/Pricing';
@@ -15,6 +14,7 @@ import Footer from '../components/Footer';
 import { useSeo } from '../lib/useSeo';
 import VideoModal from '../components/VideoModal';
 import '../styles/Home.css';
+import '../styles/about-page.css';
 
 /* Social platform data */
 const SOCIAL_CARDS = [
@@ -75,7 +75,6 @@ export default function Home() {
     <div className="home-container">
       <Hero onNavigate={handleNavigate} />
       <Services />
-      <About />
 
       {/* Featured Showcase: Branded Merchandise & Corporate Gifts */}
       <section className="container my-5" id="home-merchandise-spotlight">

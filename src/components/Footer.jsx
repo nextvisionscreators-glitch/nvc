@@ -160,12 +160,12 @@ export default function Footer({ onNavigate }) {
             <h5 className="footer-col-heading">Navigation</h5>
             <ul className="list-unstyled">
               <li><a href="#home" onClick={(e) => handleLinkClick(e, 'home')}><i className="fas fa-chevron-right me-2 text-danger" />Home</a></li>
-              <li><a href="#about" onClick={(e) => handleLinkClick(e, 'about')}><i className="fas fa-chevron-right me-2 text-danger" />About Us</a></li>
+              <li><Link to="/about"><i className="fas fa-chevron-right me-2 text-danger" />About Us</Link></li>
               <li><a href="#services" onClick={(e) => handleLinkClick(e, 'services')}><i className="fas fa-chevron-right me-2 text-danger" />Services</a></li>
               <li><a href="#courses" onClick={(e) => handleLinkClick(e, 'courses')}><i className="fas fa-chevron-right me-2 text-danger" />Courses</a></li>
               <li><a href="#pricing" onClick={(e) => handleLinkClick(e, 'pricing')}><i className="fas fa-chevron-right me-2 text-danger" />Pricing</a></li>
               <li><Link to="/case-studies"><i className="fas fa-chevron-right me-2 text-danger" />Case Studies</Link></li>
-              <li><Link to="/team"><i className="fas fa-chevron-right me-2 text-danger" />Our Team</Link></li>
+              <li><Link to="/about#team"><i className="fas fa-chevron-right me-2 text-danger" />Our Team</Link></li>
               <li><Link to="/blog"><i className="fas fa-chevron-right me-2 text-danger" />Industry Blog</Link></li>
               <li><a href="#faq" onClick={(e) => handleLinkClick(e, 'faq')}><i className="fas fa-chevron-right me-2 text-danger" />Knowledge FAQ</a></li>
             </ul>

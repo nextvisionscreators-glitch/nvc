@@ -1,11 +1,11 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { trackPageView, updateTrackingConfig } from './utils/analytics';
 import { useCms } from './data/CmsContext';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Courses from './pages/Courses';
-import Team from './pages/Team';
+import AboutPage from './pages/AboutPage';
 const Blog = lazy(() => import('./pages/Blog'));
 // Same chunk as the list — a reader arriving on an article usually browses on.
 const BlogPost = lazy(() => import('./pages/Blog').then((m) => ({ default: m.BlogPost })));
@@ -88,7 +88,8 @@ function AppLayout() {
             <Route path="/courses" element={<Courses />} />
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
-            <Route path="/team" element={<Team />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/team" element={<Navigate to="/about#team" replace />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/estimate" element={<EstimatePage />} />
