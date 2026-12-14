@@ -161,7 +161,7 @@ export default function CoursesPage() {
               };
 
               return (
-                <div className="col-lg-4 col-md-6" key={i}>
+                <div className={`${i % 4 === 0 || i % 4 === 3 ? 'col-lg-7' : 'col-lg-5'} col-md-6`} key={i}>
                   <article className="academy-course-card course-card">
                     <div className="academy-course-media">
                       <PublicImage
@@ -179,6 +179,7 @@ export default function CoursesPage() {
                     </div>
 
                     <div className="academy-course-body">
+                      <span className="editorial-card-kicker">Learning path {String(i + 1).padStart(2, '0')}</span>
                       <h3 className="academy-course-title course-title">{crs.title}</h3>
                       <p className="academy-course-desc course-text">{crs.description || crs.text}</p>
 

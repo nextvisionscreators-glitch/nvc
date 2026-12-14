@@ -15,14 +15,18 @@ import { useCms } from '../data/CmsContext';
 
 const LINKS = [
   { to: '/', label: 'Home', end: true },
-  { to: '/services', label: 'Services', end: true },
-  { to: '/services/business-management-systems', label: 'BMS' },
-  { to: '/services/branded-merchandise', label: 'Merchandise' },
+  { to: '/about', label: 'About Us' },
+  { to: '/services', label: 'Services', dropdown: true },
   { to: '/case-studies', label: 'Case Studies' },
   { to: '/courses', label: 'Courses' },
-  { to: '/about', label: 'About Us' },
   { to: '/blog', label: 'Blog' },
   { to: '/estimate', label: 'Estimate' },
+];
+
+const SERVICE_LINKS = [
+  { to: '/services', label: 'All Services', icon: 'fas fa-layer-group' },
+  { to: '/services/business-management-systems', label: 'Business Systems (BMS)', icon: 'fas fa-chart-line' },
+  { to: '/services/branded-merchandise', label: 'Branded Merchandise', icon: 'fas fa-gift' },
 ];
 
 const PORTALS = [
@@ -41,8 +45,12 @@ export default function Navbar() {
   const [lifted, setLifted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [portalsOpen, setPortalsOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const lastY = useRef(0);
   const portalsRef = useRef(null);
+  const servicesRef = useRef(null);
+  const servicesTrigger = useRef(null);
   const portalsTrigger = useRef(null);
   const mobileTrigger = useRef(null);
   const mobileSheet = useRef(null);
@@ -109,10 +117,30 @@ export default function Navbar() {
   }, [portalsOpen]);
 
   useEffect(() => {
+    if (!servicesOpen) return;
+    const onDown = (event) => {
+      if (!servicesRef.current?.contains(event.target)) setServicesOpen(false);
+    };
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        setServicesOpen(false);
+        servicesTrigger.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [servicesOpen]);
+
+  useEffect(() => {
     const desktop = window.matchMedia('(min-width: 1081px)');
     const closeOnResize = () => {
       setMenuOpen(false);
       setPortalsOpen(false);
+      setServicesOpen(false);
     };
     desktop.addEventListener('change', closeOnResize);
     return () => desktop.removeEventListener('change', closeOnResize);
@@ -153,12 +181,14 @@ export default function Navbar() {
   const close = () => {
     setMenuOpen(false);
     setPortalsOpen(false);
+    setServicesOpen(false);
+    setMobileServicesOpen(false);
   };
 
   return (
     <>
       <header
-        className={`nvc-nav${hidden && !menuOpen && !portalsOpen ? ' is-hidden' : ''}${lifted ? ' is-lifted' : ''}`}
+        className={`nvc-nav${hidden && !menuOpen && !portalsOpen && !servicesOpen ? ' is-hidden' : ''}${lifted ? ' is-lifted' : ''}`}
         aria-label="Primary"
       >
         <nav className="nvc-nav-bar">
@@ -170,7 +200,16 @@ export default function Navbar() {
           </Link>
 
           <ul className="nvc-nav-links">
-            {LINKS.map((link) => (
+            {LINKS.map((link) => link.dropdown ? (
+              <li key={link.to} className="nvc-nav-portals nvc-nav-services" ref={servicesRef}>
+                <button type="button" className={`nvc-nav-link nvc-nav-trigger${pathname.startsWith('/services') ? ' is-active' : ''}`} onClick={() => { setServicesOpen((v) => !v); setPortalsOpen(false); }} aria-expanded={servicesOpen} aria-controls="nvc-service-links" ref={servicesTrigger}>
+                  Services <i className={`fas fa-chevron-down nvc-nav-caret${servicesOpen ? ' is-open' : ''}`} aria-hidden="true" />
+                </button>
+                <div id="nvc-service-links" className="nvc-nav-menu" hidden={!servicesOpen}>
+                  {SERVICE_LINKS.map((item) => <NavLink key={item.to} to={item.to} end={item.to === '/services'} className="nvc-nav-menu-item" onClick={close}><i className={item.icon} aria-hidden="true" />{item.label}</NavLink>)}
+                </div>
+              </li>
+            ) : (
               <li key={link.to}>
                 <NavLink
                   to={pathForLink(link.to)}
@@ -258,7 +297,12 @@ export default function Navbar() {
               </button>
             </div>
             <ul>
-              {LINKS.map((link) => (
+              {LINKS.map((link) => link.dropdown ? (
+                <li key={link.to}>
+                  <button type="button" className="nvc-sheet-link nvc-sheet-services-trigger" onClick={() => setMobileServicesOpen((v) => !v)} aria-expanded={mobileServicesOpen} aria-controls="nvc-mobile-services">Services <i className={`fas fa-chevron-down nvc-nav-caret${mobileServicesOpen ? ' is-open' : ''}`} aria-hidden="true" /></button>
+                  {mobileServicesOpen && <ul id="nvc-mobile-services" className="nvc-sheet-submenu">{SERVICE_LINKS.map((item) => <li key={item.to}><NavLink to={item.to} end={item.to === '/services'} onClick={close} className="nvc-sheet-link nvc-sheet-sub-link">{item.label}</NavLink></li>)}</ul>}
+                </li>
+              ) : (
                 <li key={link.to}>
                   <NavLink
                     to={pathForLink(link.to)}

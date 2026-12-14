@@ -239,8 +239,8 @@ export default function BlogPage() {
 
           {/* Grid of articles */}
           <div className="row g-4">
-            {(searchQuery.trim() || activeCategory !== 'All' ? filtered : filtered.slice(1)).map((post) => (
-              <div className="col-lg-4 col-md-6" key={post.id}>
+            {(searchQuery.trim() || activeCategory !== 'All' ? filtered : filtered.slice(1)).map((post, i) => (
+              <div className={`${i % 4 === 0 || i % 4 === 3 ? 'col-lg-7' : 'col-lg-5'} col-md-6`} key={post.id}>
                 <article className="blog-card glass-card">
                   {/* Image. The radius comes from cards.css so it follows the card. */}
                   <div className="blog-card__media" style={{ position: 'relative', height: '200px' }}>
@@ -261,6 +261,7 @@ export default function BlogPage() {
 
                   {/* Content */}
                   <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                    <span className="editorial-card-kicker">From the journal / {String(i + 1).padStart(2, '0')}</span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '14px' }}>
                       <span style={{ color: 'var(--nvc-muted)', fontSize: '0.8rem' }}>
                         <i className="fas fa-calendar-alt" style={{ marginRight: '5px' }} />{post.date}
