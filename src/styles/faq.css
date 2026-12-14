@@ -20,6 +20,10 @@
 .faq-container > .faq-controls { width: 100%; max-width: none; margin: 0; }
 .faq-container > .row { min-width: 0; margin: 0; }
 .faq-container > .row > div { width: 100%; padding: 0; }
+.faq-container .faq-category-pills { justify-content: flex-start; }
+.faq-container .faq-help-card { margin-top: 1.5rem; padding: 1.35rem; }
+.faq-container .faq-help-buttons { display: grid; grid-template-columns: 1fr; gap: .65rem; }
+.faq-container .faq-help-buttons a { justify-content: center; text-align: center; }
 @media (max-width: 900px) {
   .faq-container { grid-template-columns: 1fr; }
   .faq-container > .text-center { grid-column: 1; }

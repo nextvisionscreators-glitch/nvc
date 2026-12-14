@@ -98,7 +98,7 @@ export default function EstimatePage() {
     company: '',
     email: '',
     phone: '',
-    country: 'Pakistan',
+    country: '',
     language: 'English',
 
     // Step 2: Selected Services (Array of titles)
@@ -481,7 +481,7 @@ export default function EstimatePage() {
                         <input
                           type="text"
                           className="form-control"
-                          placeholder="Talal Ahmad"
+                          placeholder="Alex Morgan"
                           value={formData.fullName}
                           onChange={(e) => handleInputChange('fullName', e.target.value)}
                           required
@@ -522,7 +522,7 @@ export default function EstimatePage() {
                         <input
                           type="tel"
                           className="form-control"
-                          placeholder="+92 331 6996815"
+                          placeholder="+1 202 555 0148"
                           value={formData.phone}
                           onChange={(e) => handleInputChange('phone', e.target.value)}
                           required
@@ -538,6 +538,7 @@ export default function EstimatePage() {
                           value={formData.country}
                           onChange={(e) => handleInputChange('country', e.target.value)}
                         >
+                          <option value="" disabled>Select your country</option>
                           <option>Pakistan</option>
                           <option>United Arab Emirates</option>
                           <option>Saudi Arabia</option>

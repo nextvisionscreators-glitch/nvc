@@ -187,6 +187,17 @@ export default function FaqSection() {
               );
             })}
           </div>
+          <div className="faq-help-card">
+            <div className="faq-help-content">
+              <div className="faq-help-icon-wrap" aria-hidden="true"><i className="fas fa-headset" /></div>
+              <h3 className="faq-help-title">Still have questions?</h3>
+              <p className="faq-help-desc">Can't find the answer you're looking for? Talk with our team about your project.</p>
+              <div className="faq-help-buttons">
+                <a href="https://wa.me/923316996815?text=Hi%20Next%20Vision%20Creators%2C%20I%27d%20like%20to%20discuss%20a%20project" target="_blank" rel="noopener noreferrer" className="faq-btn-whatsapp"><i className="fab fa-whatsapp" aria-hidden="true" /> Chat on WhatsApp</a>
+                <Link to="/booking" className="faq-btn-consult"><i className="fas fa-calendar-alt" aria-hidden="true" /> Book a Call</Link>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* FAQ Accordion List */}
@@ -290,33 +301,6 @@ export default function FaqSection() {
               </div>
             )}
 
-            {/* Bottom Help Card Callout */}
-            <div className="faq-help-card">
-              <div className="row align-items-center">
-                <div className="col-md-8 faq-help-content">
-                  <div className="faq-help-icon-wrap" aria-hidden="true">
-                    <i className="fas fa-headset" />
-                  </div>
-                  <h3 className="faq-help-title">Still have questions?</h3>
-                  <p className="faq-help-desc">
-                    Can't find the exact answer you're looking for? Speak directly with our creative directors or book a free discovery call.
-                  </p>
-                  <div className="faq-help-buttons">
-                    <a
-                      href="https://wa.me/923316996815?text=Hi%20Next%20Vision%20Creators%2C%20I%27d%20like%20to%20discuss%20a%20project"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="faq-btn-whatsapp"
-                    >
-                      <i className="fab fa-whatsapp" aria-hidden="true" /> Chat on WhatsApp
-                    </a>
-                    <Link to="/booking" className="faq-btn-consult">
-                      <i className="fas fa-calendar-alt" aria-hidden="true" /> Book 1-on-1 Strategy Call
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
