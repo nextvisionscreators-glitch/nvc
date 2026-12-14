@@ -41,6 +41,11 @@
 .reference-service.is-active .reference-service-copy { opacity: 1; visibility: visible; transform: none; }
 .reference-service-copy h3 { color: #fff; font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.15; margin: 0 0 .45rem; }
 .reference-service-copy p { max-width: 360px; margin: 0; color: #f2f5fb; font-size: .87rem; line-height: 1.5; }
+[data-theme="light"] .reference-service.is-active .reference-service-copy h3,
+[data-theme="dark"] .reference-service.is-active .reference-service-copy h3 { color: #fff; text-shadow: 0 2px 8px rgba(3, 12, 28, .55); }
+[data-theme="light"] .reference-service.is-active .reference-service-copy p,
+[data-theme="dark"] .reference-service.is-active .reference-service-copy p { color: #f4f7ff; text-shadow: 0 1px 5px rgba(3, 12, 28, .65); }
+[data-theme="light"] .reference-services-heading p { color: #41516f; }
 .reference-service-go { position: absolute; z-index: 4; right: 14px; bottom: 12px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #d92026; color: white; text-decoration: none; box-shadow: 0 6px 18px rgba(118, 10, 15, .3); }
 .reference-service-go:hover { background: #ad151c; color: white; }
 [data-theme="dark"] .reference-services-panel { background: #0b1932; border-color: #344766; }
