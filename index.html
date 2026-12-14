@@ -36,13 +36,13 @@
     <!-- Security & Device Standards -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin" />
-    <meta name="theme-color" content="#040814" />
+    <meta name="theme-color" content="#F6F8FC" />
     <script>
       (function() {
         try {
-          var t = localStorage.getItem('theme') || 'dark';
-          document.documentElement.dataset.theme = t;
-        } catch (_) {}
+          var t = localStorage.getItem('theme');
+          document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        } catch (_) { document.documentElement.dataset.theme = 'light'; }
       })();
     </script>
 
