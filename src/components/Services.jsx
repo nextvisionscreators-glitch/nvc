@@ -54,6 +54,7 @@ const SERVICE_META = {
 };
 
 const DEFAULT_IMAGE = '/images/stock/photo-1522071820081-009f0129c71c.jpg';
+const SERVICE_COLUMNS = ['col-lg-12', 'col-lg-7', 'col-lg-5', 'col-lg-5', 'col-lg-7', 'col-lg-7', 'col-lg-5'];
 
 /**
  * Editorial Services Grid Component:
@@ -86,10 +87,10 @@ export default function Services({ heading = true, id = 'services' }) {
             const serviceImage = srv.image || meta.image || DEFAULT_IMAGE;
             const category = srv.category || meta.category || 'Strategic Service';
             const badge = srv.badge || meta.badge || 'Professional';
-            const targetLink = srv.link || meta.link || '/services';
+            const targetLink = srv.link || meta.link || '/estimate';
 
             return (
-              <div className={`${idx === 0 ? 'col-lg-8' : 'col-lg-4'} col-md-6`} key={idx}>
+              <div className={`${SERVICE_COLUMNS[idx] || 'col-lg-6'} col-md-6`} key={idx}>
                 <article className={`service-editorial-card lift ${idx === 0 ? 'service-editorial-card--featured' : ''}`}>
                   <div className="service-editorial-media">
                     <PublicImage
@@ -114,7 +115,7 @@ export default function Services({ heading = true, id = 'services' }) {
                         to={targetLink}
                         className="service-editorial-action service-learn-more"
                       >
-                        <span>{targetLink !== '/services' ? 'Explore Solution' : 'Learn More'}</span>
+                        <span>{targetLink === '/estimate' ? 'Discuss This Service' : 'Explore Solution'}</span>
                         <i className="fas fa-arrow-right" aria-hidden="true" />
                       </Link>
                     </div>

@@ -12,7 +12,7 @@ export default function ServicesPage() {
 
   useSeo({
     title: 'Our Services | Next Vision Creators',
-    description: 'Premium digital media solutions and customized corporate merchandise tailored for your business growth.',
+    description: 'Explore business software, video production, design, marketing, and branded merchandise from Next Vision Creators.',
     siteName: 'Next Vision Creators',
   });
   const { general } = data;
@@ -23,7 +23,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="What We Do"
         title="Our Services"
-        subtitle="Premium digital media solutions tailored for your business growth"
+        subtitle="Software, creative production, and marketing shaped around the work you need done"
       />
 
       {/* Featured Service Spotlight: Business Management Systems (BMS) */}
@@ -63,7 +63,7 @@ export default function ServicesPage() {
                 Business Management Systems (BMS)
               </h2>
               <p style={{ color: 'var(--text-soft)', fontSize: '1rem', lineHeight: 1.6, margin: 0, maxWidth: '700px' }}>
-                Smart Business Operations. Simplified Management. Custom-engineered ERP, CRM, inventory, financial tracking, and optional AI workflows for medical clinics, pharmacies, marketing agencies, retailers, and growing enterprises.
+                Bring client records, projects, finance, and daily operations into a system built for your team's workflow. Explore what we delivered for Bright Future Consultant and Pasban.
               </p>
               <div className="mt-3">
                 <Link
@@ -86,9 +86,9 @@ export default function ServicesPage() {
             </div>
             <div className="col-lg-5">
               <PublicImage
-                className="service-spotlight-photo"
-                src="/images/stock/photo-1551288049-bebda4e38f71.jpg"
-                alt=""
+                className="service-spotlight-photo service-spotlight-photo--bms"
+                src="/images/bms/bfc-public-home.jpg"
+                alt="Bright Future Consultant project website"
                 width="960"
                 height="540"
                 decoding="async"

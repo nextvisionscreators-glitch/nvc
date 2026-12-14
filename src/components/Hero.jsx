@@ -1,10 +1,16 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useCms } from '../data/CmsContext';
 
 export default function Hero({ onNavigate }) {
   const { data } = useCms();
   const { hero } = data;
   const statsRef = useRef(null);
+  const [showFocus, setShowFocus] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowFocus(true), 280);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const statsContainer = statsRef.current;
@@ -67,7 +73,7 @@ export default function Hero({ onNavigate }) {
             <h1 id="hero-title">{hero.title}</h1>
             <p className="lead" id="hero-lead">{hero.lead}</p>
             <p className="hero-description" id="hero-description">{hero.description}</p>
-            <ul className="hero-focus-list" aria-label="What we do">
+            <ul className={`hero-focus-list ${showFocus ? 'is-visible' : ''}`} aria-label="What we do">
               <li>Run your business smarter</li>
               <li>Grow with content &amp; campaigns</li>
               <li>Learn skills you can use</li>

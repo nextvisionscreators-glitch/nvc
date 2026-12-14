@@ -611,3 +611,4 @@ img[data-image-fallback] {
   border: 1px solid var(--line-strong);
   border-radius: var(--r-md);
 }
+.service-spotlight-photo--bms { object-fit: contain; background: #111d4c; }

@@ -57,7 +57,7 @@ export const initialCmsData = {
     {
       "icon": "fas fa-video",
       "title": "Video Editing",
-      "text": "Editing for long-form videos, reels, ads, and events, from the first cut through sound, colour, and final delivery."
+      "text": "We edit long-form YouTube videos, social reels, ads, and event films. Each project covers the cut, pacing, sound, colour, captions, and delivery formats agreed in the brief."
     },
     {
       "icon": "fas fa-palette",
