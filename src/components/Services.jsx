@@ -1,5 +1,5 @@
 import PublicImage from './PublicImage';
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCms } from '../data/CmsContext';
 
@@ -10,9 +10,9 @@ import { useCms } from '../data/CmsContext';
  */
 const SERVICE_META = {
   'Business Management Systems (BMS)': {
-    image: '/images/bms/pmc-dashboard.png',
-    category: 'Business software',
-    badge: 'BMS in practice',
+    image: '/images/bms/bfc-public-home.jpg',
+    category: 'Bright Future Consultant',
+    badge: 'Website + workspace',
     link: '/services/business-management-systems',
   },
   'Video Editing': {
@@ -54,7 +54,6 @@ const SERVICE_META = {
 };
 
 const DEFAULT_IMAGE = '/images/stock/photo-1522071820081-009f0129c71c.jpg';
-const SERVICE_COLUMNS = ['col-lg-12', 'col-lg-7', 'col-lg-5', 'col-lg-5', 'col-lg-7', 'col-lg-7', 'col-lg-5'];
 
 /**
  * Editorial Services Grid Component:
@@ -64,6 +63,7 @@ const SERVICE_COLUMNS = ['col-lg-12', 'col-lg-7', 'col-lg-5', 'col-lg-5', 'col-l
 export default function Services({ heading = true, id = 'services' }) {
   const { data } = useCms();
   const { services = [] } = data;
+  const [activeService, setActiveService] = useState(0);
 
   return (
     <section id={id} className="services">
@@ -81,17 +81,21 @@ export default function Services({ heading = true, id = 'services' }) {
           </div>
         )}
 
-        <div className="row g-4 services-editorial-grid" id="services-list">
+        <div className="reference-services-row" id="services-list">
           {services.map((srv, idx) => {
             const meta = SERVICE_META[srv.title] || {};
-            const serviceImage = idx === 0 ? meta.image : (srv.image || meta.image || DEFAULT_IMAGE);
+            const serviceImage = srv.image || meta.image || DEFAULT_IMAGE;
             const category = srv.category || meta.category || 'Strategic Service';
             const badge = srv.badge || meta.badge || 'Professional';
             const targetLink = idx === 0 ? (srv.link || meta.link) : '/estimate';
 
             return (
-              <div className={`${SERVICE_COLUMNS[idx] || 'col-lg-6'} col-md-6`} key={srv.title || idx}>
+              <div className={`reference-service ${activeService === idx ? 'is-active' : ''}`} key={idx}>
                 <article className={`service-editorial-card lift ${idx === 0 ? 'service-editorial-card--featured' : ''}`}>
+                  <button type="button" className="reference-service-toggle" onClick={() => setActiveService(idx)} aria-expanded={activeService === idx} aria-label={`Show ${srv.title}`}>
+                    <span className="reference-service-vertical">{srv.title}</span>
+                    <span className="reference-service-index">{String(idx + 1).padStart(2, '0')}</span>
+                  </button>
                   <div className="service-editorial-media">
                     <PublicImage
                       src={serviceImage}
