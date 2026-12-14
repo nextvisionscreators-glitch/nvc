@@ -50,7 +50,7 @@
 /* ── Portfolio ── */
 .service-editorial-card--featured { border-color: color-mix(in srgb, var(--brand-red) 32%, var(--nvc-line)); }
 @media (min-width: 992px) {
-  .service-editorial-card--featured { flex-direction: row; }
+  .service-editorial-card.service-editorial-card--featured { flex-direction: row; }
   .service-editorial-card--featured .service-editorial-media { width: 52%; height: 420px; min-height: 0; aspect-ratio: auto; flex-shrink: 0; }
   .service-editorial-card--featured .service-editorial-img { object-fit: contain; object-position: center; background: #111d4c; }
   .service-editorial-card--featured .service-editorial-body { min-width: 0; padding: clamp(1.5rem, 2.5vw, 2.5rem); justify-content: center; }

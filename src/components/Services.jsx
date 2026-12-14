@@ -87,7 +87,7 @@ export default function Services({ heading = true, id = 'services' }) {
             const serviceImage = srv.image || meta.image || DEFAULT_IMAGE;
             const category = srv.category || meta.category || 'Strategic Service';
             const badge = srv.badge || meta.badge || 'Professional';
-            const targetLink = srv.link || meta.link || '/estimate';
+            const targetLink = idx === 0 ? (srv.link || meta.link) : '/estimate';
 
             return (
               <div className={`${SERVICE_COLUMNS[idx] || 'col-lg-6'} col-md-6`} key={idx}>
