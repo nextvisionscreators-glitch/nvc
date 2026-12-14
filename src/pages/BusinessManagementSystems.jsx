@@ -551,10 +551,10 @@ export default function BusinessManagementSystems() {
                       <span>Real-Time Inventory &amp; Point-of-Sale (POS) Stock Manager</span>
                       <span className="badge bg-warning-subtle text-warning" style={{ fontSize: '0.75rem' }}>Auto-Deduction Active</span>
                     </div>
-                    <div className="table-responsive">
-                      <table className="table table-borderless align-middle" style={{ color: 'var(--text)', fontSize: '0.84rem' }}>
+                    <div className="table-responsive bms-inventory-scroll">
+                      <table className="table table-borderless align-middle bms-inventory-table">
                         <thead>
-                          <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', color: 'var(--muted)' }}>
+                          <tr>
                             <th>SKU / Product</th>
                             <th>Category</th>
                             <th>Stock Level</th>
@@ -569,9 +569,9 @@ export default function BusinessManagementSystems() {
                             { sku: 'RET-9901', name: 'Barcoded Thermal Rolls (Bulk)', cat: 'Hardware Supply', stock: '650 rolls', thresh: '150 rolls', status: 'Optimal', badge: 'bg-success' },
                             { sku: 'POS-1120', name: 'Smart Wireless Barcode Scanner', cat: 'POS Hardware', stock: '14 units', thresh: '5 units', status: 'Re-ordered', badge: 'bg-info' },
                           ].map((item, iIdx) => (
-                            <tr key={iIdx} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                            <tr key={iIdx}>
                               <td><strong>{item.sku}</strong> &mdash; {item.name}</td>
-                              <td><span className="badge bg-secondary-subtle" style={{ fontSize: '0.72rem' }}>{item.cat}</span></td>
+                              <td><span className="bms-inventory-category">{item.cat}</span></td>
                               <td>{item.stock}</td>
                               <td>{item.thresh}</td>
                               <td><span className={`badge ${item.badge}`} style={{ fontSize: '0.72rem' }}>{item.status}</span></td>

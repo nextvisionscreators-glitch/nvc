@@ -1062,6 +1062,82 @@
   justify-content: space-between;
 }
 
+.bms-inventory-scroll {
+  border: 1px solid rgba(146, 178, 235, 0.16);
+  border-radius: 12px;
+  background: rgba(18, 26, 46, 0.65);
+}
+
+.bms-inventory-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #dce7fa;
+  --bs-table-border-color: rgba(146, 178, 235, 0.12);
+  min-width: 720px;
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.bms-inventory-table > :not(caption) > * > * {
+  background: transparent;
+  color: inherit;
+  padding: 0.85rem 0.9rem;
+  vertical-align: middle;
+}
+
+.bms-inventory-table thead {
+  color: #aabbd5;
+  background: rgba(43, 107, 243, 0.12);
+}
+
+.bms-inventory-table thead th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bms-inventory-table tbody tr + tr {
+  border-top: 1px solid rgba(146, 178, 235, 0.1);
+}
+
+.bms-inventory-table tbody td:first-child {
+  min-width: 230px;
+}
+
+.bms-inventory-category {
+  display: inline-block;
+  border: 1px solid rgba(146, 178, 235, 0.22);
+  border-radius: 999px;
+  background: rgba(146, 178, 235, 0.12);
+  color: #dce7fa;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .bms-inventory-scroll {
+  background: #f8fafc;
+  border-color: rgba(12, 27, 58, 0.12);
+}
+
+[data-theme="light"] .bms-inventory-table {
+  --bs-table-color: #1e293b;
+}
+
+[data-theme="light"] .bms-inventory-table thead {
+  color: #475569;
+  background: #eaf0f8;
+}
+
+[data-theme="light"] .bms-inventory-table tbody tr + tr {
+  border-top-color: rgba(12, 27, 58, 0.1);
+}
+
+[data-theme="light"] .bms-inventory-category {
+  color: #334155;
+  background: #e9eef6;
+  border-color: rgba(12, 27, 58, 0.12);
+}
+
 .bms-revenue-chart {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
