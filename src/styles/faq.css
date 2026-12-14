@@ -9,6 +9,22 @@
   overflow: hidden;
 }
 
+/* Reference layout: search and categories alongside the answers. */
+.faq-container {
+  display: grid;
+  grid-template-columns: minmax(250px, 330px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.faq-container > .text-center { grid-column: 1 / -1; }
+.faq-container > .faq-controls { width: 100%; max-width: none; margin: 0; }
+.faq-container > .row { min-width: 0; margin: 0; }
+.faq-container > .row > div { width: 100%; padding: 0; }
+@media (max-width: 900px) {
+  .faq-container { grid-template-columns: 1fr; }
+  .faq-container > .text-center { grid-column: 1; }
+}
+
 /* Subtle background radial ambient glow */
 .faq-modern-section::before {
   content: '';
