@@ -46,6 +46,7 @@ export default function Testimonials() {
   if (!testimonials || testimonials.length === 0) return null;
 
   const t = testimonials[current];
+  const quote = String(t.text || '').trim().replace(/^["“”]+|["“”]+$/g, '');
   const portrait = publicImageSource(t.image);
   const stars = t.rating || 5;
 
@@ -128,7 +129,7 @@ export default function Testimonials() {
                   {/* Quote Text */}
                   <div className="reels-quote-body w-100 text-start">
                     <p className="testimonial-text mb-0">
-                      "{t.text}"
+                      “{quote}”
                     </p>
                   </div>
                 </div>

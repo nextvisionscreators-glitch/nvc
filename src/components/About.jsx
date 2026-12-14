@@ -26,13 +26,13 @@ export default function About() {
                 <PublicImage
                   id="about-image"
                   src={about.image}
-                  alt="Bright Future Consultant business management workspace"
+                  alt="Bright Future Consultant website for student and visa services"
                   width="720"
                   height="450"
                   loading="lazy"
                   decoding="async"
                 />
-                <span><strong>Bright Future Consultant</strong>Business management workspace</span>
+                <span><strong>Bright Future Consultant</strong>Website and team workspace</span>
               </Link>
               <Link to="/case-studies/pasban-bms-pmc" className="about-work-card about-work-card--secondary">
                 <PublicImage

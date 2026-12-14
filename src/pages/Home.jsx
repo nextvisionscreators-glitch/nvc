@@ -75,6 +75,7 @@ export default function Home() {
     <div className="home-container">
       <Hero onNavigate={handleNavigate} />
       <Services />
+      <About />
 
       {/* Featured Showcase: Branded Merchandise & Corporate Gifts */}
       <section className="container my-5" id="home-merchandise-spotlight">
@@ -267,7 +268,6 @@ export default function Home() {
 
       <FaqSection />
 
-      <About />
       <Contact />
       <Footer onNavigate={handleNavigate} />
 

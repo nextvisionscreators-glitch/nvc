@@ -2,7 +2,7 @@ import { merchandiseCatalogAdditions } from './merchCatalogAdditions.js';
 
 export const initialCmsData = {
   "general": {
-    "title": "Next Vision Creators (NVC) - Next-Level Media for Next-Gen Creators",
+    "title": "Next Vision Creators | Software, Design & Digital Media",
     "description": "Next Vision Creators builds business management systems, websites, brand identities, video content, and digital campaigns for clients across markets.",
     "phone": "0331-6996815",
     "whatsapp": "923316996815",
@@ -20,7 +20,7 @@ export const initialCmsData = {
   "hero": {
     "badge": "Available for new projects",
     "title": "Next Vision Creators",
-    "lead": "Business systems, creative work, and growth support in one place.",
+    "lead": "Build better operations. Tell a stronger brand story.",
     "description": "We build software and websites for businesses, create content and campaigns that support growth, and teach practical digital skills. Explore our projects and services below.",
     "stats": [
       {
@@ -38,11 +38,11 @@ export const initialCmsData = {
     ]
   },
   "about": {
-    "image": "/images/bms/bfc-public-workspace.jpg",
+    "image": "/images/bms/bfc-public-home.jpg",
     "lead": "Founded by Talal Ahmad, Next Vision Creators brings software development and creative production into one team.",
     "paragraphs": [
       "Our work spans business management software, websites, brand design, video editing, and digital marketing. The same team can shape a client workflow, build its interface, and create the media that explains it.",
-      "Explore the Bright Future Consultant and Pasban systems below. They show the kind of practical, client-specific work we want every new project to be judged by."
+      "The Bright Future Consultant and Pasban previews show how different client workflows shape the software and websites we build."
     ],
     "mission": "Empower youth with digital skills and provide creative brand solutions that help businesses thrive in the digital age.",
     "vision": "Build digital services and training that help clients and emerging creators turn practical ideas into useful work."
@@ -51,38 +51,38 @@ export const initialCmsData = {
     {
       "icon": "fas fa-cubes",
       "title": "Business Management Systems (BMS)",
-      "text": "Customized software development & business automation. Centralize operations, CRM, finances, HR, inventory, and optional AI workflows for clinics, pharmacies, agencies, and retail enterprises.",
+      "text": "Custom systems that bring client records, projects, finance, and daily work into one clearer workflow. See the software we built for real organizations.",
       "link": "/services/business-management-systems"
     },
     {
       "icon": "fas fa-video",
       "title": "Video Editing",
-      "text": "Professional video editing for YouTube content, advertisements, short films, events, and weddings. We bring your footage to life with cinematic techniques."
+      "text": "Editing for long-form videos, reels, ads, and events, from the first cut through sound, colour, and final delivery."
     },
     {
       "icon": "fas fa-palette",
       "title": "Graphic Designing",
-      "text": "Eye-catching logos, branding materials, posters, and mockups that communicate your message effectively and leave a lasting impression."
+      "text": "Logos, visual identities, campaign graphics, and everyday brand assets designed to work together."
     },
     {
       "icon": "fas fa-bullhorn",
       "title": "Digital Marketing & SEO",
-      "text": "Strategic social media ads, Google campaigns, and website SEO that increase your online visibility and convert visitors into customers."
+      "text": "Search improvements and paid campaigns shaped around your audience, offer, and measurable business goals."
     },
     {
       "icon": "fab fa-youtube",
       "title": "YouTube Automation",
-      "text": "Complete YouTube channel setup, SEO optimization, content strategy, and monetization assistance to grow your channel and maximize revenue."
+      "text": "Channel planning, video packaging, titles, thumbnails, and publishing support for a more consistent YouTube presence."
     },
     {
       "icon": "fas fa-users",
       "title": "Social Media Management",
-      "text": "Comprehensive social media strategy, content creation, community engagement, and analytics to build your brand presence across all platforms."
+      "text": "A practical content calendar, platform-ready posts, community replies, and reporting you can use to plan what comes next."
     },
     {
       "icon": "fas fa-shopping-cart",
       "title": "E-Commerce & Amazon",
-      "text": "Product listings, store optimization, advertising strategies, and complete Amazon account management to boost your online sales."
+      "text": "Better product listings, store presentation, catalog upkeep, and campaign support for online sellers."
     }
   ],
   "courses": [

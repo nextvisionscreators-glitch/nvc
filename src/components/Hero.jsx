@@ -68,9 +68,9 @@ export default function Hero({ onNavigate }) {
             <p className="lead" id="hero-lead">{hero.lead}</p>
             <p className="hero-description" id="hero-description">{hero.description}</p>
             <ul className="hero-focus-list" aria-label="What we do">
-              <li>Business software &amp; websites</li>
-              <li>Brand content &amp; marketing</li>
-              <li>Practical digital training</li>
+              <li>Run your business smarter</li>
+              <li>Grow with content &amp; campaigns</li>
+              <li>Learn skills you can use</li>
             </ul>
 
             <div className="d-flex flex-wrap gap-3">

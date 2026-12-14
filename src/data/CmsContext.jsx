@@ -18,7 +18,7 @@ import { api, getUser } from '../lib/api';
 const CmsContext = createContext(null);
 // Version the key so an older cached copy is ignored rather than shown
 // after a content correction. Bump on every approved content change.
-const CACHE_KEY = 'nvc_cms_cache_v7';
+const CACHE_KEY = 'nvc_cms_cache_v9';
 
 const readCache = () => {
   try {
