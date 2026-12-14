@@ -55,3 +55,25 @@
 @media (max-width: 800px) { .reference-folder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .reference-folder-grid { gap: .7rem; } .reference-folder { height: 170px; } .reference-folder-front { padding: .8rem; } }
 @media (prefers-reduced-motion: reduce) { .reference-service, .reference-folder, .reference-folder-paper, .reference-folder-content { transition: none; animation: none; } }
+
+.about-team-panel { max-width: 1100px; margin: auto; overflow: hidden; border: 1px solid rgba(255,255,255,.35); border-radius: 28px; background: linear-gradient(135deg, #eaf1f6, #f6f9fb); color: #0b1f4b; box-shadow: 0 20px 45px rgba(7,26,51,.12); }
+.about-team-stage { position: relative; display: grid; grid-template-columns: 1fr 43%; min-height: 430px; align-items: end; }
+.about-team-copy { align-self: center; padding: 3rem 3.5rem 3rem 4.5rem; animation: reference-folder-in .35s ease; }
+.about-team-kicker { display: block; color: #c8101e; font-size: .82rem; font-weight: 700; margin-bottom: 3.4rem; }
+.about-team-accent { display: block; width: 40px; height: 3px; border-radius: 3px; background: #c8101e; margin-bottom: 1.3rem; }
+.about-team-copy h3 { margin: 0; font: 300 clamp(2.3rem, 4vw, 3.4rem)/1.1 var(--font-display); }
+.about-team-role { color: #5b6a7d; font-size: 1.05rem; margin: .7rem 0 1.3rem; }
+.about-team-bio { color: #586b80; font-size: .87rem; line-height: 1.7; max-width: 440px; }
+.about-team-portrait { height: 390px; align-self: end; margin-right: 3rem; overflow: hidden; border-radius: 24px 24px 0 0; animation: reference-folder-in .35s ease; }
+.about-team-portrait img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top; }
+.about-team-monogram { display: grid; place-items: center; width: 100%; height: 100%; background: linear-gradient(135deg, #123a7d, #0b1f4b); color: white; font: 300 5rem var(--font-display); }
+.about-team-arrow { position: absolute; z-index: 2; top: 48%; border: 0; background: transparent; color: #0b1f4b; font-size: 2.3rem; line-height: 1; }
+.about-team-prev { left: 1rem; } .about-team-next { right: 1rem; }
+.about-team-panel .about-team-strip { position: relative; z-index: 3; display: flex; gap: .5rem; overflow-x: auto; margin-top: -72px; border: 0; border-radius: 0; background: rgba(255,255,255,.6); padding: 1rem 1.2rem; justify-content: space-between; }
+.about-team-panel .about-team-strip button { flex: 0 0 116px; min-width: 0; padding: .2rem; border: 0; border-radius: 0; background: transparent; color: #5b6a7d; text-align: center; white-space: normal; }
+.about-team-thumb { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto .4rem; overflow: hidden; border: 3px solid white; border-radius: 50%; background: #c5d2e0; color: #0b1f4b; font-weight: 700; }
+.about-team-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.about-team-strip button strong, .about-team-strip button small { display: block; overflow: hidden; text-overflow: ellipsis; }
+.about-team-strip button strong { font-size: .72rem; } .about-team-strip button small { font-size: .64rem; margin-top: .15rem; }
+.about-team-panel .about-team-strip button[aria-current='true'] .about-team-thumb { border-color: #c8101e; }
+@media (max-width: 700px) { .about-team-stage { display: flex; flex-direction: column-reverse; min-height: 0; } .about-team-portrait { width: calc(100% - 5rem); height: 300px; margin: 1rem auto 0; border-radius: 20px; } .about-team-copy { align-self: stretch; padding: 1.5rem 2.5rem 2rem; } .about-team-kicker { margin-bottom: 1rem; } .about-team-arrow { top: 150px; } .about-team-panel .about-team-strip { justify-content: flex-start; margin-top: 0; } }
