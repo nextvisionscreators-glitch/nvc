@@ -38,7 +38,7 @@ export const initialCmsData = {
     ]
   },
   "about": {
-    "image": "/images/bms/bfc-public-home.jpg",
+    "image": "/images/about us .webp",
     "lead": "Founded by Talal Ahmad, Next Vision Creators brings software development and creative production into one team.",
     "paragraphs": [
       "Our work spans business management software, websites, brand design, video editing, and digital marketing. The same team can shape a client workflow, build its interface, and create the media that explains it.",

@@ -13,7 +13,7 @@ export default function About() {
         <div className="section-header-wrap text-center mb-5">
           <div className="service-section-pill">
             <i className="fas fa-landmark me-1" aria-hidden="true" />
-            <span>Corporate Identity &amp; Creative Media</span>
+            <span>The People and the Work</span>
           </div>
           <h2 className="section-title">About Us</h2>
           <p className="section-subtitle">Software, design, and content built around real client work</p>
@@ -21,30 +21,8 @@ export default function About() {
         
         <div className="row align-items-center mb-5 g-4">
           <div className="col-lg-6 mb-4 mb-lg-0">
-            <div className="about-work-grid" aria-label="Selected business software projects">
-              <Link to="/case-studies/bright-future-consultant-bfc-bms" className="about-work-card about-work-card--main">
-                <PublicImage
-                  id="about-image"
-                  src={about.image}
-                  alt="Bright Future Consultant website for student and visa services"
-                  width="720"
-                  height="450"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span><strong>Bright Future Consultant</strong>Website and team workspace</span>
-              </Link>
-              <Link to="/case-studies/pasban-bms-pmc" className="about-work-card about-work-card--secondary">
-                <PublicImage
-                  src="/images/bms/pmc-dashboard.png"
-                  alt="Pasban medical center and pharmacy dashboard"
-                  width="720"
-                  height="450"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span><strong>Pasban</strong>Medical center and pharmacy system</span>
-              </Link>
+            <div className="about-original-image">
+              <PublicImage id="about-image" src={about.image} alt="Next Vision Creators team illustration" width="720" height="520" loading="lazy" decoding="async" />
             </div>
           </div>
           <div className="col-lg-6" id="about-text-container">
@@ -52,6 +30,10 @@ export default function About() {
             {about.paragraphs.map((p, idx) => (
               <p className="about-body-text mb-3" key={idx}>{p}</p>
             ))}
+            <div className="about-project-links" aria-label="Selected client work">
+              <Link to="/case-studies/bright-future-consultant-bfc-bms">Bright Future Consultant <i className="fas fa-arrow-right" aria-hidden="true" /></Link>
+              <Link to="/case-studies/pasban-bms-pmc">Pasban <i className="fas fa-arrow-right" aria-hidden="true" /></Link>
+            </div>
           </div>
         </div>
         

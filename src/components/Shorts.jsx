@@ -96,7 +96,7 @@ export default function Shorts({ onPlayShort }) {
           }}
         >
           <i className="fas fa-play" aria-hidden="true" />
-          <span>Video Editing</span>
+          <span>Stories in Motion</span>
         </div>
         <h3 className="shorts-title">Shorts &amp; Reels</h3>
         <p className="shorts-subtitle">

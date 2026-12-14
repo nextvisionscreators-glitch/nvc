@@ -110,7 +110,7 @@ export default function Home() {
                 }}
               >
                 <i className="fas fa-sparkles" aria-hidden="true" />
-                <span>Executive &amp; Corporate</span>
+                <span>Made for Your Brand</span>
               </div>
               <h2 style={{ color: 'var(--text)', fontWeight: 800, fontSize: 'clamp(1.7rem, 3vw, 2.3rem)', marginBottom: '12px', lineHeight: 1.2 }}>
                 Custom Branded Merchandise &amp; Corporate Gifts

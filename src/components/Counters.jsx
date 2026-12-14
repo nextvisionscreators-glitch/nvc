@@ -33,7 +33,7 @@ export default function Counters() {
             }}
           >
             <i className="fas fa-chart-line" aria-hidden="true" />
-            <span>How We Report</span>
+            <span>How We Measure Progress</span>
           </div>
           <h2 className="section-title">A Clear View of Campaign Progress</h2>
           <p className="section-subtitle">

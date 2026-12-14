@@ -23,7 +23,12 @@
   color: var(--text-soft);
   font-size: .84rem;
   font-weight: 600;
+  animation: nvcFadeUp .7s ease both;
 }
+.hero-focus-list li:nth-child(1) { animation-delay: .6s; }
+.hero-focus-list li:nth-child(2) { animation-delay: .72s; }
+.hero-focus-list li:nth-child(3) { animation-delay: .84s; }
+@media (prefers-reduced-motion: reduce) { .hero-focus-list li { animation: none; } }
 .scroll-indicator {
   position: absolute;
   bottom: 36px;
@@ -45,6 +50,7 @@
 @media (min-width: 992px) {
   .service-editorial-card--featured { flex-direction: row; }
   .service-editorial-card--featured .service-editorial-media { width: 54%; min-height: 100%; aspect-ratio: auto; flex-shrink: 0; }
+  .service-editorial-card--featured .service-editorial-img { object-fit: contain; object-position: center; background: #111d4c; }
   .service-editorial-card--featured .service-editorial-body { padding: clamp(1.5rem, 2.5vw, 2.5rem); justify-content: center; }
   .service-editorial-card--featured .service-editorial-title { font-size: clamp(1.45rem, 2.2vw, 2rem); }
   .service-editorial-card--featured .service-editorial-text { font-size: 1rem; display: block; overflow: visible; }
@@ -727,6 +733,11 @@
 .close-modal:hover { transform: rotate(90deg); }
 
 /* ── About image ── */
+.about-original-image { display: grid; place-items: center; min-height: 340px; padding: clamp(1rem, 3vw, 2rem); border-radius: var(--r-xl); background: color-mix(in srgb, var(--brand-navy) 10%, var(--surface)); border: 1px solid var(--line); }
+.about-original-image img { display: block; width: min(100%, 560px); height: auto; object-fit: contain; }
+.about-project-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+.about-project-links a { display: inline-flex; align-items: center; gap: .6rem; padding: .6rem .85rem; border: 1px solid var(--line-strong); border-radius: var(--r-sm); color: var(--text); text-decoration: none; font-size: .85rem; font-weight: 700; }
+.about-project-links a:hover, .about-project-links a:focus-visible { border-color: var(--brand-red); color: var(--red-ink); }
 .about-image img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 18px; }
 .about-work-grid {
   display: grid;

@@ -8,28 +8,21 @@ const FAQS_DATA = [
     category: 'Video Production',
     tag: 'Post-Production',
     q: 'What video production and editing workflows does Next Vision Creators handle?',
-    a: 'We manage full-cycle 4K and 8K post-production: YouTube long-form automation, viral short-form edits for Instagram Reels and TikTok, commercial brand films, motion graphics, sound design, DaVinci Resolve color grading, and VFX. Every project undergoes a rigorous multi-stage quality checklist before master export.',
+    a: 'We edit long-form videos, reels, ads, and brand films. The workflow can include sound, colour, graphics, and delivery formats agreed in the project brief.',
   },
   {
     id: 'turnaround',
     category: 'Turnaround & Speed',
     tag: 'Turnaround',
     q: 'How fast is your project turnaround time?',
-    a: 'For vertical shorts, TikToks, and Instagram Reels, our typical turnaround is 24 to 48 hours. Long-form YouTube automation and corporate brand films are delivered within 3 to 5 business days. Expedited 24-hour sprint options are available for time-sensitive product launches.',
+    a: 'Timing depends on footage, length, complexity, and the number of review rounds. We confirm the delivery schedule in the project proposal before work starts.',
   },
   {
     id: 'revisions',
     category: 'Turnaround & Speed',
     tag: 'Revisions & Review',
     q: 'How do revision cycles and client feedback work?',
-    a: 'Every package includes structured revision rounds with frame-accurate timecode feedback via our Client Portal and Frame.io integration. You can click on the exact video frame, leave notes, and review updated revisions side-by-side without back-and-forth email chaos.',
-  },
-  {
-    id: 'portal',
-    category: 'Client Portal',
-    tag: 'Milestone Tracking',
-    q: 'How does the Client Tracking Portal work?',
-    a: 'Every client receives a unique secure access code. Through your dedicated Client Portal, you can monitor real-time milestone progress, preview draft cuts, download high-resolution master assets (ProRes / H.265), review automated invoices, and communicate directly with your dedicated lead editor.',
+    a: 'We share a draft for review and collect your notes in one agreed channel. The number of revision rounds and the final handover format are set out in your proposal.',
   },
   {
     id: 'merchandise',
@@ -43,21 +36,21 @@ const FAQS_DATA = [
     category: 'Creative Bootcamps',
     tag: 'Creative Institute',
     q: 'What training bootcamps are offered for students and creators?',
-    a: 'Our Creative Training Institute offers comprehensive, hands-on masterclasses in Adobe Premiere Pro, After Effects, DaVinci Resolve Studio, Brand Identity Design, and YouTube Growth & Monetization Strategies. Students receive portfolio curation, real agency briefs, internship pathways, and verified certificates.',
+    a: 'Explore practical courses in video editing, design, SEO, YouTube growth, digital marketing, social media, and freelancing. Contact us for the current schedule and enrollment details.',
   },
   {
     id: 'payments',
     category: 'Video Production',
     tag: 'Contracts & Billing',
     q: 'What payment methods, currencies, and contracts do you support?',
-    a: 'We accept international bank wire transfers, Stripe credit/debit card payments, Payoneer, and local bank transfers. We support USD, GBP, EUR, AED, and PKR. All client engagements are backed by standardized service agreements and optional mutual Non-Disclosure Agreements (NDAs).',
+    a: 'Payment method, billing currency, and milestones are agreed in the project proposal. Contact the team for the available options for your location.',
   },
   {
     id: 'start-project',
     category: 'Getting Started',
     tag: 'Consultation',
     q: 'How do I start a project or schedule a strategy consultation?',
-    a: 'You can use our instant Cost Estimator to calculate custom scopes, book a 1-on-1 strategy call through our Booking system, or chat directly with our creative team on WhatsApp (+92 331 6996815) or email (nextvisionscreators@gmail.com). We usually respond within 2 hours during business hours.',
+    a: 'Start with the Estimate form, book a call, or message us on WhatsApp or email. Tell us what you need and we will discuss the scope and next steps.',
   },
 ];
 
@@ -65,7 +58,6 @@ const CATEGORIES = [
   'All',
   'Video Production',
   'Turnaround & Speed',
-  'Client Portal',
   'Branded Merchandise',
   'Creative Bootcamps',
 ];
@@ -136,13 +128,13 @@ export default function FaqSection() {
           <div className="faq-badge">
             <span className="faq-badge-dot" aria-hidden="true" />
             <i className="fas fa-question-circle" aria-hidden="true" />
-            <span>Knowledge Base &amp; FAQ</span>
+            <span>Before We Start</span>
           </div>
           <h2 id="faq-main-heading" className="faq-title">
             Frequently Asked <span className="faq-title-highlight">Questions</span>
           </h2>
           <p className="faq-subtitle">
-            Direct, verified answers regarding our production pipeline, turnaround speeds, client tracking, and creative bootcamps.
+            Practical answers about projects, timelines, merchandise, and training.
           </p>
         </div>
 

@@ -10,9 +10,9 @@ import { useCms } from '../data/CmsContext';
  */
 const SERVICE_META = {
   'Business Management Systems (BMS)': {
-    image: '/images/bms/bfc-public-workspace.jpg',
-    category: 'Business Software',
-    badge: 'Client Project',
+    image: '/images/bms/bfc-public-home.jpg',
+    category: 'Bright Future Consultant',
+    badge: 'Website + workspace',
     link: '/services/business-management-systems',
   },
   'Video Editing': {
@@ -71,7 +71,7 @@ export default function Services({ heading = true, id = 'services' }) {
           <div className="section-header-wrap text-center mb-5">
             <div className="service-section-pill">
               <i className="fas fa-layer-group me-1" aria-hidden="true" />
-              <span>Software • Studio • Strategy</span>
+              <span>What We Build</span>
             </div>
             <h2 className="section-title">Our Services</h2>
             <p className="section-subtitle">
