@@ -17,3 +17,11 @@ createRoot(document.getElementById('root')).render(
     </CmsProvider>
   </StrictMode>,
 )
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Installation still works in browsers that do not allow service workers.
+    });
+  });
+}

@@ -156,6 +156,15 @@
 .nvc-sheet-services-trigger { width: 100%; border: 0; background: transparent; justify-content: space-between; text-align: left; }
 .nvc-sheet-submenu { margin: 0 0 .35rem 1rem !important; padding-left: .65rem !important; border-left: 2px solid var(--nav-border); }
 .nvc-sheet-sub-link { font-size: .88rem; min-height: 40px; }
+.nvc-sheet-download { width: 100%; border: 0; background: transparent; text-align: left; }
+.nvc-install-backdrop { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 1rem; background: rgba(4, 12, 28, .62); }
+.nvc-install-dialog { position: relative; width: min(100%, 430px); padding: 2rem; border: 1px solid var(--nvc-line); border-radius: 20px; background: var(--nvc-surface); color: var(--nvc-text); box-shadow: 0 24px 70px rgba(0, 0, 0, .26); }
+.nvc-install-dialog img { display: block; width: 72px; height: 72px; object-fit: contain; border-radius: 16px; }
+.nvc-install-dialog h2 { margin: 1rem 0 .7rem; color: var(--nvc-text); font-size: 1.4rem; }
+.nvc-install-dialog p { color: var(--nvc-text); line-height: 1.6; }
+.nvc-install-dialog .nvc-install-note { color: var(--nvc-muted); font-size: .85rem; }
+.nvc-install-close { position: absolute; top: 1rem; right: 1rem; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--nvc-line); border-radius: 50%; background: var(--nvc-surface); color: var(--nvc-text); }
+.nvc-install-close:focus-visible, .nvc-nav-download:focus-visible, .nvc-sheet-download:focus-visible { outline: 2px solid var(--nav-focus); outline-offset: 2px; }
 
 .nvc-nav-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 

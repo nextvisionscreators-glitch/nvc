@@ -40,6 +40,7 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const pathForLink = (to) => pathname === to + '/' ? pathname : to;
   const general = data?.general || {};
+  const isAppleMobile = /iPad|iPhone|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   const [hidden, setHidden] = useState(false);
   const [lifted, setLifted] = useState(false);
@@ -47,6 +48,9 @@ export default function Navbar() {
   const [portalsOpen, setPortalsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [installHelpOpen, setInstallHelpOpen] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(() => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true);
   const lastY = useRef(0);
   const portalsRef = useRef(null);
   const servicesRef = useRef(null);
@@ -54,6 +58,50 @@ export default function Navbar() {
   const portalsTrigger = useRef(null);
   const mobileTrigger = useRef(null);
   const mobileSheet = useRef(null);
+  const installCloseButton = useRef(null);
+
+  useEffect(() => {
+    const onInstallAvailable = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    const onInstalled = () => {
+      setIsInstalled(true);
+      setInstallPrompt(null);
+      setInstallHelpOpen(false);
+    };
+    window.addEventListener('beforeinstallprompt', onInstallAvailable);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onInstallAvailable);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!installHelpOpen) return;
+    installCloseButton.current?.focus();
+    const onKey = (event) => {
+      if (event.key === 'Escape') setInstallHelpOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [installHelpOpen]);
+
+  const openInstall = async () => {
+    setMenuOpen(false);
+    if (installPrompt && !isInstalled) {
+      const prompt = installPrompt;
+      setInstallPrompt(null);
+      try {
+        await prompt.prompt();
+      } catch {
+        setInstallHelpOpen(true);
+      }
+      return;
+    }
+    setInstallHelpOpen(true);
+  };
 
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
@@ -243,6 +291,7 @@ export default function Navbar() {
                 ))}
               </div>
             </li>
+            <li><button type="button" className="nvc-nav-link nvc-nav-download" onClick={openInstall}><i className="fas fa-download" aria-hidden="true" /> Download</button></li>
           </ul>
 
           <div className="nvc-nav-actions">
@@ -322,6 +371,7 @@ export default function Navbar() {
                 </li>
               ))}
               <li><NavLink to="/booking" onClick={close} className="nvc-sheet-link">Booking</NavLink></li>
+              <li><button type="button" className="nvc-sheet-link nvc-sheet-download" onClick={openInstall}><i className="fas fa-download" aria-hidden="true" /> Download App</button></li>
             </ul>
 
             <><p className="nvc-sheet-label">Portals</p>
@@ -351,6 +401,25 @@ export default function Navbar() {
             </div>
           </div>
         </>
+      )}
+      {installHelpOpen && (
+        <div className="nvc-install-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setInstallHelpOpen(false); }}>
+          <div className="nvc-install-dialog" role="dialog" aria-modal="true" aria-labelledby="nvc-install-title">
+            <button type="button" className="nvc-install-close" aria-label="Close install instructions" onClick={() => setInstallHelpOpen(false)} ref={installCloseButton}><i className="fas fa-xmark" aria-hidden="true" /></button>
+            <img src="/pwa/icon-192.png" width="72" height="72" alt="Next Vision Creators" />
+            <h2 id="nvc-install-title">Install Next Vision Creators</h2>
+            {isInstalled ? (
+              <p>The app is already installed on this device.</p>
+            ) : isAppleMobile ? (
+              <p>On iPhone or iPad, open this site in your browser, tap <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>.</p>
+            ) : /Android/i.test(navigator.userAgent) ? (
+              <p>Open your browser menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+            ) : (
+              <p>In Chrome or Edge, use the <strong>Install</strong> icon in the address bar or the browser menu to add this site as a desktop app.</p>
+            )}
+            <p className="nvc-install-note">The installed app opens the live website. Internet access is needed for current content and portal features.</p>
+          </div>
+        </div>
       )}
     </>
   );
