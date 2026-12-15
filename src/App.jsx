@@ -18,6 +18,7 @@ const Booking = lazy(() => import('./pages/Booking'));
 const InvoicePrint = lazy(() => import('./pages/InvoicePrint'));
 const ClientPortal = lazy(() => import('./pages/ClientPortal'));
 const StudentPortal = lazy(() => import('./pages/StudentPortal'));
+const StaffBms = lazy(() => import('./pages/StaffBms'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 const AdminLogin = lazy(() => import('./pages/AdminLogin'));
 
@@ -98,6 +99,7 @@ function AppLayout() {
             <Route path="/request-estimate" element={<EstimatePage />} />
             <Route path="/portal/client" element={<ClientPortal />} />
             <Route path="/portal/student" element={<StudentPortal />} />
+            <Route path="/portal/staff" element={<StaffBms />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
             <Route

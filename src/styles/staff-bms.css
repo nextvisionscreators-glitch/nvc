@@ -1,0 +1,9 @@
+.staff-bms-page { max-width: 1440px; margin: 0 auto; padding: clamp(105px, 9vw, 135px) clamp(12px, 2vw, 28px) 28px; color: var(--nvc-text); }
+.staff-bms-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.staff-bms-eyebrow { display: block; margin-bottom: 2px; color: var(--red-ink); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+.staff-bms-heading h1 { margin: 0; color: var(--nvc-text); font-size: clamp(1.35rem, 3vw, 2rem); }
+.staff-bms-external { display: inline-flex; align-items: center; gap: 8px; color: var(--red-ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.staff-bms-external:hover { text-decoration: underline; }
+.staff-bms-frame { display: block; width: 100%; height: max(600px, calc(100dvh - 215px)); border: 1px solid var(--nvc-line); border-radius: 18px; background: #fff; }
+.staff-bms-help { margin: 12px 0 0; color: var(--nvc-muted); font-size: .85rem; }
+@media (max-width: 600px) { .staff-bms-page { padding-top: 96px; } .staff-bms-heading { align-items: start; flex-direction: column; } .staff-bms-frame { height: max(620px, calc(100dvh - 210px)); border-radius: 12px; } }
