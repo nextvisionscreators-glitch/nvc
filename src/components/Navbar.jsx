@@ -32,7 +32,7 @@ const SERVICE_LINKS = [
 const PORTALS = [
   { to: '/portal/client', label: 'Client Tracker', icon: 'fas fa-folder-open' },
   { to: '/portal/student', label: 'Student Academy', icon: 'fas fa-graduation-cap' },
-  { to: '/admin/login', label: 'Staff Sign In', icon: 'fas fa-user-shield' },
+  { to: 'https://script.google.com/macros/s/AKfycbyUNvlkAXnRcDlw6uIBV5xwrfg0SQJ1fVx92appYZpepjB1--EmC_6ANLQcieqylx3Q/exec', label: 'Staff Sign In', icon: 'fas fa-user-shield', external: true },
 ];
 
 export default function Navbar() {
@@ -236,7 +236,7 @@ export default function Navbar() {
               </button>
               <div id="nvc-portal-links" className="nvc-nav-menu" hidden={!portalsOpen}>
                 {PORTALS.map((p) => (
-                  <a key={p.to} href={p.to} className="nvc-nav-menu-item" onClick={close}>
+                  <a key={p.to} href={p.to} className="nvc-nav-menu-item" onClick={close} target={p.external ? '_blank' : undefined} rel={p.external ? 'noopener noreferrer' : undefined}>
                     <i className={p.icon} aria-hidden="true" />
                     {p.label}
                   </a>
@@ -328,7 +328,7 @@ export default function Navbar() {
             <ul>
               {PORTALS.map((p) => (
                 <li key={p.to}>
-                  <a href={p.to} className="nvc-sheet-link" onClick={close}>
+                  <a href={p.to} className="nvc-sheet-link" onClick={close} target={p.external ? '_blank' : undefined} rel={p.external ? 'noopener noreferrer' : undefined}>
                     <i className={p.icon} aria-hidden="true" /> {p.label}
                   </a>
                 </li>
