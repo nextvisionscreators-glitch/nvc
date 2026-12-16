@@ -2,8 +2,8 @@ import { merchandiseCatalogAdditions } from './merchCatalogAdditions.js';
 
 export const initialCmsData = {
   "general": {
-    "title": "Next Vision Creators | Software, Design & Digital Media",
-    "description": "Next Vision Creators builds business management systems, websites, brand identities, video content, and digital campaigns for clients across markets.",
+    "title": "Next Vision Creators | Digital Marketing & Business Software",
+    "description": "Next Vision Creators is a digital marketing agency building business software, websites, brand identities, video content, and campaigns for clients across markets.",
     "phone": "0331-6996815",
     "whatsapp": "923316996815",
     "email": "nextvisionscreators@gmail.com",

@@ -9,17 +9,17 @@ import path from 'node:path';
 const PRERENDER_ROUTES = [
   {
     path: '/',
-    title: 'Next Vision Creators | Software, Design & Digital Media',
-    description: 'Next Vision Creators builds business software, websites, brand identities, video content, and digital campaigns. Explore our services and client work.',
+    title: 'Next Vision Creators | Digital Marketing & Business Software',
+    description: 'Next Vision Creators is a digital marketing agency building business software, websites, brand identities, video content, and campaigns. Explore our services and client work.',
     heading: 'Next Vision Creators',
-    content: 'Business software, websites, brand design, video production, digital marketing, and practical training from one team.'
+    content: 'Next Vision Creators provides digital marketing, social media campaigns, SEO, brand design, video production, business software, websites, and practical training.'
   },
   {
     path: '/services',
-    title: 'Digital Media Services | Next Vision Creators',
-    description: 'Explore professional video editing, visual effects, branding, digital marketing, and YouTube automation services by Next Vision Creators.',
+    title: 'Digital Marketing & Creative Services | Next Vision Creators',
+    description: 'Explore digital marketing, social media, SEO, video production, brand design, business software, and branded merchandise from Next Vision Creators.',
     heading: 'Our Digital Media Services',
-    content: 'From high-end video editing to complete brand identity overhauls and YouTube automation, our bespoke media solutions drive tangible audience growth.'
+    content: 'Digital marketing, social media, SEO, video editing, brand design, websites, and business management systems from the Next Vision Creators team.'
   },
   {
     path: '/courses',
@@ -63,11 +63,14 @@ const PRERENDER_ROUTES = [
  * Automatically outputs pre-rendered HTML files for key routes in dist/
  */
 function prerenderSeoPlugin() {
+  let distDir;
   return {
     name: 'vite-plugin-prerender-seo',
     apply: 'build',
+    configResolved(config) {
+      distDir = path.resolve(config.root, config.build.outDir);
+    },
     closeBundle() {
-      const distDir = path.resolve(process.cwd(), 'dist');
       const templatePath = path.join(distDir, 'index.html');
       if (!fs.existsSync(templatePath)) return;
 
@@ -98,6 +101,9 @@ function prerenderSeoPlugin() {
         routeHtml = routeHtml.replace(/<meta property="og:title" content="[^"]*"\s*\/>/i, `<meta property="og:title" content="${route.title}" />`);
         routeHtml = routeHtml.replace(/<meta property="og:description" content="[^"]*"\s*\/>/i, `<meta property="og:description" content="${route.description}" />`);
         routeHtml = routeHtml.replace(/<meta property="og:url" content="[^"]*"\s*\/>/i, `<meta property="og:url" content="${canonicalUrl}" />`);
+        routeHtml = routeHtml.replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/i, `<meta name="twitter:title" content="${route.title}" />`);
+        routeHtml = routeHtml.replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/i, `<meta name="twitter:description" content="${route.description}" />`);
+        routeHtml = routeHtml.replace(/<meta name="twitter:url" content="[^"]*"\s*\/>/i, `<meta name="twitter:url" content="${canonicalUrl}" />`);
 
         // Keep the semantic snapshot available to non-JavaScript crawlers while
         // showing visitors a centered, branded loading state during hydration.

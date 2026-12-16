@@ -11,8 +11,8 @@ export default function ServicesPage() {
   const { data } = useCms();
 
   useSeo({
-    title: 'Our Services | Next Vision Creators',
-    description: 'Explore business software, video production, design, marketing, and branded merchandise from Next Vision Creators.',
+    title: 'Digital Marketing & Creative Services | Next Vision Creators',
+    description: 'Explore digital marketing, social media, SEO, video production, brand design, business software, and branded merchandise from Next Vision Creators.',
     siteName: 'Next Vision Creators',
   });
   const { general } = data;
