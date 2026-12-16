@@ -291,7 +291,7 @@ export default function Navbar() {
                 ))}
               </div>
             </li>
-            <li><button type="button" className="nvc-nav-link nvc-nav-download" onClick={openInstall}><i className="fas fa-download" aria-hidden="true" /> Download</button></li>
+            {pathname === '/portal/staff' && <li><button type="button" className="nvc-nav-link nvc-nav-download" onClick={openInstall}><i className="fas fa-download" aria-hidden="true" /> Download App</button></li>}
           </ul>
 
           <div className="nvc-nav-actions">
@@ -371,7 +371,6 @@ export default function Navbar() {
                 </li>
               ))}
               <li><NavLink to="/booking" onClick={close} className="nvc-sheet-link">Booking</NavLink></li>
-              <li><button type="button" className="nvc-sheet-link nvc-sheet-download" onClick={openInstall}><i className="fas fa-download" aria-hidden="true" /> Download App</button></li>
             </ul>
 
             <><p className="nvc-sheet-label">Portals</p>
@@ -383,6 +382,7 @@ export default function Navbar() {
                   </Link>
                 </li>
               ))}
+              {pathname === '/portal/staff' && <li><button type="button" className="nvc-sheet-link nvc-sheet-download" onClick={openInstall}><i className="fas fa-download" aria-hidden="true" /> Download App</button></li>}
             </ul></>
 
             <div className="nvc-sheet-theme">
